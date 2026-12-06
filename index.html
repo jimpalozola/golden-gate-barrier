@@ -121,7 +121,7 @@
   .solutions .intro{max-width:50rem;color:#c9d6e2;font-size:1.02rem;margin-bottom:.2rem}
   .sol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1.4rem;margin-top:1.1rem}
   .solutions figure{margin:0;text-align:left}
-  .solutions figure img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+  .solutions figure img,.solutions figure video{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.45);background:#0b2239;aspect-ratio:16/9;object-fit:cover}
   .solutions figcaption{color:#c9d6e2;font-size:.9rem;line-height:1.5;margin-top:.6rem}
   .solutions figcaption b{color:var(--gold);display:block;font-size:1.05rem;margin-bottom:.1rem;font-family:Georgia,'Times New Roman',serif}
   .solutions .concept-note{display:block;margin-top:.3rem;font-size:.76rem;font-style:italic;color:#8fa5b8}
@@ -154,12 +154,18 @@
     <p class="intro">Two working European storm barriers, imagined in front of the Golden Gate Bridge. Neither has been built at anything like the Golden Gate's width or depth. They are starting points for the conversation, not answers &mdash; and we want your ideas too.</p>
     <div class="sol-grid">
       <figure>
-        <img src="assets/golden-gate-barrier-mose-concept.jpg" alt="Artist's concept: a row of yellow MOSE-style flap gates raised across the Golden Gate on the ocean side of the Golden Gate Bridge, holding back storm waves" width="1600" height="900">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/golden-gate-barrier-mose-concept.jpg" aria-label="Artist's concept: a row of yellow MOSE-style flap gates raised across the Golden Gate on the ocean side of the Golden Gate Bridge, holding back storm waves" width="1280" height="720">
+          <source src="assets/golden-gate-barrier-mose-motion.mp4" type="video/mp4">
+          <img src="assets/golden-gate-barrier-mose-concept.jpg" alt="Artist's concept: a row of yellow MOSE-style flap gates raised across the Golden Gate on the ocean side of the Golden Gate Bridge, holding back storm waves" width="1600" height="900">
+        </video>
         <figcaption><b>MOSE-style flap gates (Venice)</b>Hollow steel gates rest flat on the seabed, invisible in normal weather, leaving the shipping channel clear. When a dangerous tide is forecast, compressed air raises them into a wall against the sea.
           <span class="concept-note">AI-generated artist's concept. Not to scale and not an engineering design.</span></figcaption>
       </figure>
       <figure>
-        <img src="assets/golden-gate-barrier-maeslant-concept.jpg" alt="Artist's concept: two white Maeslant-style swing gates on truss arms swung closed across the Golden Gate in front of the Golden Gate Bridge" width="1600" height="900">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/golden-gate-barrier-maeslant-concept.jpg" aria-label="Artist's concept: two white Maeslant-style swing gates on truss arms swung closed across the Golden Gate in front of the Golden Gate Bridge" width="1280" height="720">
+          <source src="assets/golden-gate-barrier-maeslant-motion.mp4" type="video/mp4">
+          <img src="assets/golden-gate-barrier-maeslant-concept.jpg" alt="Artist's concept: two white Maeslant-style swing gates on truss arms swung closed across the Golden Gate in front of the Golden Gate Bridge" width="1600" height="900">
+        </video>
         <figcaption><b>Maeslant-style swing gates (Rotterdam)</b>Two giant floating gates wait in dry docks on each shore. When a storm surge is forecast, the docks flood, the gates swing out on huge truss arms, meet in the middle and are sunk onto a sill to close the strait.
           <span class="concept-note">AI-generated artist's concept. Not to scale and not an engineering design.</span></figcaption>
       </figure>
@@ -490,5 +496,10 @@
   <p><a href="#options">Barrier Options</a> · <a href="#join">Join In</a> · <a href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">Feasibility Study</a> · <a href="how-it-works.html">How MOSE Works</a> · <a href="media.html">Media</a></p>
 </footer>
 
+<script>
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.solutions video').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); });
+  }
+</script>
 </body>
 </html>
