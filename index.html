@@ -65,6 +65,13 @@
   footer{background:var(--deep);color:#8fa5b8;text-align:center;padding:2rem 1rem;font-family:Helvetica,Arial,sans-serif;font-size:.85rem}
   footer a{color:var(--gold);text-decoration:none}
 
+  /* --- The problem, in one breath: sits between the hero and Where We Stand */
+  .problem{margin:0;background:var(--deep);border-top:1px solid rgba(255,255,255,.08);padding:1.6rem 1.25rem 1.7rem;text-align:center}
+  .problem p{max-width:44rem;margin:0 auto;color:#e9eef4;font-size:clamp(1.08rem,2.2vw,1.32rem);line-height:1.5;text-wrap:balance}
+  .problem strong{color:var(--gold)}
+  .problem .src{display:block;margin-top:.55rem;font-family:Helvetica,Arial,sans-serif;font-size:.75rem;color:#8fa5b8}
+  .problem .src a{color:#8fa5b8}
+
   /* --- Where We Stand ---------------------------------------------------
      Placed above the argument on purpose: every reader meets the position
      before they meet the word "barrier". Light band so it separates cleanly
@@ -127,6 +134,11 @@
   <a class="btn alt" href="#options">Barrier Options</a>
   <a class="btn alt" href="#join">Join In</a>
 </header>
+
+<section class="problem" aria-label="The problem">
+  <p>The Bay doesn't flood one town at a time. When the big one comes, airports, freeways, ports and downtowns go under together &mdash; <strong>$230 billion in damage by 2050</strong> if the shoreline stays unprotected.</p>
+  <span class="src">Damage estimate: BCDC Regional Shoreline Adaptation Plan &middot; <a href="#sources">source note</a></span>
+</section>
 
 <!-- KING TIDE BANNER: seasonal, delete this block after Dec 25 -->
 <div class="tidebar"><b>King tides return December 23&ndash;25</b> &mdash; a preview of the water this project is about.</div>
