@@ -113,9 +113,42 @@
   .join li{margin-bottom:.45rem}
   .join strong{color:var(--gold)}
   .join a{color:var(--gold)}
+  /* --- Lead band: AI concept images of potential solutions, first thing on the page */
+  .solutions{margin:0;background:var(--deep);border-top:4px solid var(--brick);color:#e9eef4;padding:1.6rem 1.25rem 1.9rem}
+  .solutions .inner{max-width:76rem;margin:0 auto}
+  .solutions h2{color:#fff;border-bottom-color:var(--gold);font-size:clamp(1.4rem,3vw,1.9rem)}
+  .solutions h2 span{color:var(--gold)}
+  .solutions .intro{max-width:50rem;color:#c9d6e2;font-size:1.02rem;margin-bottom:.2rem}
+  .sol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1.4rem;margin-top:1.1rem}
+  .solutions figure{margin:0;text-align:left}
+  .solutions figure img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+  .solutions figcaption{color:#c9d6e2;font-size:.9rem;line-height:1.5;margin-top:.6rem}
+  .solutions figcaption b{color:var(--gold);display:block;font-size:1.05rem;margin-bottom:.1rem;font-family:Georgia,'Times New Roman',serif}
+  .solutions .concept-note{display:block;margin-top:.3rem;font-size:.76rem;font-style:italic;color:#8fa5b8}
+  .solutions .more{margin:1.1rem 0 0}
 </style>
 </head>
 <body>
+
+<section class="solutions" id="solutions" aria-label="Potential solutions">
+  <div class="inner">
+    <h2>Golden Gate Barrier: <span>Potential Solutions</span></h2>
+    <p class="intro">Two working European storm barriers, imagined in front of the Golden Gate Bridge. Neither has been built at anything like the Golden Gate's width or depth. They are starting points for the conversation, not answers &mdash; and we want your ideas too.</p>
+    <div class="sol-grid">
+      <figure>
+        <img src="assets/golden-gate-barrier-mose-concept.jpg" alt="Artist's concept: a row of yellow MOSE-style flap gates raised across the Golden Gate on the ocean side of the Golden Gate Bridge, holding back storm waves" width="1600" height="900">
+        <figcaption><b>MOSE-style flap gates (Venice)</b>Hollow steel gates rest flat on the seabed, invisible in normal weather, leaving the shipping channel clear. When a dangerous tide is forecast, compressed air raises them into a wall against the sea.
+          <span class="concept-note">AI-generated artist's concept. Not to scale and not an engineering design.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/golden-gate-barrier-maeslant-concept.jpg" alt="Artist's concept: two white Maeslant-style swing gates on truss arms swung closed across the Golden Gate in front of the Golden Gate Bridge" width="1600" height="900">
+        <figcaption><b>Maeslant-style swing gates (Rotterdam)</b>Two giant floating gates wait in dry docks on each shore. When a storm surge is forecast, the docks flood, the gates swing out on huge truss arms, meet in the middle and are sunk onto a sill to close the strait.
+          <span class="concept-note">AI-generated artist's concept. Not to scale and not an engineering design.</span></figcaption>
+      </figure>
+    </div>
+    <p class="more"><a class="btn" href="#options">Compare all barrier options</a> <a class="btn alt" href="#interactive">Explore the 3D models</a> <a class="btn alt" href="#join">Suggest a better idea</a></p>
+  </div>
+</section>
 
 <div id="model">
   <iframe src="golden-gate-mose-3d-v3.html?embed=1" title="Golden Gate Barrier interactive 3D model (MOSE-style gates)"
@@ -146,6 +179,7 @@
 
 <nav>
   <ul>
+    <li><a href="#solutions">Potential Solutions</a></li>
     <li><a href="#position">Where We Stand</a></li>
     <li><a href="#the-case">The Case</a></li>
     <li><a href="#options">Barrier Options</a></li>
