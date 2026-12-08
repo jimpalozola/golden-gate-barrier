@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequently Asked Questions — Golden Gate Barrier</title>
+<meta name="description" content="Plain answers to common questions about studying an operable tidal barrier at the Golden Gate: ships, fish, earthquakes, cost, closures and who is behind it.">
+<link rel="canonical" href="https://jimpalozola.github.io/golden-gate-barrier/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Golden Gate Barrier">
+<meta property="og:url" content="https://jimpalozola.github.io/golden-gate-barrier/faq.html">
+<meta property="og:title" content="Golden Gate Barrier: Frequently Asked Questions">
+<meta property="og:description" content="Plain answers to common questions about studying an operable tidal barrier at the Golden Gate.">
+<meta property="og:image" content="https://jimpalozola.github.io/golden-gate-barrier/assets/barrier-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--navy:#0b2239;--deep:#081a2c;--gold:#f1c40f;--brick:#c44536;--teal:#14506e;--fog:#e9eef4;--slate:#5b7186;--card:#10293f;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--fog);color:#1c2b3a;line-height:1.65}
+  header.hero{background:linear-gradient(165deg,var(--teal) 0%,var(--navy) 55%,var(--deep) 100%);border-top:4px solid var(--brick);color:#fff;padding:1.9rem 1.5rem 1.7rem;text-align:center}
+  header.hero h1{font-size:clamp(1.5rem,3.5vw,2.3rem);letter-spacing:.02em;margin-bottom:.45rem}
+  header.hero h1 span{color:var(--gold)}
+  header.hero p{font-size:1rem;max-width:44rem;margin:0 auto;color:#c9d6e2}
+  nav{background:var(--deep);position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  nav ul{display:flex;flex-wrap:wrap;justify-content:center;list-style:none;gap:.25rem;padding:.4rem}
+  nav a{color:#c9d6e2;text-decoration:none;padding:.5rem .9rem;font-family:Helvetica,Arial,sans-serif;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;display:block}
+  nav a:hover{background:rgba(232,163,61,.15);color:var(--gold)}
+  nav a[aria-current="page"]{color:var(--gold);background:rgba(241,196,15,.12)}
+  main{max-width:50rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+  .intro{font-size:1.05rem;margin-bottom:.4rem}
+  .asof{font-family:Helvetica,Arial,sans-serif;font-size:.82rem;color:var(--slate);margin-bottom:1.2rem}
+  /* topic jump bar + expand all */
+  .tools{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:1.6rem}
+  .tools a,.tools button{font-family:Helvetica,Arial,sans-serif;font-size:.82rem;text-decoration:none;color:var(--navy);background:#fff;border:1px solid #cdd8e2;border-radius:999px;padding:.38rem .85rem;cursor:pointer}
+  .tools a:hover,.tools button:hover{border-color:var(--gold);background:#fffbe8}
+  .tools button{margin-left:auto;font-weight:bold}
+  h2.topic{font-size:1.35rem;color:var(--navy);border-bottom:3px solid var(--brick);display:inline-block;padding-bottom:.15rem;margin:2rem 0 .8rem}
+  h2#faq-sources{font-size:1.2rem;color:var(--navy);margin:2.5rem 0 .6rem;display:block;border-top:1px solid #cdd8e2;padding-top:1.4rem}
+  [id]{scroll-margin-top:4.5rem}
+  /* question cards */
+  details.q{background:#fff;border-radius:8px;box-shadow:0 1px 6px rgba(11,34,57,.08);margin:.55rem 0;border-left:4px solid transparent;transition:border-color .15s}
+  details.q[open]{border-left-color:var(--gold)}
+  details.q summary{list-style:none;cursor:pointer;padding:.9rem 2.8rem .9rem 1.1rem;font-weight:bold;color:var(--navy);font-size:1.03rem;position:relative;line-height:1.4}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary::after{content:"+";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);font-family:Helvetica,Arial,sans-serif;font-size:1.4rem;font-weight:normal;color:var(--brick)}
+  details.q[open] summary::after{content:"\2212"}
+  details.q summary:hover{color:var(--teal)}
+  details.q summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+  details.q p{padding:0 1.25rem 1.1rem 1.1rem;color:#2b3d4f}
+  .cite{font-family:Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--slate);white-space:normal}
+  .cite a{color:var(--brick);text-decoration:none;font-weight:bold}
+  .cite a:hover{text-decoration:underline}
+  details.q p a:not(.cite a){color:var(--navy)}
+  .sources{font-family:Helvetica,Arial,sans-serif;font-size:.85rem;color:var(--slate);line-height:1.55}
+  .sources ol{padding-left:1.6rem}
+  .sources li{margin-bottom:.5rem;overflow-wrap:anywhere}
+  .sources li:target{background:#fff6c9;border-radius:4px}
+  .sources a{color:var(--navy)}
+  .ask{background:var(--card);color:#dce9f3;border-radius:10px;padding:1.4rem 1.6rem;border-top:4px solid var(--gold);margin-top:2.2rem}
+  .ask h2{color:#fff;font-size:1.2rem;margin-bottom:.4rem}
+  .ask a{color:var(--gold)}
+  .totop{position:fixed;right:1rem;bottom:1rem;background:var(--navy);color:var(--gold);font-family:Helvetica,Arial,sans-serif;font-size:.8rem;text-decoration:none;padding:.5rem .8rem;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+  .totop.show{opacity:.92;pointer-events:auto}
+  footer{background:var(--deep);color:#8fa5b8;text-align:center;padding:2rem 1rem;font-family:Helvetica,Arial,sans-serif;font-size:.85rem}
+  footer a{color:var(--gold);text-decoration:none}
+  @media (max-width:600px){
+    nav ul{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    nav ul::-webkit-scrollbar{display:none}
+    nav a{padding:.4rem .55rem;font-size:.75rem;white-space:nowrap}
+    .tools button{margin-left:0}
+    details.q summary{font-size:1rem;padding:.85rem 2.5rem .85rem .9rem}
+    details.q p{padding:0 .95rem 1rem .9rem}
+  }
+  @media print{
+    nav,.tools,.totop,footer{display:none}
+    details.q{box-shadow:none;border:1px solid #ccc}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Frequently Asked <span>Questions</span></h1>
+  <p>Straight answers about studying an operable tidal barrier at the Golden Gate, including what we don't know yet.</p>
+</header>
+
+<nav aria-label="Site">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#position">Where We Stand</a></li>
+    <li><a href="faq.html" aria-current="page">FAQ</a></li>
+    <li><a href="index.html#the-case">The Case</a></li>
+    <li><a href="index.html#options">Barrier Options</a></li>
+    <li><a href="index.html#richardson-bay">Richardson Bay</a></li>
+    <li><a href="index.html#interactive">Models</a></li>
+    <li><a href="index.html#documents">Documents</a></li>
+    <li><a href="index.html#join">Join In</a></li>
+    <li><a href="index.html#about">About</a></li>
+  </ul>
+</nav>
+
+<main id="faq">
+  <p class="intro">Tap a question to open its answer. Small red numbers point to the sources at the bottom of the page.</p>
+  <p class="asof">These answers reflect what we know as of December 7, 2026.</p>
+
+  <div class="tools" role="navigation" aria-label="FAQ topics">
+    <a href="#basics">The basics</a><a href="#shipping">Shipping &amp; boating</a><a href="#ecology">Fish &amp; the Bay</a><a href="#engineering">Engineering &amp; risk</a><a href="#cost">Cost &amp; time</a><a href="#process">Approvals &amp; people</a>
+    <button type="button" id="toggleAll" aria-pressed="false">Open all</button>
+  </div>
+
+  
+
+<h2 class="topic" id="basics">The basics</h2>
+<details class="q" id="q1"><summary>1. Is this a dam across the Golden Gate?</summary><p>No. A dam or fixed wall blocks the tide all the time. We are asking that movable gates be studied: gates that lie open, or flat on the seabed, and rise only when a dangerous tide is forecast, so the Bay&#x27;s normal tides, fish and ships pass the rest of the time. That is how the barriers at Venice, Rotterdam and London work. The earlier Golden Gate ideas critics remember, like the 1940s Reber Plan and the &quot;dam&quot; debate of 2021, were about permanent closures, and the concerns raised about them were serious. <span class="cite">[<a href="#src1">1</a>, <a href="#src2">2</a>, <a href="#src3">3</a>, <a href="#src4">4</a>, <a href="#src5">5</a>, <a href="#src6">6</a>, <a href="#src7">7</a>]</span></p></details>
+<details class="q" id="q2"><summary>2. Hasn&#x27;t a Golden Gate barrier already been studied and rejected?</summary><p>A different design was. In 2007 BCDC staff studied a tidal barrage at the Golden Gate, which SPUR&#x27;s 2009 summary describes as a &quot;complete obstruction of the waterway.&quot; BCDC found it would likely cost two to three times a similar structure in China, and that it would affect the Bay&#x27;s salinity, sediment, wetlands, wildlife and endangered species. When the idea came back in 2021, critics, including a BCDC commissioner, framed it as damming the Golden Gate. We take those findings seriously. As far as we can find, an operable barrier whose gates stay open except during dangerous tides has not been studied with today&#x27;s computer models of the Bay. If that study shows it is the wrong idea, we will publish that result. <span class="cite">[<a href="#src8">8</a>, <a href="#src4">4</a>, <a href="#src5">5</a>, <a href="#src6">6</a>]</span></p></details>
+<details class="q" id="q3"><summary>3. Would a barrier have stopped the November 2026 king tide flooding?</summary><p>We don&#x27;t think so, but it could have lowered the peak along the Bay shoreline. On November 24, 2026, the San Francisco gauge read 8.23 ft, a record for November, and Highway 101 exits in Marin and the Embarcadero flooded. Gates closed before a forecast high tide hold the ocean back while the tide peaks outside. They would do nothing for waves on the Pacific coast, or for flooding from rain and creeks. How much a barrier would have lowered the water at any one spot has to be answered by modeling, which is what we are asking for. <span class="cite">[<a href="#src9">9</a>, <a href="#src10">10</a>]</span></p></details>
+<details class="q" id="q4"><summary>4. Why not just raise shorelines and restore wetlands?</summary><p>We support that work, and a barrier would not replace it. Shoreline work is still needed for rising groundwater, river and creek flooding, and the ocean coast. The question is whether a regional structure could reduce how high and how fast the Bay&#x27;s edges must be raised. Research on the Bay shows that walls built in one place can push water onto neighbors; one Stanford-led study estimated a San Jose seawall would add about $723 million in flood damage elsewhere after a single high tide. Comparing a regional option with piecemeal walls is worth doing. <span class="cite">[<a href="#src11">11</a>]</span></p></details>
+<details class="q" id="q5"><summary>5. How often would it close?</summary><p>That depends on the water level chosen to trigger a closure, and it is the first thing a study has to set. For comparison, Rotterdam&#x27;s barrier was designed to close about once in ten years; a storm first pushed the water to its closing level in December 2023. (Its storm closures in 2007 and 2018 were tests at a temporarily lowered level.) London&#x27;s has closed 221 times since 1982. Venice&#x27;s closed far more often than planned in its first years. Closures rise as the sea rises everywhere, so a study must show how often gates would close in 2050 and 2100, not just today. <span class="cite">[<a href="#src12">12</a>, <a href="#src13">13</a>, <a href="#src2">2</a>, <a href="#src14">14</a>]</span></p></details>
+<details class="q" id="q6"><summary>6. How long would each closure last?</summary><p>The design aim is short closures: gates rise around a dangerous high tide and open again within a few hours, as London&#x27;s do. London closes just after low tide and reopens about five hours after high water; Venice&#x27;s closures average about six hours. In rare storms that last through several tides, gates elsewhere have stayed up longer, so a study would have to test those cases too. <span class="cite">[<a href="#src2">2</a>, <a href="#src14">14</a>, <a href="#src15">15</a>]</span></p></details>
+<h2 class="topic" id="shipping">Shipping and boating</h2>
+<details class="q" id="q7"><summary>7. Can ships still get in and out?</summary><p>Yes, whenever the gates are open, which would be nearly all the time. Open MOSE and Maeslant gates leave nothing standing in the channel. During a closure no ship passes; during Rotterdam&#x27;s December 2023 storm closure, the port warned shipping earlier in the day, traffic stopped at 6 p.m., and the gates began to close at 8:15 p.m. The Port of Oakland handled 2.26 million containers (TEUs) in 2024, so any closure would have a real cost. In Venice, researchers estimated port losses from closures at about a tenth of the flood damage the closures avoid. <span class="cite">[<a href="#src3">3</a>, <a href="#src12">12</a>, <a href="#src16">16</a>, <a href="#src13">13</a>, <a href="#src17">17</a>, <a href="#src14">14</a>]</span></p></details>
+<details class="q" id="q8"><summary>8. What about sailors, fishing boats and ferries?</summary><p>Inside the Bay, ferries and boats would carry on as usual. Boats going out to sea, or coming home, would wait during a closure, the same as ships. The Richardson Bay pilot estimate already includes a small-craft gate. Closure times would be forecast and announced in advance.</p></details>
+<h2 class="topic" id="ecology">Fish, wildlife and the health of the Bay</h2>
+<details class="q" id="q9"><summary>9. Won&#x27;t it harm salmon and other fish?</summary><p>It could, and a study would have to show it would not. The Golden Gate is the only sea route for the Central Valley&#x27;s salmon and sturgeon. Sacramento River winter-run Chinook have been listed as endangered since 1994, and the southern population of green sturgeon as threatened since 2006; adult sturgeon pass through the Bay in spring. Open gates leave the passage clear; during a closure fish would wait a few hours. Building the foundations, and any change in currents near the gates, would need review with NOAA Fisheries. <span class="cite">[<a href="#src18">18</a>, <a href="#src19">19</a>]</span></p></details>
+<details class="q" id="q10"><summary>10. What about herring, eelgrass and birds in Richardson Bay?</summary><p>These are the pilot&#x27;s biggest environmental questions. Herring spawn in Bay shallows from about October to April, the same months as king tides and winter storms, so closures would fall in spawning season. The pilot line crosses Richardson Bay&#x27;s eelgrass zone and ends beside the Audubon sanctuary. Construction timing, the gate footprint and what closures do to spawning would all have to be studied first. <span class="cite">[<a href="#src20">20</a>]</span></p></details>
+<details class="q" id="q11"><summary>11. Would closures turn the Bay into a stagnant pond?</summary><p>No. Closures would be planned around forecast high tides and kept short. Venice shows what frequent closures cost. Closures there cut sediment reaching salt marshes by about 32% in 2020 to 2023, and researchers found about 30% of those closures could have been skipped safely. At the Eastern Scheldt in the Netherlands, whose barrier narrowed the inlet permanently, tidal flats are eroding. The lesson is that the number and length of closures decide the ecological cost, and a study has to put a limit on both. <span class="cite">[<a href="#src21">21</a>, <a href="#src22">22</a>, <a href="#src23">23</a>, <a href="#src6">6</a>]</span></p></details>
+<details class="q" id="q12"><summary>12. Where does river water go while the gates are closed?</summary><p>The Bay holds it. For a closure of a few hours, our estimate is that even at the peak of the February 2017 floods, trapped river water would raise the Bay about 3.5 cm an hour. Closing near low tide, as London does, leaves room for it. Longer storms and peak floods are cases a study would model with the existing Bay-Delta computer model. <span class="cite">[<a href="#src24">24</a>, <a href="#src2">2</a>]</span></p></details>
+<details class="q" id="q13"><summary>13. As the sea rises, wouldn&#x27;t it end up closed all the time?</summary><p>This is the hardest long-term question, and we don&#x27;t yet know the answer. In Venice, closures are projected to rise sharply as the sea rises. A barrier only makes sense while it stays a short-closure tool, and finding the sea level at which that stops being true is exactly what an engineering study should do. We are asking for studies of various solutions, not claiming their results. <span class="cite">[<a href="#src14">14</a>, <a href="#src5">5</a>, <a href="#src6">6</a>]</span></p></details>
+<details class="q" id="q14"><summary>14. Would it stop groundwater from rising?</summary><p>No. Groundwater near the shore follows the average level of the Bay, and short closures would not change that average. A 2022 to 2023 study of four Bay counties found rising groundwater can flood low areas on its own, from below. That is one more reason shoreline and groundwater work would still be needed. <span class="cite">[<a href="#src25">25</a>]</span></p></details>
+<details class="q" id="q15"><summary>15. Would it protect Ocean Beach, Pacifica or Stinson Beach?</summary><p>No. Those face the open ocean, outside any Golden Gate line. A barrier could only protect shorelines inside the Bay.</p></details>
+<h2 class="topic" id="engineering">Engineering and risk</h2>
+<details class="q" id="q16"><summary>16. Can anything be built that deep, in currents that strong?</summary><p>Nobody knows yet, which is why we are asking for a study. The Golden Gate channel is about 115 m (377 ft) deep. The deepest sill of 18 major surge barriers reviewed in 2017 is Maeslant&#x27;s, about 17 m. Currents typically exceed 2.5 m a second, and sand waves up to 10 m high move on the seabed. We have found no published design or test for a movable gate near this depth. The Golden Gate Bridge&#x27;s south tower was built on bedrock 34 m below low water in the 1930s, so building in the strait is possible, but not yet at this depth. <span class="cite">[<a href="#src26">26</a>, <a href="#src12">12</a>, <a href="#src27">27</a>]</span></p></details>
+<details class="q" id="q17"><summary>17. What about earthquakes?</summary><p>This is a core design question. The San Andreas Fault runs offshore just west of the Golden Gate, and the USGS puts the chance of at least one magnitude 6.7 or larger quake in the Bay region between 2014 and 2043 at 72%. A barrier would have to survive shaking and still close afterward. We found no published seismic design standard for a large movable barrier; Japan has quake-resistant seabed gates, but much smaller. <span class="cite">[<a href="#src26">26</a>, <a href="#src28">28</a>, <a href="#src29">29</a>]</span></p></details>
+<details class="q" id="q18"><summary>18. What happens if it fails to close, or fails in a storm?</summary><p>Any barrier has to be judged on how it fails, not only on how it works. A BCDC planner warned in 2022 of &quot;a flood disaster of biblical proportions&quot; if a Golden Gate barrier failed. That is why shoreline defenses would still be needed behind it, and why a study must test backup systems and the worst case. <span class="cite">[<a href="#src4">4</a>]</span></p></details>
+<details class="q" id="q19"><summary>19. Would it protect against tsunamis?</summary><p>It would not be designed for them, and we would not claim it. A tsunami from Alaska would take about four to six hours to reach the California coast, which could be time to close some gate types; Venice&#x27;s gates rise in about 30 minutes, while Rotterdam&#x27;s need about two hours after ships are cleared. A tsunami from a nearby quake could leave far less time, and strong tsunami currents could damage gates. A study should check both. <span class="cite">[<a href="#src30">30</a>, <a href="#src31">31</a>, <a href="#src1">1</a>, <a href="#src32">32</a>]</span></p></details>
+<h2 class="topic" id="cost">Cost, money and time</h2>
+<details class="q" id="q20"><summary>20. What would it cost, and who would pay?</summary><p>Nobody can say yet. Our figures for the Richardson Bay pilot are planning estimates, and a full Golden Gate barrier has never been designed, so any number for it is a placeholder. For scale: Venice&#x27;s MOSE has an official fixed price of about EUR 5.5 billion, though Italian reporting in 2021 found the state had already paid its builder more than EUR 7 billion; the Corps&#x27; 2022 plan for New York Harbor was $52.6 billion; Texas&#x27;s coastal barrier was estimated at $34 billion, or $57 billion with inflation. So far our work has been donated, and we are asking the Bay Area&#x27;s wealthiest residents to fund the next step, an independent engineering study (see <a href="index.html#position">Where We Stand</a>). Building anything would still need public money; Corps projects are usually shared about 65% federal and 35% local. <span class="cite">[<a href="#src33">33</a>, <a href="#src34">34</a>, <a href="#src35">35</a>, <a href="#src36">36</a>]</span></p></details>
+<details class="q" id="q21"><summary>21. How long would it take?</summary><p>Years, even if every study came back positive. Rotterdam&#x27;s barrier took about six years to build (1991 to 1997). Venice&#x27;s first held back a high tide in October 2020, 17 years after construction began in 2003. Texas expects about 20 years to design and build its barrier. Our own outline for the Richardson Bay pilot is about ten years. <span class="cite">[<a href="#src1">1</a>, <a href="#src37">37</a>, <a href="#src33">33</a>, <a href="#src36">36</a>]</span></p></details>
+<details class="q" id="q22"><summary>22. Venice had a corruption scandal. How would you prevent that?</summary><p>Venice&#x27;s MOSE was hit by a 2014 scandal in which 35 people, including the mayor, were arrested. Open books are the best defense we know. We publish our models, data, assumptions and negative results, and any public project that followed would need independent oversight. <span class="cite">[<a href="#src38">38</a>]</span></p></details>
+<h2 class="topic" id="process">Approvals, process and the people behind it</h2>
+<details class="q" id="q23"><summary>23. Is the Army Corps study actually happening, and does it include a barrier?</summary><p>Congress authorized a nine-county Bay Area sea-level-rise study in 2024. As of February 2026 it was waiting for federal and local funds, with the State Coastal Conservancy planning to be the local sponsor. Its published description focuses on natural features and reuse of dredged sediment and does not mention a barrier. That is why we are asking that an operable barrier be added as one alternative to study. <span class="cite">[<a href="#src39">39</a>, <a href="#src40">40</a>]</span></p></details>
+<details class="q" id="q24"><summary>24. Who would have to approve it?</summary><p>Many agencies. The Army Corps would lead any federal study and permit work in the channel. BCDC&#x27;s jurisdiction runs to the Golden Gate (Point Bonita to Point Lobos). NOAA Fisheries reviews effects on listed fish. The National Park Service manages land on both sides, including Fort Point under the bridge&#x27;s south end. Federal agencies must also consult tribes. Others, such as the Coast Guard for navigation, would be involved too. <span class="cite">[<a href="#src41">41</a>, <a href="#src42">42</a>, <a href="#src43">43</a>, <a href="#src18">18</a>]</span></p></details>
+<details class="q" id="q25"><summary>25. Doesn&#x27;t Caltrans already have a plan for the Manzanita flooding?</summary><p>Yes. Caltrans is studying options for Highway 101 and Highway 1 at Manzanita, from raising the roads to rerouting ramps, with a draft environmental document planned for summer 2027. Its project page does not mention a barrier. A Richardson Bay pilot would have to be compared with that work, not run against it. <span class="cite">[<a href="#src44">44</a>]</span></p></details>
+<details class="q" id="q26"><summary>26. Who is behind this, and what do you get out of it?</summary><p>The project was started by Jim Palozola, a longtime Marin resident and businessman. See <a href="index.html#about">About This Project</a>. He has no property that a barrier would protect and no financial interest in the project. We are paying our own way and publishing everything pro bono.</p></details>
+<details class="q" id="q27"><summary>27. Why use AI for something this serious?</summary><p>AI helps us read the research and organize the questions quickly, and the site was drafted with its help and revised by hand. It does not replace engineers. Any design work would need licensed engineers, real models and independent review.</p></details>
+<details class="q" id="q28"><summary>28. Have tribes been consulted?</summary><p>Not yet. We are a private effort, not a government agency. Any federal study would have to consult tribes directly, and we would welcome their knowledge of the Bay before that. <span class="cite">[<a href="#src43">43</a>]</span></p></details>
+<h2 class="topic" id="faq-sources">Sources</h2>
+<div class="sources"><ol>
+<li id="src1">Rijkswaterstaat, Maeslantkering (Dutch), page modified May 22, 2026. <a href="https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/deltawerken/maeslantkering">https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/deltawerken/maeslantkering</a></li>
+<li id="src2">UK Environment Agency, The Thames Barrier, updated Mar 30, 2026. <a href="https://www.gov.uk/guidance/the-thames-barrier">https://www.gov.uk/guidance/the-thames-barrier</a></li>
+<li id="src3">Italian Ministry of Infrastructure and Transport, Sistema Mose (Italian), Oct 24, 2016. <a href="https://mit.gov.it/documentazione/sistema-mose-edilizia-statale">https://mit.gov.it/documentazione/sistema-mose-edilizia-statale</a></li>
+<li id="src4">Bland, A., &quot;Not Just Any Wall Anywhere,&quot; KneeDeep Times, Mar 21, 2022. <a href="https://www.kneedeeptimes.org/not-just-any-wall-anywhere/">https://www.kneedeeptimes.org/not-just-any-wall-anywhere/</a></li>
+<li id="src5">Gunther, A. (BCDC commissioner), &quot;Do We Want to Dam the Ocean?&quot;, Oct 4, 2021. <a href="https://andrewgunther.com/dam-the-ocean/">https://andrewgunther.com/dam-the-ocean/</a></li>
+<li id="src6">&quot;No, don&#x27;t dam the Golden Gate,&quot; San Francisco Chronicle Open Forum, Sept 18, 2021. <a href="https://www.pressreader.com/usa/san-francisco-chronicle-late-edition/20210918/281736977588136">https://www.pressreader.com/usa/san-francisco-chronicle-late-edition/20210918/281736977588136</a></li>
+<li id="src7">&quot;San Francisco Bay&#x27;s tides are going to rise. Should we dam the Golden Gate first?&quot;, San Francisco Chronicle, Aug 15, 2021. <a href="https://www.sfchronicle.com/climate/article/San-Francisco-Bay-s-tides-are-going-to-rise-16386134.php">https://www.sfchronicle.com/climate/article/San-Francisco-Bay-s-tides-are-going-to-rise-16386134.php</a></li>
+<li id="src8">Tam, L., &quot;Strategies for Managing Sea Level Rise,&quot; SPUR Urbanist, Nov 1, 2009 (summarizes BCDC 2007). <a href="https://www.spur.org/publications/urbanist-article/2009-11-01/strategies-managing-sea-level-rise">https://www.spur.org/publications/urbanist-article/2009-11-01/strategies-managing-sea-level-rise</a></li>
+<li id="src9">Fabian, J., king tides and record water levels, CBS San Francisco, Nov 24, 2026. <a href="https://www.cbsnews.com/sanfrancisco/news/king-tides-san-francisco-bay-area-flooding-storm-thanksgiving-week/">https://www.cbsnews.com/sanfrancisco/news/king-tides-san-francisco-bay-area-flooding-storm-thanksgiving-week/</a></li>
+<li id="src10">Rodriguez, O.R., Associated Press, &quot;West Coast king tides could break decades-old records,&quot; via PBS NewsHour, Nov 24, 2026. <a href="https://www.pbs.org/newshour/nation/west-coast-king-tides-could-break-decades-old-records-and-flood-communities">https://www.pbs.org/newshour/nation/west-coast-king-tides-could-break-decades-old-records-and-flood-communities</a></li>
+<li id="src11">Stanford Report on Hummel, M., Griffin, R., Arkema, K., Guerry, A., PNAS (2021), Jul 12, 2021. <a href="https://news.stanford.edu/stories/2021/07/economic-impacts-combatting-sea-level-rise">https://news.stanford.edu/stories/2021/07/economic-impacts-combatting-sea-level-rise</a></li>
+<li id="src12">Mooyaart, L.F., and Jonkman, S.N., Overview and Design Considerations of Storm Surge Barriers, J. Waterway, Port, Coastal, and Ocean Eng. 143(2), 2017. <a href="https://pure.tudelft.nl/ws/portalfiles/portal/12627619/WW937_p_LM.pdf">https://pure.tudelft.nl/ws/portalfiles/portal/12627619/WW937_p_LM.pdf</a></li>
+<li id="src13">Rijkswaterstaat, &quot;Keringleider: Sluiting Maeslantkering liep als een goed geoliede machine&quot; (Dutch), Dec 22, 2023. <a href="https://www.rijkswaterstaat.nl/nieuws/archief/2023/12/keringleider-sluiting-maeslantkering-liep-als-een-goed-geoliede-machine">https://www.rijkswaterstaat.nl/nieuws/archief/2023/12/keringleider-sluiting-maeslantkering-liep-als-een-goed-geoliede-machine</a></li>
+<li id="src14">Giupponi, C., and others, &quot;Boon and burden: economic performance and future perspectives of the Venice flood protection system,&quot; Regional Environmental Change 24, 44 (2024). <a href="https://link.springer.com/10.1007/s10113-024-02193-9">https://link.springer.com/10.1007/s10113-024-02193-9</a></li>
+<li id="src15">Mel, R.A., and others, The first operations of Mo.S.E. system, Estuarine, Coastal and Shelf Science 261, 107547, 2021. <a href="https://www.corila.it/wp-content/uploads/2021/10/1-s2.0-S0272771421003978-main.pdf">https://www.corila.it/wp-content/uploads/2021/10/1-s2.0-S0272771421003978-main.pdf</a></li>
+<li id="src16">Rodi Media, &quot;Maeslantkering voor het eerst spontaan dicht&quot; (Dutch), Dec 21, 2023. <a href="https://www.rodi.nl/schiedam/nieuws/107091/maeslantkering-voor-het-eerst-voor-t-eggie-dicht">https://www.rodi.nl/schiedam/nieuws/107091/maeslantkering-voor-het-eerst-voor-t-eggie-dicht</a></li>
+<li id="src17">Port of Oakland, &quot;Port of Oakland records 2.26 million TEUs last year,&quot; Jan 31, 2025. <a href="https://www.portofoakland.com/port-of-oakland-records-2-26-million-teus-last-year">https://www.portofoakland.com/port-of-oakland-records-2-26-million-teus-last-year</a></li>
+<li id="src18">NOAA Fisheries, Sacramento River Winter-run Chinook Salmon, updated Dec 10, 2025. <a href="https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/sacramento-river-winter-run-chinook-salmon">https://www.fisheries.noaa.gov/west-coast/endangered-species-conservation/sacramento-river-winter-run-chinook-salmon</a></li>
+<li id="src19">NOAA Fisheries, Green Sturgeon, updated Nov 13, 2025. <a href="https://www.fisheries.noaa.gov/species/green-sturgeon">https://www.fisheries.noaa.gov/species/green-sturgeon</a></li>
+<li id="src20">California Dept. of Fish and Wildlife, Commercial Pacific Herring Fishery resources, undated. <a href="https://wildlife.ca.gov/Fishing/Commercial/Herring/Resources">https://wildlife.ca.gov/Fishing/Commercial/Herring/Resources</a></li>
+<li id="src21">University of Padua news on Michielotto, A., and others, Nature Water, Jul 22, 2026. <a href="https://www.unipd.it/en/news/una-gestione-piu-selettiva-del-mose">https://www.unipd.it/en/news/una-gestione-piu-selettiva-del-mose</a></li>
+<li id="src22">Moraca, S., &quot;Mobile gates in Venice are changing the lagoon&#x27;s ecosystem,&quot; Nature Italy, Apr 11, 2022 (on Tognin and others, Science Advances 8(13), 2022). <a href="https://www.nature.com/articles/d43978-022-00045-w">https://www.nature.com/articles/d43978-022-00045-w</a></li>
+<li id="src23">Rios-Yunes, D., and others, Continental Shelf Research 254, 104904 (online Dec 17, 2022). <a href="https://edepot.wur.nl/584235">https://edepot.wur.nl/584235</a></li>
+<li id="src24">Downing-Kunz, M., and others, USGS, Water and Suspended-Sediment Flux Measurements at the Golden Gate, 2016-2017, Dec 29, 2017. <a href="https://www.sfei.org/sites/default/files/biblio_files/Downing-Kunzetal_2017GoldenGateReport_FINAL.pdf">https://www.sfei.org/sites/default/files/biblio_files/Downing-Kunzetal_2017GoldenGateReport_FINAL.pdf</a></li>
+<li id="src25">Romero, E.D., &quot;New Study Finds Rising Groundwater Is a Major Bay Area Flooding Risk,&quot; KQED, Jan 17, 2023 (updated Jul 15, 2024). <a href="https://kqed.org/news/11938215/new-study-finds-rising-groundwater-is-a-major-bay-area-flooding-risk">https://kqed.org/news/11938215/new-study-finds-rising-groundwater-is-a-major-bay-area-flooding-risk</a></li>
+<li id="src26">Cochrane, G.R., and others, California State Waters Map Series: Offshore of San Francisco, USGS Open-File Report 2015-1068, May 18, 2015. <a href="https://pubs.usgs.gov/publication/ofr20151068">https://pubs.usgs.gov/publication/ofr20151068</a></li>
+<li id="src27">Golden Gate Bridge District, A bathtub for the south tower, undated. <a href="https://www.goldengate.org/exhibits/a-bathtub-for-the-south-tower/">https://www.goldengate.org/exhibits/a-bathtub-for-the-south-tower/</a></li>
+<li id="src28">Aagaard, B.T., and others, Earthquake outlook for the San Francisco Bay region 2014-2043, USGS Fact Sheet 2016-3020, Jun 2016 (v1.1 Aug 2016). <a href="https://pubs.usgs.gov/publication/fs20163020">https://pubs.usgs.gov/publication/fs20163020</a></li>
+<li id="src29">Kanadevia (formerly Hitachi Zosen), Movable seawall and flap-gate breakwater, undated. <a href="https://kanadevia.com/english/business/field/infrastructure/movable-seawall.html">https://kanadevia.com/english/business/field/infrastructure/movable-seawall.html</a></li>
+<li id="src30">USGS, The SAFRR Tsunami Scenario, Fact Sheet 2013-3081, Aug 2013. <a href="https://pubs.usgs.gov/fs/2013/3081/pdf/fs2013-3081.pdf">https://pubs.usgs.gov/fs/2013/3081/pdf/fs2013-3081.pdf</a></li>
+<li id="src31">ABB (MOSE control-system supplier), &quot;ABB continua il viaggio d&#x27;innovazione che partì da Venezia&quot; (Italian), undated. <a href="https://new.abb.com/news/it/detail/76087/abb-continua-il-viaggio-dinnovazione-che-parti-da-venezia">https://new.abb.com/news/it/detail/76087/abb-continua-il-viaggio-dinnovazione-che-parti-da-venezia</a></li>
+<li id="src32">Rijkswaterstaat, Maeslant Barrier, page modified Jan 22, 2026. <a href="https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier">https://www.rijkswaterstaat.nl/en/projects/iconic-structures/maeslant-barrier</a></li>
+<li id="src33">Consorzio Venezia Nuova, Il Mose (Italian), page modified Nov 21, 2024. <a href="https://mosevenezia.eu/mose/">https://mosevenezia.eu/mose/</a></li>
+<li id="src34">Il Fatto Quotidiano, &quot;Mose, i costi per lo Stato lievitano (ancora): da 5 a 7 miliardi&quot; (Italian), May 30, 2021. <a href="https://www.ilfattoquotidiano.it/2021/05/30/mose-i-costi-per-lo-stato-lievitano-ancora-da-5-a-7-miliardi-il-rischio-fallimento-tra-debiti-e-consulenze-da-1-100-euro-al-giorno/6214145/">https://www.ilfattoquotidiano.it/2021/05/30/mose-i-costi-per-lo-stato-lievitano-ancora-da-5-a-7-miliardi-il-rischio-fallimento-tra-debiti-e-consulenze-da-1-100-euro-al-giorno/6214145/</a></li>
+<li id="src35">Landers, J., &quot;Federal plan calls for storm surge barriers to protect New York metro area,&quot; ASCE Civil Engineering Source, Nov 29, 2022. <a href="https://asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/11/federal-plan-calls-for-storm-surge-barriers-to-protect-new-york-metro-area">https://asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/11/federal-plan-calls-for-storm-surge-barriers-to-protect-new-york-metro-area</a></li>
+<li id="src36">Douglas, E., and Foxhall, E., &quot;Texas Ike Dike coastal barrier project could cost $57 billion with inflation,&quot; Texas Tribune, Sept 28, 2023. <a href="https://www.texastribune.org/2023/09/28/texas-ike-dike-coastal-barrier-army-corps/">https://www.texastribune.org/2023/09/28/texas-ike-dike-coastal-barrier-army-corps/</a></li>
+<li id="src37">AGI, first MOSE operation against a high tide (Italian), Oct 3, 2020. <a href="https://www.agi.it/cronaca/news/2020-10-03/mose-venezia-paratoie-san-marco-marea-9838047/">https://www.agi.it/cronaca/news/2020-10-03/mose-venezia-paratoie-san-marco-marea-9838047/</a></li>
+<li id="src38">ANSA, &quot;Venice mayor among 35 arrested in flood-system probe,&quot; Jun 4, 2014. <a href="https://www.ansa.it/english/news/2014/06/04/venice-mayor-among-35-arrested-in-flood-system-probe-update2_0dfcb310-ee61-4855-a020-fda202870beb.html">https://www.ansa.it/english/news/2014/06/04/venice-mayor-among-35-arrested-in-flood-system-probe-update2_0dfcb310-ee61-4855-a020-fda202870beb.html</a></li>
+<li id="src39">California State Coastal Conservancy, Staff Recommendation, SF Bay Shoreline Flood Risk Management Funding Studies, Feb 19, 2026. <a href="https://scc.ca.gov/webmaster/ftp/pdf/sccbb/2026/0219/20260219Board08_Flood_Studies.pdf">https://scc.ca.gov/webmaster/ftp/pdf/sccbb/2026/0219/20260219Board08_Flood_Studies.pdf</a></li>
+<li id="src40">California State Coastal Conservancy, meeting minutes of Feb 19, 2026 (board packet Apr 23, 2026). <a href="https://scc.ca.gov/webmaster/ftp/pdf/sccbb/2026/0423/20260423Board02_Feb_2026_Meeting_Minutes.pdf">https://scc.ca.gov/webmaster/ftp/pdf/sccbb/2026/0423/20260423Board02_Feb_2026_Meeting_Minutes.pdf</a></li>
+<li id="src41">BCDC, Jurisdiction, undated. <a href="https://www.bcdc.ca.gov/resources/jurisdiction/">https://www.bcdc.ca.gov/resources/jurisdiction/</a></li>
+<li id="src42">National Park Service, Fort Point National Historic Site, undated. <a href="https://www.nps.gov/places/000/fort-point-national-historic-site.htm">https://www.nps.gov/places/000/fort-point-national-historic-site.htm</a></li>
+<li id="src43">Advisory Council on Historic Preservation, Section 106 questions and answers, undated. <a href="https://www.achp.gov/node/9870">https://www.achp.gov/node/9870</a></li>
+<li id="src44">Caltrans District 4, US-101, State Route 1 Sea-Level Rise Project, undated (copyright 2026). <a href="https://dot.ca.gov/caltrans-near-me/district-4/d4-projects/d4-marin-sea-level-rise">https://dot.ca.gov/caltrans-near-me/district-4/d4-projects/d4-marin-sea-level-rise</a></li>
+</ol></div>
+
+
+  <div class="ask">
+    <h2>Have a question we haven't answered?</h2>
+    <p>Write to Jim Palozola at <a href="mailto:jimpalozola@gmail.com?subject=Golden%20Gate%20Barrier%20question">jimpalozola@gmail.com</a>. Good questions, especially hard ones, will be added here.</p>
+  </div>
+</main>
+
+<a href="#top" class="totop" id="totop" onclick="window.scrollTo({top:0});return false;">&uarr; Top</a>
+
+<footer>
+  <p>Golden Gate Barrier Project · Marin County, California · 2026</p>
+  <p><a href="index.html">Home</a> · <a href="index.html#options">Barrier Options</a> · <a href="index.html#join">Join In</a> · <a href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">Feasibility Study</a> · <a href="how-it-works.html">How MOSE Works</a> · <a href="media.html">Media</a></p>
+</footer>
+
+<script>
+(function(){
+  var qs = Array.prototype.slice.call(document.querySelectorAll('details.q'));
+  var btn = document.getElementById('toggleAll');
+  function sync(){
+    var allOpen = qs.every(function(d){return d.open;});
+    btn.textContent = allOpen ? 'Close all' : 'Open all';
+    btn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(){
+    var open = !qs.every(function(d){return d.open;});
+    qs.forEach(function(d){d.open = open;});
+    sync();
+  });
+  qs.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      sync();
+      // keep the address bar pointing at the open question so it can be shared
+      if (d.open && history.replaceState) history.replaceState(null, '', '#' + d.id);
+    });
+  });
+  // a link like faq.html#q9 opens that question
+  function openFromHash(){
+    var id = location.hash.slice(1);
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+  var top = document.getElementById('totop');
+  window.addEventListener('scroll', function(){ top.classList.toggle('show', window.scrollY > 700); }, {passive:true});
+})();
+</script>
+</body>
+</html>
