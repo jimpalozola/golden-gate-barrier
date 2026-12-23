@@ -11,7 +11,7 @@
   body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 
   /* ---- canvas band ---- */
-  #stage{position:relative;flex:1 1 auto;min-height:260px;touch-action:pan-y;overflow:hidden}
+  #stage{position:relative;flex:1 1 0;min-height:260px;touch-action:pan-y;overflow:hidden}
   #stage canvas{display:block;width:100%;height:100%}
   .lbl{position:absolute;z-index:15;font-size:11.5px;color:#eaf2f8;background:rgba(10,22,32,.82);
        border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:3px 8px;pointer-events:none;white-space:nowrap}
@@ -39,6 +39,7 @@
   @media (max-width:700px){
     #stage{flex:0 0 auto;width:100%;height:min(66vw,58vh)}
   }
+  @media (max-width:620px){#hint{display:none}.lbl,.label,.callout{font-size:10px!important;padding:2px 5px!important}}
   @media (max-width:520px){
     .bar button{flex:1 1 100%}
     .lbl{font-size:10.5px;padding:2px 6px}
@@ -64,18 +65,19 @@
  </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/js/gate-world.js"></script>
 <script>
 const stage = document.getElementById('stage');
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x9dbfd4);
-scene.fog = new THREE.FogExp2(0x9dbfd4, 0.004);
+const KIT=GG.kit, noise=KIT.waveTexture();
+scene.background = new THREE.Color(0xdfe7e8).convertSRGBToLinear();
 const stageW = ()=>stage.clientWidth || 1;
 const stageH = ()=>stage.clientHeight || 1;
 
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(stageW(), stageH());
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.localClippingEnabled = true;
+renderer.localClippingEnabled = true; renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.NoToneMapping; renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 const camera = new THREE.PerspectiveCamera(50, stageW()/stageH(), 0.5, 2000);
 
@@ -94,25 +96,25 @@ function fitFov(){
 }
 fitFov();
 
-scene.add(new THREE.HemisphereLight(0xe8f1f8, 0x33434e, 0.9));
-const sun = new THREE.DirectionalLight(0xfff2d9, 0.9);
-sun.position.set(-120, 180, -140);
+scene.add(new THREE.HemisphereLight(0xf2f7f9, 0x7c8a8c, 0.62));
+const sun = new THREE.DirectionalLight(0xfff4e2, 0.85);
+sun.position.set(-70, 130, -120); sun.castShadow=true; Object.assign(sun.shadow.camera,{left:-90,right:90,top:80,bottom:-80,far:420}); sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-.0008; sun.shadow.normalBias=.15; sun.shadow.radius=4;
 scene.add(sun);
 
 const clip = new THREE.Plane(new THREE.Vector3(0,0,1), 8);
 
 // ---------- seabed & shore ----------
 const sandMat = new THREE.MeshPhongMaterial({color:0xb0a184, side:THREE.DoubleSide, clippingPlanes:[clip]});
-const seabed = new THREE.Mesh(new THREE.PlaneGeometry(600,600), sandMat);
-seabed.rotation.x = -Math.PI/2; seabed.position.y = 1.5;
-scene.add(seabed);
-const deepFloor = new THREE.Mesh(new THREE.PlaneGeometry(600,600),
-  new THREE.MeshPhongMaterial({color:0x8a7c62}));
-deepFloor.rotation.x = -Math.PI/2; deepFloor.position.y = -14.2;
-scene.add(deepFloor);
+const tex=(base,draw,rx,ry)=>{ const t=KIT.canvasTex(512,512,(c,w,h)=>{ c.fillStyle=base; c.fillRect(0,0,w,h); draw(c,w,h); },true); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rx,ry); return t; };
+const speck=(c,w,h,n,cols,a,s0)=>{ for(let i=0;i<n;i++){ c.fillStyle=cols[i%cols.length]; c.globalAlpha=Math.random()*a; c.beginPath(); c.ellipse(Math.random()*w,Math.random()*h,s0*(.4+Math.random()*2),s0*(.3+Math.random()),Math.random()*3,0,7); c.fill(); } c.globalAlpha=1; };
+// a block of bay floor with the foundation set into it, cut open along the front like a museum model
+const soilShape=new THREE.Shape(); [[-60,-22],[74,-22],[74,1.5],[35,1.5],[35,-14],[-17,-14],[-17,1.5],[-60,1.5]].forEach(([x,y],i)=>i?soilShape.lineTo(x,y):soilShape.moveTo(x,y));
+const soilT=tex('#8d7a5c',(c,w,h)=>{ for(let y=0;y<h;y+=1){ c.fillStyle='rgba('+(y%97<40?'70,54,36':'190,168,128')+','+(.05+.12*Math.abs(Math.sin(y*.05)+.5*Math.sin(y*.13)))+')'; c.fillRect(0,y,w,1); } speck(c,w,h,2600,['#4f3f2a','#c9b48a','#6f5d43','#dccba6'],.5,1.6); },1/46,1/46);
+const soil=new THREE.Mesh(new THREE.ExtrudeGeometry(soilShape,{depth:52,bevelEnabled:false}),new THREE.MeshStandardMaterial({map:soilT,roughness:1})); soil.position.z=-7.9; soil.castShadow=soil.receiveShadow=true; scene.add(soil);
 
-const concMat = new THREE.MeshPhongMaterial({color:0x8a979e, side:THREE.DoubleSide, clippingPlanes:[clip]});
-const embank = new THREE.Mesh(new THREE.BoxGeometry(26,30,46), concMat);
+const concT=tex('#a4a69f',(c,w,h)=>speck(c,w,h,3800,['#7d807a','#c5c6bf','#8f918a','#dcdcd4'],.35,1.5),.05,.05), concT2=concT.clone(); concT2.repeat.set(1.6,.8); concT2.needsUpdate=true;
+const concMat = new THREE.MeshStandardMaterial({map:concT2, roughness:.95, side:THREE.DoubleSide, clippingPlanes:[clip]});
+const _e=0; const embank = new THREE.Mesh(new THREE.BoxGeometry(26,30,46), concMat);
 embank.position.set(48,1,-3); scene.add(embank);
 
 // ---------- caisson (clipped for cutaway) ----------
@@ -121,17 +123,17 @@ caisson.position.set(9,-6,-3); scene.add(caisson);
 // ghost neighbor caisson
 const ghostConcMat = new THREE.MeshPhongMaterial({color:0x8a979e, transparent:true, opacity:0.25, clippingPlanes:[clip]});
 const gCaisson = new THREE.Mesh(new THREE.BoxGeometry(30,16,46), ghostConcMat);
-gCaisson.position.set(-32,-6,-3); scene.add(gCaisson);
+gCaisson.visible=false;
 
 // cut faces at z=-8
-const cutMat = new THREE.MeshBasicMaterial({color:0x66757d});
+const cutMat = new THREE.MeshStandardMaterial({map:concT2, color:0xb9bcb6, roughness:1});
 function cutFace(w,h,x,y){
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), cutMat);
   m.position.set(x,y,-7.98); scene.add(m);
 }
 cutFace(52,6,9,-1);      // above tunnel
 cutFace(52,5,9,-11.5);   // below tunnel
-const cutMat2 = new THREE.MeshBasicMaterial({color:0x77868e});
+const cutMat2 = cutMat;
 const eCut = new THREE.Mesh(new THREE.PlaneGeometry(26,30), cutMat2);
 eCut.position.set(48,1,-7.98); scene.add(eCut);
 
@@ -170,10 +172,12 @@ hat.position.y=1.9; eng.add(hat);
 eng.position.set(16,-9,-4.5); scene.add(eng);
 
 // ---------- water ----------
-const water = new THREE.Mesh(new THREE.PlaneGeometry(600,600),
-  new THREE.MeshPhongMaterial({color:0x2e7ea8, transparent:true, opacity:0.42, side:THREE.DoubleSide, shininess:100}));
-water.rotation.x = -Math.PI/2; water.position.y = 13;
-scene.add(water);
+const water=new THREE.Group(); scene.add(water);
+{ const W0=-60,W1=35,Z0=-7.9,Z1=44.1, bodyM=new THREE.MeshBasicMaterial({color:0x2c8ba0,transparent:true,opacity:.20,depthWrite:false,side:THREE.DoubleSide});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(W1-W0,11.5,Z1-Z0),bodyM); body.position.set((W0+W1)/2,7.25,(Z0+Z1)/2); body.renderOrder=6; water.add(body);
+  const nT=noise.clone(); nT.needsUpdate=true; nT.wrapS=nT.wrapT=THREE.RepeatWrapping; nT.repeat.set(2.4,1.4);
+  const top=new THREE.Mesh(new THREE.PlaneGeometry(W1-W0,Z1-Z0),new THREE.MeshStandardMaterial({color:0x5fb3bf,normalMap:nT,normalScale:new THREE.Vector2(.7,.7),roughness:.16,metalness:.1,transparent:true,opacity:.44,depthWrite:false,side:THREE.DoubleSide})); top.rotation.x=-Math.PI/2; top.position.set((W0+W1)/2,13,(Z0+Z1)/2); top.renderOrder=7; water.add(top); water.userData.n=nT;
+  const ed=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(W1-W0,11.5,Z1-Z0)),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55})); ed.position.copy(body.position); water.add(ed); }
 
 // ---------- recess outline on caisson top ----------
 const recess = new THREE.Mesh(new THREE.BoxGeometry(21.5,0.5,20.5),
@@ -194,7 +198,7 @@ scene.add(hinge);
 const gate = new THREE.Group();
 gate.position.set(0,2.6,8);
 scene.add(gate);
-const shellMat = new THREE.MeshPhongMaterial({color:0xf1c40f, transparent:true, opacity:0.5, side:THREE.DoubleSide});
+const shellMat = new THREE.MeshPhongMaterial({color:0xf1b80f, transparent:true, opacity:0.5, side:THREE.DoubleSide});
 const shell = new THREE.Mesh(new THREE.BoxGeometry(20,3,20), shellMat);
 shell.position.set(0,0,-10);
 gate.add(shell);
@@ -212,12 +216,13 @@ const airVol = new THREE.Mesh(new THREE.BoxGeometry(17,2.2,1), airMat); gate.add
 
 // ghost neighbor gate
 const ghostGate = new THREE.Group();
-ghostGate.position.set(-22,2.6,8); scene.add(ghostGate);
+ghostGate.position.set(-22,2.6,8); ghostGate.visible=false; scene.add(ghostGate);
 const gShell = new THREE.Mesh(new THREE.BoxGeometry(20,3,20),
   new THREE.MeshPhongMaterial({color:0xf1c40f, transparent:true, opacity:0.16}));
 gShell.position.set(0,0,-10); ghostGate.add(gShell);
 
 // ---------- compressor building on shore ----------
+const winB=new THREE.Mesh(new THREE.BoxGeometry(8.6,1.6,.1),new THREE.MeshPhongMaterial({color:0x2b3b44})); winB.position.set(48,19.6,-8.06); scene.add(winB);
 const bldg = new THREE.Mesh(new THREE.BoxGeometry(11,6,10),
   new THREE.MeshPhongMaterial({color:0xe8e2d4}));
 bldg.position.set(48,19,-3); scene.add(bldg);
@@ -262,16 +267,16 @@ function bubblePath(t, out){
 
 // ---------- labels ----------
 const labelDefs = [
-  {t:'Flap gate — hollow steel box', side:'L', a:()=>gateLocal(0,2,-18,_v)},
-  {t:'Water ballast (holds gate down)', side:'L', a:()=>gateLocal(0,0,-16,_v)},
-  {t:'Compressed air (expels ballast)', side:'L', a:()=>gateLocal(0,0.6,-3,_v)},
-  {t:'Hinge + junction box', side:'L', a:new THREE.Vector3(0,1.8,8.6)},
-  {t:'Seabed recess (gate lies flush)', side:'L', a:new THREE.Vector3(9.8,2.1,-4)},
-  {t:'Concrete caisson (prefab, sunk)', side:'R', a:new THREE.Vector3(24,-1.5,-8)},
-  {t:'Service tunnel + systems gallery', side:'R', a:new THREE.Vector3(14,-6.5,-7.6)},
-  {t:'Air + power lines to every gate', side:'R', a:new THREE.Vector3(28,-5,-6.4)},
-  {t:'Shore plant: compressors + control', side:'R', a:new THREE.Vector3(48,21,-3)},
-  {t:'Lagoon water level', side:'R', a:new THREE.Vector3(-6,13,-24)}
+  {t:'Shore plant: compressors and controls', side:'L', a:new THREE.Vector3(52,20,-8)},
+  {t:'Air and power lines to every gate', side:'L', a:new THREE.Vector3(33,-4.9,-6.6)},
+  {t:'Service tunnel', side:'L', a:new THREE.Vector3(27,-7.4,-7.6)},
+  {t:'Concrete foundation, sunk into the seabed', side:'L', a:new THREE.Vector3(24,-11.5,-8)},
+  {t:'Water level', side:'R', a:new THREE.Vector3(-44,13,20)},
+  {t:'The gate, a hollow steel box', side:'R', a:()=>gateLocal(-9,1.4,-16,_v)},
+  {t:'Compressed air pushes the water out', side:'R', a:()=>gateLocal(-7,0.6,-4,_v)},
+  {t:'Water inside holds the gate down', side:'R', a:()=>gateLocal(-8,0,-18,_v)},
+  {t:'Hinge', side:'R', a:new THREE.Vector3(-9.6,2.6,8)},
+  {t:'Slot where the gate lies flush', side:'R', a:new THREE.Vector3(-10,2.1,-8)}
 ];
 const leaderSVG = document.getElementById('leader');
 leaderSVG.setAttribute('width', stageW()); leaderSVG.setAttribute('height', stageH());
@@ -280,7 +285,7 @@ const labels = labelDefs.map((d,i)=>{
   el.className = 'lbl'; el.textContent = d.t;
   stage.appendChild(el);
   const line = document.createElementNS('http://www.w3.org/2000/svg','line');
-  line.setAttribute('stroke','rgba(255,255,255,0.55)');
+  line.setAttribute('stroke','rgba(18,38,46,0.45)');
   line.setAttribute('stroke-width','1');
   leaderSVG.appendChild(line);
   const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
@@ -288,7 +293,8 @@ const labels = labelDefs.map((d,i)=>{
   leaderSVG.appendChild(dot);
   return {d, el, line, dot};
 });
-let labelsOn = true;
+let labelsOn = innerWidth>620;
+if(!labelsOn) document.getElementById('lblBtn').textContent='Show labels';
 const nL = labelDefs.filter(x=>x.side==='L').length;
 const nR = labelDefs.length - nL;
 function layoutLabels(){
@@ -339,8 +345,8 @@ document.getElementById('xrayBtn').onclick = function(){
 };
 
 // ---------- camera orbit ----------
-let theta = 3.6, phi = 1.2, radius = 100;
-const target = new THREE.Vector3(10, 2, 0);
+let theta = 3.52, phi = 1.22, radius = 104;
+const target = new THREE.Vector3(7, 1, 0);
 let dragging=false, px=0, py=0;
 renderer.domElement.addEventListener('mousedown',e=>{dragging=true;px=e.clientX;py=e.clientY});
 addEventListener('mouseup',()=>dragging=false);
@@ -388,6 +394,8 @@ addEventListener('orientationchange', ()=>setTimeout(resize,150));
 const MAXDEG = 50;
 const clock = new THREE.Clock();
 const _b = new THREE.Vector3();
+scene.traverse(o=>{ if(!o.isMesh||o.parent===water) return; const m=o.material; if(m.isMeshPhongMaterial&&!m.userData.d){ m.userData.d=1; m.color.convertSRGBToLinear(); } else if(m.isMeshBasicMaterial&&!m.userData.d){ m.userData.d=1; m.color.convertSRGBToLinear(); } if(!m.transparent){ o.castShadow=true; o.receiveShadow=true; } });
+shell.castShadow=true;
 function animate(){
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.1);
@@ -425,7 +433,7 @@ function animate(){
   if(!raising && airFrac<0.02) s += 'At rest: gate flooded with water ballast, lying flat in its seabed recess. Ships pass freely above.';
   else if(raising && lift<0.05) s += 'Phase 1: compressors on shore push air through the service tunnel and hinge into the gate, expelling ballast water.';
   else if(raising && airFrac<0.98) s += 'Phase 2: buoyancy takes over — the gate pivots up on its hinges. No motors; air does all the work.';
-  else if(raising) s += 'Raised: the gate leans into the sea at ~50&deg;, holding back the tide. Takes ~30 min for all 78 gates.';
+  else if(raising) s += 'Raised: the gate stands at about 50&deg;, holding back the tide. All 78 take about half an hour.';
   else s += 'Lowering: air vents out, seawater refloods the gate, and it sinks back flush with the seabed.';
   statusEl.innerHTML = s;
 
@@ -434,7 +442,7 @@ function animate(){
     target.y + radius*Math.cos(phi),
     target.z + radius*Math.sin(phi)*Math.cos(theta));
   camera.lookAt(target);
-  renderer.render(scene, camera);
+  water.userData.n.offset.set(t*.004,t*.007); renderer.render(scene, camera);
   layoutLabels();
 }
 animate();

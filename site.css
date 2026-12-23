@@ -1,0 +1,68 @@
+/* Golden Gate Barrier: shared styles.
+   Colour has a job here. Yellow is always a gate. Orange (the bridge's own
+   International Orange) is always the danger line or a link. */
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(assets/fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(assets/fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(assets/fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(assets/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:200 900;font-display:swap;src:url(assets/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-serif-4-latin-wght-italic.woff2) format("woff2")}
+:root{--ink:#12262e;--strait:#1b4a5c;--fog:#e6ebea;--land:#ccd4cf;--orange:#b23226;--gate:#f1c40f;--slate:#4a5e66;--rule:#c3cdcb;
+  --serif:"Source Serif 4",Georgia,serif;--sans:Barlow,"Helvetica Neue",Arial,sans-serif;--cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--fog);color:var(--ink);font:400 1.16rem/1.6 var(--serif)}
+[id]{scroll-margin-top:4.5rem}
+img,video,svg{display:block;max-width:100%;height:auto}
+a{color:var(--orange);text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gate);outline-offset:3px}
+.wrap{max-width:76rem;margin:0 auto;padding:0 1.5rem}
+.text{max-width:39rem}
+.text p+p,.text blockquote+p,.text p+blockquote,.stack>*+*{margin-top:1.1rem}
+h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.6vw,4.6rem);letter-spacing:-.005em}
+h2{font-size:clamp(2rem,3.8vw,3rem);margin-bottom:1.3rem}
+h3{font-size:1.6rem;margin:2.6rem 0 .8rem}
+section.band{padding:4.8rem 0}
+.dark{background:var(--ink);color:#e9efee}
+.dark a{color:var(--gate)}
+.note,figcaption,.small{font-family:var(--sans);font-size:.94rem;line-height:1.5;color:var(--slate)}
+.dark .note,.dark figcaption{color:#a9bbc0}
+figcaption{margin-top:.7rem;max-width:46rem}
+sup a{font-family:var(--sans);font-size:.72rem;font-weight:600;text-decoration:none;padding:0 .12em}
+sup{line-height:0}
+/* bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);font-family:var(--sans)}
+.bar .wrap{display:flex;align-items:center;gap:2rem;min-height:3.6rem}
+.bar .name{font:600 1.35rem/1 var(--cond);color:#fff;text-decoration:none;white-space:nowrap}
+.bar nav{margin-left:auto;display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{color:#c8d5d8;text-decoration:none;font-weight:500;font-size:1rem;white-space:nowrap;padding:.6rem 0;border-bottom:3px solid transparent}
+.bar nav a:hover,.bar nav a[aria-current]{color:#fff;border-color:var(--gate)}
+.btn{display:inline-block;font:600 1.05rem/1 var(--sans);padding:.95rem 1.3rem;border-radius:3px;background:var(--gate);color:var(--ink)!important;text-decoration:none;border:2px solid var(--gate);cursor:pointer}
+.btn:hover{background:#ffd93b;border-color:#ffd93b}
+.btn.line{background:none;color:#fff!important;border-color:#8ea5ac}
+.btn.line:hover{border-color:#fff;background:none}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+/* page title on inner pages */
+.title{background:var(--ink);color:#fff;padding:3.2rem 0 3rem}
+.title p{color:#c8d5d8;max-width:40rem;margin-top:.9rem}
+.title h1{font-size:clamp(2.3rem,4.6vw,3.6rem)}
+footer{background:var(--ink);color:#a9bbc0;font:400 1rem/1.6 var(--sans);padding:2.4rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
+footer a{color:#dfe8ea}
+.video{position:relative;aspect-ratio:16/9;margin:1.2rem 0 .6rem;background:var(--ink)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:760px){
+  body{font-size:1.08rem}
+  .wrap{padding:0 1.15rem}
+  section.band{padding:3.2rem 0}
+  .bar .wrap{flex-direction:column;align-items:flex-start;gap:0;padding-top:.75rem}
+  .bar nav{margin:0;width:100%;gap:1.25rem}
+  .bar nav a{padding:.55rem 0}
+  [id]{scroll-margin-top:6rem}
+}

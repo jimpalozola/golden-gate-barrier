@@ -11,7 +11,7 @@
   body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 
   /* ---- canvas band ---- */
-  #stage{position:relative;flex:1 1 auto;min-height:240px;background:#b8d4e3;touch-action:pan-y;overflow:hidden}
+  #stage{position:relative;flex:1 1 0;min-height:240px;background:#b8d4e3;touch-action:pan-y;overflow:hidden}
   #stage canvas{display:block;width:100%;height:100%}
   #hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.6);
         font-size:12px;background:rgba(10,20,30,.5);padding:5px 14px;border-radius:20px;pointer-events:none}
@@ -109,6 +109,7 @@
  </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/js/gate-world.js"></script>
 <script>
 const EMBED = new URLSearchParams(location.search).has('embed');
 if(EMBED) document.body.classList.add('embed');
@@ -116,16 +117,18 @@ if(new URLSearchParams(location.search).has('inline')) document.body.classList.a
 const stage = document.getElementById('stage');
 const stageW = ()=>stage.clientWidth || 1, stageH = ()=>stage.clientHeight || 1;
 
+const KIT = GG.kit, LITE = KIT.LITE, STILL = new URLSearchParams(location.search).has('still');
 const scene = new THREE.Scene();
-let fogOn = true;
+let fogOn = false, fogK = 0;
 scene.fog = new THREE.FogExp2(0xbcd9ea, 0.0011);
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(stageW(), stageH());
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,LITE?1.5:2));
+renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
-const camera = new THREE.PerspectiveCamera(55, stageW()/stageH(), 1, 6000);
+const camera = new THREE.PerspectiveCamera(55, stageW()/stageH(), 1, 12000);
 const BASE_VFOV = 55, MIN_HFOV = 78, MAX_HFOV = 100;
 function fitFov(){
   const aspect = stageW()/stageH();
@@ -173,12 +176,13 @@ function polyEdgeDist(x,y,P){ let d=1e9; for(let i=0;i<P.length;i++){ const v=se
 function roadDist(x,y){ let d=1e9; for(let i=0;i<R101_PX.length-1;i++){ const v=segDist(x,y,R101_PX[i],R101_PX[i+1]); if(v<d) d=v; } return d; }
 function shoreDist(x,y){ let d=1e9; for(const [a,b] of SHORE){ const s=segDist(x,y,a,b); if(s<d) d=s; } return d; }
 const cx=v=>Math.max(0.5,Math.min(W-0.5,v)), cy=v=>Math.max(0.5,Math.min(H-0.5,v));
+const EAST=py=>926+Math.min(1,-py/60)*(42*Math.sin(py*.013)+20*Math.sin(py*.037+1));
 function isWater(px,py){
   if(px>1520 && py<950) return false;           // Tiburon / Belvedere shore, far east
   if(px>W) return true;                          // open bay east of Strawberry Point (Audubon Sanctuary) and toward Belvedere
   if(py<0){                                      // beyond the traced area to the north
     if(px>150 && px<470 && py>-420) return true; // upper Richardson Bay continues toward Mill Valley
-    if(px>926) return true;                      // sanctuary waters east of Strawberry
+    if(px>EAST(py) && py>-640) return true;                      // sanctuary waters east of Strawberry
     return false;
   }
   if(py>H) return px>905;                        // south: Sausalito shore, open bay to its east
@@ -206,7 +210,7 @@ function groundPx(px,py){
   let d = (px>1520 && py<950) ? px-1520 : shoreDist(cx(px),cy(py)) + out*0.5;
   if(py<0){                                       // ease the land beyond the traced area down to the new open water
     const rx = px<150 ? 150-px : px>470 ? px-470 : 0, ry = py<-420 ? -420-py : 0;
-    d = Math.min(d, Math.hypot(rx,ry), px<926 ? 926-px : 1e9);
+    d = Math.min(d, Math.hypot(rx,ry), px<EAST(py) ? EAST(py)-px : 1e9);
   }
   if(px>W && px<=1520) d = Math.min(d, 2);
   if(py>H && px<=905) d = Math.min(d, 905-px + 0.5);
@@ -238,42 +242,16 @@ const hemi = new THREE.HemisphereLight(0xdfeaf2, 0x3a4a3c, 0.85); scene.add(hemi
 const sun = new THREE.DirectionalLight(0xfff2d9, 1.1);
 sun.castShadow = true;
 Object.assign(sun.shadow.camera,{left:-700,right:700,top:700,bottom:-700,far:2600});
-sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-0.0008;
+sun.shadow.mapSize.set(LITE?1024:4096,LITE?1024:4096); sun.shadow.bias=-0.0006; sun.shadow.normalBias=1.2;
 scene.add(sun, sun.target); sun.target.position.set(120,0,0);
-const moon = new THREE.DirectionalLight(0x8fa8c8, 0); scene.add(moon);
-const skyMat = new THREE.ShaderMaterial({
-  side:THREE.BackSide, depthWrite:false, fog:false,
-  uniforms:{ top:{value:new THREE.Color(0x4f8fc4)}, hor:{value:new THREE.Color(0xbcd9ea)} },
-  vertexShader:'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-  fragmentShader:'uniform vec3 top; uniform vec3 hor; varying vec3 vP; void main(){ float h=clamp(normalize(vP).y,0.0,1.0); gl_FragColor=vec4(mix(hor,top,pow(h,0.5)),1.0); }'
-});
-const sky = new THREE.Mesh(new THREE.SphereGeometry(3000,24,16), skyMat); scene.add(sky);
-function glowTexture(inner, outer){
-  const c=document.createElement('canvas'); c.width=c.height=128;
-  const g=c.getContext('2d'), gr=g.createRadialGradient(64,64,0,64,64,64);
-  gr.addColorStop(0,inner); gr.addColorStop(0.25,outer); gr.addColorStop(1,'rgba(255,255,255,0)');
-  g.fillStyle=gr; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(c);
-}
-const sunBall = new THREE.Mesh(new THREE.SphereGeometry(34,16,16), new THREE.MeshBasicMaterial({color:0xffe9b0, fog:false}));
-scene.add(sunBall);
-const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture('rgba(255,244,214,1)','rgba(255,214,150,.45)'),
-  blending:THREE.AdditiveBlending, depthWrite:false, fog:false, transparent:true}));
-sunGlow.scale.set(600,600,1); scene.add(sunGlow);
-const moonBall = new THREE.Mesh(new THREE.SphereGeometry(22,16,16), new THREE.MeshBasicMaterial({color:0xdfe7f2, fog:false, transparent:true, opacity:0}));
-scene.add(moonBall);
-const starPos=[];
-for(let i=0;i<700;i++){ const th=Math.random()*Math.PI*2, ph=Math.random()*Math.PI*0.48, r=2700;
-  starPos.push(r*Math.sin(ph)*Math.cos(th), r*Math.cos(ph)+50, r*Math.sin(ph)*Math.sin(th)); }
-const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos,3));
-const starMat = new THREE.PointsMaterial({color:0xffffff,size:2.2,transparent:true,opacity:0,sizeAttenuation:false,fog:false});
-scene.add(new THREE.Points(starGeo,starMat));
+const noise=KIT.waveTexture(), U_=KIT.skyUniforms(noise), sky=KIT.makeSky(U_); scene.add(sky);
 
 // ---------- terrain ----------
 const TERR_W=2300, TERR_D=2000, TCX=150, TCZ=0;
 (function buildTerrain(){
-  const g = new THREE.PlaneGeometry(TERR_W,TERR_D,260,226); g.rotateX(-Math.PI/2);
+  const g = new THREE.PlaneGeometry(TERR_W,TERR_D,LITE?230:380,LITE?200:330); g.rotateX(-Math.PI/2);
   const p = g.attributes.position, col = new Float32Array(p.count*3), c = new THREE.Color();
-  const sand=new THREE.Color(0xb7a47c), mud=new THREE.Color(0x7d6f55), grass=new THREE.Color(0x76874a), gold=new THREE.Color(0x9a9255),
+  const sand=new THREE.Color(0xb7a47c), mud=new THREE.Color(0x7d6f55), grass=new THREE.Color(0x6a7a46), gold=new THREE.Color(0x8b8552),
         rock=new THREE.Color(0x8b7b68), marsh=new THREE.Color(0x6f7d4a), urban=new THREE.Color(0x9a9fa3), tree=new THREE.Color(0x3f5a34),
         deep=new THREE.Color(0x1e3440), eel=new THREE.Color(0x2d4a2a);
   for(let i=0;i<p.count;i++){
@@ -285,23 +263,30 @@ const TERR_W=2300, TERR_D=2000, TCX=150, TCZ=0;
       const e=vnoise(px*0.05+40,py*0.05+2);
       if(y>-3.4 && y<-0.9 && e>0.42) c.lerp(eel, 0.6);             // eelgrass meadows
     }
+    else if((inPoly(cx(px),cy(py),MARSH) && px>0 && py>0 && px<W && py<H)||(py<=0&&py>-330&&px>30&&px<150)) c.copy(marsh).lerp(gold,n*0.5).lerp(mud,smooth(.6,.8,vnoise(px*.09,py*.09))*.7);
     else if(y<0.9) c.copy(sand).lerp(mud,0.4);
-    else if(inPoly(cx(px),cy(py),MARSH) && px>0 && py>0 && px<W && py<H) c.copy(marsh).lerp(gold,n*0.4);
-    else if(y<6 && inPoly(cx(px),cy(py),FILL)) c.copy(urban).lerp(grass,n*0.3);
+    else if(y<6 && inPoly(cx(px),cy(py),FILL)) c.copy(urban).lerp(grass,.2+n*0.5);
     else c.copy(grass).lerp(gold,n*0.6).lerp(tree, smooth(0.5,0.8,vnoise(px*0.02+7,py*0.02)) * smooth(8,30,y)).lerp(rock, smooth(0.7,0.9,vnoise(px*0.05,py*0.05))*0.5);
     col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
   }
   g.setAttribute('color', new THREE.BufferAttribute(col,3));
   g.computeVertexNormals();
-  const m = new THREE.Mesh(g, new THREE.MeshPhongMaterial({vertexColors:true, flatShading:false, shininess:4}));
-  m.receiveShadow = true; scene.add(m);
+  const lm=new THREE.MeshStandardMaterial({vertexColors:true, roughness:.96}); KIT.landDetail(lm,noise,.34,.6,1);
+  const m = new THREE.Mesh(g, lm);
+  m.receiveShadow = m.castShadow = true; scene.add(m);
 })();
 // Mt. Tamalpais on the skyline
-const tam = new THREE.Mesh(new THREE.ConeGeometry(520,300,7), new THREE.MeshPhongMaterial({color:0x5f7350, flatShading:true}));
-tam.position.set(-900,60,-1250); scene.add(tam);
+(function(){                                       // far ridges with Tamalpais above them, so the bay sits in its real bowl of hills
+  const ridge=(cx,cz,L,D,H,ry,seed,peak)=>{ const n=90,m=22,g=new THREE.PlaneGeometry(L,D,n,m); g.rotateX(-Math.PI/2); const p=g.attributes.position,c=new Float32Array(p.count*3),a=new THREE.Color(0x5d7046),b=new THREE.Color(0x3f5236),k=new THREE.Color();
+    for(let i=0;i<p.count;i++){ const x=p.getX(i),z=p.getZ(i),u=x/L+.5,v=1-Math.abs(z/D)*2, e=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u))),.6);
+      const crest=(.55+.45*fbm(x*.004+seed,seed))*(peak?1+peak*Math.exp(-Math.pow((u-.45)/.13,2))+peak*.55*Math.exp(-Math.pow((u-.66)/.10,2)):1); const spur=.72+.5*fbm(x*.012+seed,z*.006+seed);
+      p.setY(i,-6+H*crest*e*Math.pow(Math.max(0,v),.85)*spur); k.copy(a).lerp(b,fbm(x*.02,z*.02+seed)*1.2); c[i*3]=k.r;c[i*3+1]=k.g;c[i*3+2]=k.b; }
+    g.setAttribute('color',new THREE.BufferAttribute(c,3)); g.computeVertexNormals(); const mt=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}); KIT.landDetail(mt,noise,.6,.95,1); const q=new THREE.Mesh(g,mt); q.position.set(cx,0,cz); q.rotation.y=ry; scene.add(q); };
+  ridge(-1100,-1750,2800,1100,170,.45,3.1,.85); ridge(-1350,250,2600,900,150,1.35,7.7,0); ridge(500,-1650,2200,800,110,-.1,11.3,0); ridge(1850,-500,2400,800,120,-1.45,17.9,0); ridge(1500,1250,1500,700,90,-.9,23.1,0); ridge(-300,1500,1900,800,150,.15,29.4,0);
+})();
 
 // ---------- houses and buildings ----------
-const cityMat = new THREE.MeshPhongMaterial({color:0xffffff, emissive:0xffc46b, emissiveIntensity:0});
+const cityGlow={value:0}, cityMat = new THREE.MeshStandardMaterial({color:0xd8d4cc, roughness:.85}); KIT.windows(cityMat,cityGlow);
 const ZONES=[
   {p:[[540,60],[700,40],[800,60],[800,230],[760,262],[735,232],[680,212],[610,222],[560,246],[520,235],[478,205],[500,140],[552,100]],n:260,h:[3,5]},
   {p:[[735,292],[790,250],[860,250],[930,300],[945,460],[880,440],[790,382],[742,352],[718,322]],n:150,h:[3,5]},
@@ -330,16 +315,25 @@ const ZONES=[
       pts.push([px,py,y,zn.h]); made++;
     }
   });
-  const box=new THREE.BoxGeometry(1,1,1); box.translate(0,0.5,0);
+  const box=new THREE.BufferGeometry(), V=[], quad=(a,b,c,d)=>V.push(...a,...b,...c,...a,...c,...d), tri=(a,b,c)=>V.push(...a,...b,...c), h=.5, e=.62, w=.66, k=1.02;
+  quad([-h,0,h],[h,0,h],[h,k-.36,h],[-h,k-.36,h]); quad([h,0,-h],[-h,0,-h],[-h,k-.36,-h],[h,k-.36,-h]); quad([h,0,h],[h,0,-h],[h,k-.36,-h],[h,k-.36,h]); quad([-h,0,-h],[-h,0,h],[-h,k-.36,h],[-h,k-.36,-h]);
+  tri([-h,k-.36,h],[h,k-.36,h],[0,k,h]); tri([h,k-.36,-h],[-h,k-.36,-h],[0,k,-h]); quad([h+.08,k-.42,h+.06],[h+.08,k-.42,-h-.06],[0,k+.02,-h-.06],[0,k+.02,h+.06]); quad([-h-.08,k-.42,-h-.06],[-h-.08,k-.42,h+.06],[0,k+.02,h+.06],[0,k+.02,-h-.06]);
+  box.setAttribute('position',new THREE.Float32BufferAttribute(V,3)); box.computeVertexNormals();
+  const cl=[]; for(let i=0;i<V.length/3;i++) cl.push(...(i<30?[1,1,1]:[.30,.27,.25])); box.setAttribute('color',new THREE.Float32BufferAttribute(cl,3)); cityMat.vertexColors=true;
   const inst=new THREE.InstancedMesh(box, cityMat, pts.length);
   const m4=new THREE.Matrix4(), q=new THREE.Quaternion(), s=new THREE.Vector3(), pos=new THREE.Vector3(), c=new THREE.Color();
   pts.forEach(([px,py,y,h],i)=>{
     q.setFromAxisAngle(new THREE.Vector3(0,1,0), Math.random()*Math.PI);
     s.set(2.4+Math.random()*2.2, (h[0]+Math.random()*(h[1]-h[0]))*0.7, 2.4+Math.random()*2.2);
     pos.set(px-480, y-0.4, py-402); m4.compose(pos,q,s); inst.setMatrixAt(i,m4);
-    c.setHSL(0.08+Math.random()*0.5, 0.12, 0.62+Math.random()*0.25); inst.setColorAt(i,c);
+    c.set([0xe6e0d4,0xd2c4ae,0xc3cbca,0xb8a48e,0xa9b3b0,0xddd8cd,0x9c8c7c][i%7]); inst.setColorAt(i,c);
   });
-  inst.castShadow = inst.receiveShadow = true; scene.add(inst);
+  inst.castShadow = inst.receiveShadow = true; inst.frustumCulled=false; scene.add(inst);
+  // oaks, bays and eucalyptus on the slopes and between the houses
+  const tg=new THREE.IcosahedronGeometry(1,1), tp=tg.attributes.position; for(let i=0;i<tp.count;i++){ const x=tp.getX(i),y=tp.getY(i),z=tp.getZ(i),r=.82+.3*Math.sin(x*5.1+z*3.7)*Math.cos(y*4.3+x*2.); tp.setXYZ(i,x*r*.78,(y*.6+.5)*r,z*r*.78); } tg.computeVertexNormals();
+  const T=[]; let tries=0; const want=LITE?1500:5200; while(T.length<want&&tries++<60000){ const px=-420+Math.random()*2200, py=-520+Math.random()*1700; if(px>1500||py>1200) continue; const n=vnoise(px*.018+7,py*.018)*.7+vnoise(px*.06,py*.06+3)*.3; if(Math.random()>smooth(.42,.68,n)*1.1) continue; const y=groundPx(px,py); if(y<2.2||y>150) continue; T.push([px-480,y,py-402,1.9+Math.random()*2.6]); }
+  const tm=new THREE.InstancedMesh(tg,new THREE.MeshStandardMaterial({roughness:1}),T.length); T.forEach(([x,y,z,h],i)=>{ q.setFromAxisAngle(new THREE.Vector3(0,1,0),i); tm.setMatrixAt(i,m4.compose(pos.set(x,y-.3,z),q,s.set(h,h*1.05,h))); tm.setColorAt(i,c.set(0x3b4b2c).multiplyScalar(.7+.7*((i*.618)%1))); });
+  tm.castShadow=!LITE; tm.receiveShadow=true; tm.frustumCulled=false; scene.add(tm);
 })();
 
 // ---------- the gate line ----------
@@ -349,7 +343,7 @@ const U = new THREE.Vector2().subVectors(A,B).normalize();   // runs B->A, so lo
 const NIN = new THREE.Vector2(-U.y, U.x);                     // unit normal toward the protected side
 const ROT_Y = Math.atan2(-U.y, U.x);
 const side = (x,z)=> (B.x-A.x)*(z-A.y) - (B.y-A.y)*(x-A.x); // < 0 : inside (protected)
-const SPIT_X = 935-480;                                       // Strawberry Point spit: water east of it is open bay
+const SPIT_X = 866-480;                                       // runs down the middle of Strawberry: water east of it is open bay
 
 // ---------- water: one surface inside the gates, one outside ----------
 function clip(poly, f){            // keep f(p) <= 0
@@ -365,17 +359,11 @@ const RECT=[[TCX-TERR_W/2,TCZ-TERR_D/2],[TCX+TERR_W/2,TCZ-TERR_D/2],[TCX+TERR_W/
 const fSide=p=>side(p[0],p[1]), fSpit=p=>p[0]-SPIT_X;
 const IN_POLY = clip(clip(RECT,fSide),fSpit);
 const OUT_POLYS = [clip(RECT,p=>-fSide(p)), clip(clip(RECT,fSide),p=>-fSpit(p))];
-function waterMesh(polys, color){
-  const geos=polys.filter(p=>p.length>2).map(poly=>{
-    const sh=new THREE.Shape(poly.map(([x,z])=>new THREE.Vector2(x,-z)));
-    const g=new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI/2); return g;
-  });
-  const grp=new THREE.Group();
-  const mat=new THREE.MeshPhongMaterial({color, transparent:true, opacity:0.82, shininess:90, specular:0x1b2a33});
-  geos.forEach(g=>grp.add(new THREE.Mesh(g,mat))); grp.userData.mat=mat; return grp;
-}
-const outWater = waterMesh(OUT_POLYS, 0x1f6f8f), inWater = waterMesh([IN_POLY], 0x23809e);
-scene.add(outWater, inWater);
+const RT=LITE?null:KIT.mirrorTarget(), texM=new THREE.Matrix4(), WS=2600;
+const htex=(function(){ const n=256,b=new Uint8Array(n*n*4); for(let i=0;i<n;i++) for(let j=0;j<n;j++){ const v=Math.round(Math.max(0,Math.min(1,(groundHeight((j/(n-1)-.5)*WS+TCX,(i/(n-1)-.5)*WS)+8)/16))*255),k=(i*n+j)*4; b[k]=b[k+1]=b[k+2]=v; b[k+3]=255; } const t=new THREE.DataTexture(b,n,n,THREE.RGBAFormat); t.magFilter=t.minFilter=THREE.LinearFilter; t.needsUpdate=true; return t; })();
+const wgeo=(function(){ const g=new THREE.PlaneGeometry(WS*3,WS*3,150,150); g.rotateX(-Math.PI/2); const p=g.attributes.position,u=g.attributes.uv; for(let i=0;i<p.count;i++){ u.setXY(i,(p.getX(i)+0)/WS+.5,(p.getZ(i))/WS+.5); p.setX(i,p.getX(i)+TCX); } return g; })();
+const wglsl=`float barrier(vec2 p){ vec2 a=vec2(${A.x.toFixed(3)},${A.y.toFixed(3)}), e=vec2(${(B.x-A.x).toFixed(3)},${(B.y-A.y).toFixed(3)}), q=p-a; float sd=e.x*q.y-e.y*q.x, d=max(length(q-e*clamp(dot(q,e)/dot(e,e),0.,1.)),.001); return (sd<0.&&p.x<${SPIT_X}.)?-d:d; }`;
+const wopt={U:U_,glsl:wglsl,geo:wgeo,htex,RT,texM,ds:2.6,hr:8}, outWater=KIT.makeWater(scene,1,wopt), inWater=KIT.makeWater(scene,-1,wopt);
 const inside=(x,z)=> side(x,z)<0 && x<SPIT_X;
 
 // step between the two water levels, and foam on the seaward face
@@ -397,7 +385,7 @@ foam.position.set(midX-NIN.x*5,0,midZ-NIN.y*5); scene.add(foam);
 
 // ---------- MOSE gates ----------
 const RAISE = THREE.MathUtils.degToRad(55);
-const gateMat = new THREE.MeshPhongMaterial({color:0xf2c230, emissive:0x3a2c00, shininess:30});
+const gateMat = new THREE.MeshStandardMaterial({color:0xdca50f, roughness:.5});
 const ribMat = new THREE.MeshPhongMaterial({color:0xc99a12});
 const caissonMat = new THREE.MeshPhongMaterial({color:0x60757f, flatShading:true});
 const concrete = new THREE.MeshPhongMaterial({color:0xb9b4a8, flatShading:true});
@@ -413,7 +401,7 @@ for(let s=4; s<LINE_LEN-3; s+=PITCH){
   caisson.position.set(0,seabed-1.4,L/2-2); caisson.receiveShadow=true; holder.add(caisson);
   const g=new THREE.Group(); g.position.set(0,seabed,-2); holder.add(g);
   const flap=new THREE.Mesh(new THREE.BoxGeometry(GATE_W,1.1,L), gateMat);
-  flap.position.z=L/2; flap.castShadow=true; g.add(flap);
+  flap.position.z=L/2; flap.receiveShadow=true; flap.castShadow=true; g.add(flap);
   [0.3,0.6,0.85].forEach(f=>{ const r=new THREE.Mesh(new THREE.BoxGeometry(GATE_W+0.1,1.25,0.5), ribMat); r.position.z=L*f; g.add(r); });
   gates.push(g);
 }
@@ -585,18 +573,18 @@ function makeLabel(text, x, y, z, w, col){
   const g=c.getContext('2d');
   g.font='600 32px -apple-system,Helvetica,Arial,sans-serif'; g.textAlign='center'; g.textBaseline='middle';
   g.shadowColor='rgba(0,20,40,.9)'; g.shadowBlur=10; g.fillStyle=col||'rgba(255,255,255,.92)';
-  if(g.letterSpacing!==undefined) g.letterSpacing='4px';
+  if(g.letterSpacing!==undefined) g.letterSpacing='0px';
   g.fillText(text,320,38);
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), transparent:true, depthWrite:false, fog:false, opacity:0.88, sizeAttenuation:false}));
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c), transparent:true, depthWrite:false, fog:false, toneMapped:false, opacity:0.92, sizeAttenuation:false}));
   s.position.set(x,y,z); s.scale.set(w, w*72/640, 1); return s;
 }
 const P2S=(px,py,y,w,t,col)=>makeLabel(t,px-480,y,py-402,w,col);
 if(!EMBED){
-  [P2S(400,200,14,0.30,'UPPER RICHARDSON BAY'), P2S(285,345,16,0.20,'MANZANITA'), P2S(470,690,40,0.22,'MARIN CITY'),
-   P2S(860,770,45,0.22,'SAUSALITO'), P2S(905,500,14,0.24,'STRAWBERRY POINT'), P2S(120,170,12,0.22,'BOTHIN MARSH'),
-   P2S(318,170,22,0.14,'US-101'), P2S(660,90,48,0.22,'STRAWBERRY')].forEach(l=>scene.add(l));
-  [P2S(1150,250,18,0.30,'AUDUBON SANCTUARY','rgba(170,255,200,.95)'), P2S(1150,250,9,0.24,'closed to boats Oct 1 – Mar 31','rgba(170,255,200,.85)'),
-   P2S(560,330,9,0.27,'EELGRASS PROTECTION ZONE','rgba(150,240,255,.95)'), P2S(780,600,9,0.27,'EELGRASS PROTECTION ZONE','rgba(150,240,255,.95)')].forEach(l=>protGroup.add(l));
+  [P2S(400,200,14,0.30,'Upper Richardson Bay'), P2S(285,345,16,0.20,'Manzanita'), P2S(470,690,40,0.22,'Marin City'),
+   P2S(860,770,45,0.22,'Sausalito'), P2S(905,500,14,0.24,'Strawberry Point'), P2S(120,170,12,0.22,'Bothin Marsh'),
+   P2S(318,170,22,0.14,'US-101'), P2S(660,90,48,0.22,'Strawberry')].forEach(l=>scene.add(l));
+  [P2S(1150,250,18,0.30,'Audubon Sanctuary','rgba(170,255,200,.95)'), P2S(1150,250,9,0.24,'closed to boats Oct 1 – Mar 31','rgba(170,255,200,.85)'),
+   P2S(560,330,9,0.27,'Eelgrass protection zone','rgba(150,240,255,.95)'), P2S(780,600,9,0.27,'Eelgrass protection zone','rgba(150,240,255,.95)')].forEach(l=>protGroup.add(l));
 }
 
 // ---------- the shortest crossing (~1,323 ft), shown for comparison ----------
@@ -610,11 +598,11 @@ const shortGroup=new THREE.Group(); shortGroup.visible=false; scene.add(shortGro
     d.position.set(a.x+(b.x-a.x)*t, 0.4, a.y+(b.y-a.y)*t); d.rotation.y=Math.atan2(b.x-a.x,b.y-a.y); shortGroup.add(d);
   }
   [a,b].forEach(p=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,1,12),dashMat); m.position.set(p.x,0.4,p.y); shortGroup.add(m); });
-  if(!EMBED) shortGroup.add(makeLabel('SHORTEST CROSSING \u00b7 ~1,323 FT',(a.x+b.x)/2,16,(a.y+b.y)/2,0.26,'rgba(255,255,255,.95)'));
+  if(!EMBED) shortGroup.add(makeLabel('Shortest crossing, about 1,323 ft',(a.x+b.x)/2,16,(a.y+b.y)/2,0.26,'rgba(255,255,255,.95)'));
 })();
 
 // ---------- state & UI ----------
-let gateTarget=0, gateProg=0, surge=0, inLevel=0, dayT=0.15;
+let gateTarget=0, gateProg=0, surge=0, inLevel=0, dayT=0.11, shut_=0;
 const gateBtn=document.getElementById('gateBtn'), surgeEl=document.getElementById('surge'), todEl=document.getElementById('tod'),
       autoEl=document.getElementById('auto'), protEl=document.getElementById('prot'), statusEl=document.getElementById('status');
 const gOcean=document.getElementById('gOcean'), gBay=document.getElementById('gBay'), fOcean=document.getElementById('fOcean'), fBay=document.getElementById('fBay');
@@ -622,6 +610,7 @@ function setGates(v){ gateTarget=v; gateBtn.textContent = v ? '▼ Lower the gat
 let tourCam=true, tourStory=true, tourT=0, demoSurge=0;
 gateBtn.onclick=()=>{ tourStory=false; setGates(gateTarget?0:1); };
 surgeEl.oninput=()=>{ tourStory=false; };
+todEl.value=Math.round(dayT*1000);
 todEl.oninput=()=>{ autoEl.checked=false; };
 protEl.onchange=()=>{ protGroup.visible=protEl.checked; };
 const shortEl=document.getElementById('short'); shortEl.onchange=()=>{ shortGroup.visible=shortEl.checked; };
@@ -659,9 +648,16 @@ const FT_PER_UNIT=2, MAX_SURGE=2.6, FLOOD_AT=0.95;
 
 // ---------- animate ----------
 const clock=new THREE.Clock();
-function animate(){
-  requestAnimationFrame(animate);
-  const dt=Math.min(clock.getDelta(),0.1), t=clock.getElapsedTime();
+// The scene was coloured by eye in screen colours; convert once so the light behaves.
+const seen=new Set(); scene.traverse(o=>{ if(o===sky||o===outWater||o===inWater||o.isSprite) return; const m=o.material; if(m&&!seen.has(m)){ seen.add(m); if(m.color) m.color.convertSRGBToLinear(); if(m.emissive) m.emissive.convertSRGBToLinear().multiplyScalar(.4); }
+  if(o.instanceColor){ const a=o.instanceColor.array; for(let i=0;i<a.length;i++) a[i]=Math.pow(a[i],2.2); }
+  const g=o.geometry; if(g&&g.attributes&&g.attributes.color&&!seen.has(g)){ seen.add(g); const a=g.attributes.color.array; for(let i=0;i<a.length;i++) a[i]=Math.pow(a[i],2.2); } });
+const hidden=[foam,step]; scene.traverse(o=>{ if(o.isSprite) hidden.push(o); }); const mirror=RT&&KIT.makeMirror({renderer,scene,camera,RT,texM,waters:[outWater,inWater],hide:hidden,sky});
+let T_=0, mirrorOn=!!RT, slow=0, n60=0, lvl=0, shN=0, seenIt=true; renderer.shadowMap.autoUpdate=false; if(window.IntersectionObserver) new IntersectionObserver(e=>{ seenIt=e[0].isIntersecting; }).observe(stage);
+function pace(dt){ n60++; slow+=dt; if(n60<50) return; const ms=slow/n60*1000; n60=slow=0; if(ms>27&&lvl<3){ lvl++; if(lvl===1) renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25)); if(lvl===2){ mirrorOn=false; outWater.material.uniforms.uHasR.value=inWater.material.uniforms.uHasR.value=0; } if(lvl===3) renderer.setPixelRatio(1); resize(); } }
+function animate(){ requestAnimationFrame(animate); const dt=Math.min(clock.getDelta(),0.1); if(!seenIt) return; if(shN++%3===0) renderer.shadowMap.needsUpdate=true; frame(dt); pace(dt); }
+function frame(dt){
+  T_+=dt; const t=T_;
   surge=surgeEl.value/100;
   tourT+=dt;
   if(tourStory){
@@ -670,26 +666,11 @@ function animate(){
     if(cyc>8&&cyc<44&&!gateTarget) setGates(1);
     if(cyc>=44&&gateTarget) setGates(0);
   }
-  if(tourCam){ theta=0.55+tourT*0.08; phi=1.0+0.2*Math.sin(tourT*0.13); radius=540+150*Math.sin(tourT*0.07); }
+  if(tourCam){ theta=0.55+tourT*0.08; phi=1.14+0.17*Math.sin(tourT*0.13); radius=500+130*Math.sin(tourT*0.07); }
 
   if(autoEl.checked){ dayT=(dayT+dt/75)%1; todEl.value=Math.round(dayT*1000); } else dayT=todEl.value/1000;
-  const ang=dayT*Math.PI*2, sunH=Math.sin(ang), day=Math.max(0,sunH), night=Math.max(0,-sunH), tw=Math.max(0,1-Math.abs(sunH)*3.5), storm=surge*0.8;
-  sun.position.set(Math.cos(ang)*760+120, sunH*620, -260);
-  sunBall.position.copy(sun.position).multiplyScalar(2.6); sunBall.material.color.setHex(sunH<0.25?0xff9d5c:0xffe9b0);
-  sunBall.visible=sunGlow.visible=sunH>-0.06; sunGlow.position.copy(sunBall.position);
-  sunGlow.material.opacity=(1-storm*0.7)*(0.55+tw*0.45);
-  sun.intensity=day*1.15*(1-storm*0.55);
-  moon.position.set(-Math.cos(ang)*760, -sunH*620, 260); moonBall.position.copy(moon.position).multiplyScalar(2.6);
-  moonBall.material.opacity=Math.min(1,night*2.5); moon.intensity=night*0.5;
-  hemi.intensity=0.34+day*0.51*(1-storm*0.25);
-  skyMat.uniforms.top.value.copy(cNightTop).lerp(cDayTop,day).lerp(cStormTop,storm*day);
-  const hor=skyMat.uniforms.hor.value; hor.copy(cNightHor).lerp(cDayHor,day).lerp(cDawn,tw*0.6).lerp(cStormHor,storm*day);
-  scene.fog.color.copy(hor); scene.fog.density=(fogOn?0.0011:0.00025)+storm*0.0006;
-  starMat.opacity=night*(1-storm*0.6);
-  const lamps=Math.min(1,night*1.4+tw*0.6);
-  cityMat.emissiveIntensity=lamps*0.55; tailMat.opacity=lamps; headMat.opacity=lamps;
-  outWater.userData.mat.color.copy(cDayOut).lerp(cStormW,storm).lerp(cNightW,night*0.85);
-  inWater.userData.mat.color.copy(cDayIn).lerp(cNightW,night*0.85);
+  const L_=KIT.daylight({U:U_,sun,hemi,scene,renderer,dayT,surge,t,fog:.00016+.0011*(fogK+=((fogOn?1:0)-fogK)*.02),az:[.42,.95,1],aim:[120,0,0]}), lamps=L_.lamps;
+  cityGlow.value=lamps*.28; tailMat.opacity=headMat.opacity=lamps; KIT.tintWater(outWater,L_,1); KIT.tintWater(inWater,L_,1-shut_);
 
   // gates rise one after another from the Marin City end
   gateProg=clamp01(gateProg+(gateTarget?1:-1)*dt/6);
@@ -697,7 +678,7 @@ function animate(){
     g.rotation.x=-(a*RAISE+Math.sin(t*1.5+i*1.7)*0.02*a*(0.5+surge)); });
   const craftShut=smooth(0.05,0.35,gateProg);
   leaves.forEach(h=>{ h.rotation.y=h.userData.sd*(1-craftShut)*Math.PI*0.5; });
-  const closed=smooth(0.6,1,gateProg), protectedIn=gateProg>0.97;
+  const closed=shut_=smooth(0.6,1,gateProg), protectedIn=gateProg>0.97;
 
   // water
   const outLevel=surge*MAX_SURGE, inTarget=0.15*closed+outLevel*0.95*(1-closed);
@@ -705,8 +686,8 @@ function animate(){
   outWater.position.y=outLevel+Math.sin(t*0.8)*0.06*(1+surge*3);
   inWater.position.y=inLevel+Math.sin(t*0.7)*0.03;
   const head=outLevel-inLevel;
-  step.scale.y=Math.max(0.01,Math.abs(head)); step.position.y=(outLevel+inLevel)/2; step.visible=Math.abs(head)>0.15;
-  foam.position.y=outLevel+0.3; foamMat.opacity=closed*Math.min(0.85,0.2+Math.max(0,head)*0.35); foamMat.map.offset.x=t*0.03;
+  step.scale.y=Math.max(0.01,Math.abs(head)); step.position.y=(outLevel+inLevel)/2; step.visible=false;
+  foam.visible=false; { const o=outWater.material.uniforms, n=inWater.material.uniforms; o.uAmp.value=.05+surge*.30; n.uAmp.value=o.uAmp.value*(1-closed)+.03*closed; o.uStorm.value=surge*.5; n.uStorm.value=surge*.5*(1-closed); o.uLevel.value=outLevel; n.uLevel.value=inLevel; o.uClosed.value=n.uClosed.value=closed; o.uHead.value=n.uHead.value=Math.max(0,head)*.9; }
 
   floaters.forEach(f=>{ const lv=inside(f.position.x,f.position.z)?inLevel:outLevel; f.position.y=lv+(f.userData.dock?0.1:0.3)+Math.sin(t*1.1+f.position.x)*0.08; });
   shortGroup.position.y=inLevel;
@@ -759,9 +740,11 @@ function animate(){
   const camx=target.x+radius*Math.sin(phi)*Math.sin(theta), camz=target.z+radius*Math.sin(phi)*Math.cos(theta);
   const camy=Math.max(target.y+radius*Math.cos(phi), groundHeight(camx,camz)+12, outLevel+8);
   camera.position.set(camx,camy,camz); camera.lookAt(target); sky.position.copy(camera.position);
-  renderer.render(scene,camera);
+  if(mirror&&mirrorOn) mirror(inside(camx,camz)?inLevel:outLevel);
+  sky.position.copy(camera.position); renderer.render(scene,camera);
 }
-animate();
+window.GG_RIG={frame:d=>{ renderer.shadowMap.needsUpdate=true; frame(d); },set:o=>{ if('surge'in o){ tourStory=false; surgeEl.value=o.surge; } if('gates'in o){ setGates(o.gates>.5?1:0); gateProg=o.gates; } if('bay'in o) inLevel=o.bay; if('tod'in o) todEl.value=o.tod; if('cam'in o){ tourCam=false; [theta,phi,radius]=o.cam; if(o.target) target.set(...o.target); } }};
+if(!STILL) animate();
 </script>
 </body>
 </html>

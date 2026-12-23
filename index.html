@@ -2,138 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Golden Gate Barrier — Studying an Operable Tidal Barrier for San Francisco Bay</title>
-<meta name="description" content="An open invitation to study an operable tidal barrier at the Golden Gate, drawing on working barriers such as Venice's MOSE and Rotterdam's Maeslant Barrier, as part of the Army Corps' 2026 Bay Area sea-level-rise study.">
-<style>
-  :root{--navy:#0b2239;--deep:#081a2c;--gold:#f1c40f;--brick:#c44536;--teal:#14506e;--fog:#e9eef4;--slate:#5b7186;--card:#10293f;}
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Georgia,'Times New Roman',serif;background:var(--fog);color:#1c2b3a;line-height:1.65}
-  /* Model band: a wide, uncluttered moving image. Controls live on the
-     dedicated page, so the embed never competes for touch or vertical room. */
-  /* Height is set directly rather than via aspect-ratio: with a max-height
-     cap the ratio wins and the width shrinks to match, leaving the banner
-     narrower than the window. Always full-bleed. */
-  #model{position:relative;background:#b8d4e3;width:100%;height:60vh;min-height:260px}
-  #model iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
-  #modelCaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;
-    justify-content:center;gap:.9rem;flex-wrap:wrap;padding:.9rem 1rem 1.05rem;
-    background:linear-gradient(to top,rgba(8,20,32,.82),rgba(8,20,32,0));pointer-events:none}
-  #modelCaption span{color:#dce9f3;font-family:Helvetica,Arial,sans-serif;font-size:.82rem;font-style:italic}
-  #modelCaption a{pointer-events:auto;background:var(--gold);color:var(--deep);font-family:Helvetica,Arial,sans-serif;
-    font-size:.85rem;font-weight:bold;padding:.5rem 1.05rem;border-radius:6px;text-decoration:none;white-space:nowrap}
-  #modelCaption a:hover{filter:brightness(1.1)}
-  @media (max-width:600px){#model{height:min(75vw,52vh);min-height:230px}}
-  header.hero{background:linear-gradient(165deg,var(--teal) 0%,var(--navy) 55%,var(--deep) 100%);border-top:4px solid var(--brick);color:#fff;padding:1.9rem 1.5rem 1.7rem;text-align:center}
-  header.hero h1{font-size:clamp(1.5rem,3.5vw,2.3rem);letter-spacing:.02em;margin-bottom:.45rem}
-  header.hero h1 span{color:var(--gold)}
-  header.hero p.lead-line{font-size:clamp(1.2rem,2.6vw,1.6rem);max-width:46rem;margin:0 auto .7rem;color:#fff;font-style:italic;line-height:1.35;text-wrap:balance}
-  header.hero p.tag{font-size:.98rem;max-width:46rem;margin:0 auto 1rem;color:#c9d6e2}
-  nav{background:var(--deep);position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-  nav ul{display:flex;flex-wrap:wrap;justify-content:center;list-style:none;gap:.25rem;padding:.4rem}
-  nav a{color:#c9d6e2;text-decoration:none;padding:.5rem .9rem;font-family:Helvetica,Arial,sans-serif;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;border-radius:4px}
-  nav a:hover{background:rgba(232,163,61,.15);color:var(--gold)}
-  main{max-width:60rem;margin:0 auto;padding:2.5rem 1.25rem}
-  section{margin-bottom:3rem}
-  h2{font-size:1.7rem;color:var(--navy);border-bottom:3px solid var(--brick);display:inline-block;padding-bottom:.2rem;margin-bottom:1rem}
-  p{margin-bottom:1rem}
-  .lede{font-size:1.15rem}
-  .numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin:1.5rem 0}
-  .num{background:var(--card);color:#fff;border-radius:8px;padding:1.25rem;text-align:center}
-  .num b{display:block;font-size:1.9rem;color:var(--gold);font-family:Helvetica,Arial,sans-serif}
-  .num small{color:#c9d6e2;font-family:Helvetica,Arial,sans-serif;font-size:.8rem;line-height:1.4;display:block;margin-top:.35rem}
-  figure{margin:1.5rem 0;text-align:center}
-  figure img{max-width:100%;border-radius:8px;box-shadow:0 3px 14px rgba(11,34,57,.18)}
-  figcaption{font-size:.85rem;color:var(--slate);margin-top:.5rem;font-family:Helvetica,Arial,sans-serif}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem;margin-top:1.5rem}
-  .card{background:#fff;border-radius:8px;padding:1.4rem;box-shadow:0 2px 10px rgba(11,34,57,.10);border-top:4px solid var(--gold)}
-  .card h3{color:var(--navy);margin-bottom:.5rem;font-size:1.1rem}
-  .card p{font-size:.95rem;color:#3a4c5e}
-  .card a.go{font-family:Helvetica,Arial,sans-serif;font-size:.85rem;font-weight:bold;color:var(--navy);text-decoration:none;letter-spacing:.04em}
-  .card a.go:hover{color:var(--gold)}
-  .btn{display:inline-block;background:var(--gold);color:var(--deep);font-family:Helvetica,Arial,sans-serif;font-weight:bold;padding:.6rem 1.25rem;border-radius:6px;text-decoration:none;margin:.3rem .3rem .3rem 0;font-size:.9rem}
-  .btn.alt{background:transparent;border:2px solid var(--gold);color:var(--gold)}
-  .btn:hover{filter:brightness(1.1)}
-  blockquote{border-left:4px solid var(--gold);padding:.25rem 0 .25rem 1.25rem;margin:1.5rem 0;font-style:italic;color:#33475c;font-size:1.1rem}
-  .fnref{font-size:.7em;vertical-align:super;color:var(--brick);text-decoration:none;font-weight:bold;margin-left:1px}
-  .fnref:hover{text-decoration:underline}
-  .sources{margin-top:2rem;padding-top:1.25rem;border-top:1px solid #cdd8e2;font-size:.9rem;color:var(--slate);font-family:Helvetica,Arial,sans-serif;line-height:1.6}
-  .sources h3{color:var(--navy);font-size:1rem;margin-bottom:.6rem;font-family:Helvetica,Arial,sans-serif}
-  .sources ol{margin:0;padding-left:1.2rem}
-  .sources li{margin-bottom:.5rem}
-  .sources a{color:var(--navy)}
-  footer{background:var(--deep);color:#8fa5b8;text-align:center;padding:2rem 1rem;font-family:Helvetica,Arial,sans-serif;font-size:.85rem}
-  footer a{color:var(--gold);text-decoration:none}
-
-  /* --- The problem, in one breath: sits between the hero and Where We Stand */
-  .problem{margin:0;background:var(--deep);border-top:1px solid rgba(255,255,255,.08);padding:1.6rem 1.25rem 1.7rem;text-align:center}
-  .problem p{max-width:44rem;margin:0 auto;color:#e9eef4;font-size:clamp(1.08rem,2.2vw,1.32rem);line-height:1.5;text-wrap:balance}
-  .problem strong{color:var(--gold)}
-  .problem .src{display:block;margin-top:.55rem;font-family:Helvetica,Arial,sans-serif;font-size:.75rem;color:#8fa5b8}
-  .problem .src a{color:#8fa5b8}
-
-  /* --- Where We Stand ---------------------------------------------------
-     Placed above the argument on purpose: every reader meets the position
-     before they meet the word "barrier". Light band so it separates cleanly
-     from the dark hero/nav stack above and the fog-toned main below. */
-  .position{background:#fff;border-bottom:1px solid #cdd8e2;padding:2.1rem 1.25rem}
-  .position .inner{max-width:60rem;margin:0 auto;border-left:5px solid var(--gold);padding-left:1.4rem}
-  .position h2{font-size:1.3rem;color:var(--navy);border-bottom:none;display:block;margin-bottom:.7rem;padding-bottom:0}
-  .position p{font-size:1.02rem;color:#33475c;margin-bottom:.85rem}
-  .position p:last-child{margin-bottom:0}
-  .position strong{color:var(--navy)}
-
-  /* --- The New Paradigm: diagram + closing note ------------------------- */
-  .tetra{margin:1.9rem 0 .5rem}
-  .tetra a{display:block;line-height:0}
-  .tetra img{width:100%;height:auto;border-radius:8px;box-shadow:0 3px 16px rgba(11,34,57,.22)}
-  .tetra .hint{display:block;text-align:center;margin-top:.6rem;font-family:Helvetica,Arial,sans-serif;font-size:.82rem;font-weight:bold;letter-spacing:.03em;color:var(--navy);text-decoration:none}
-  .tetra .hint:hover{color:var(--brick)}
-  .fineprint{font-size:.85rem;color:var(--slate);font-family:Helvetica,Arial,sans-serif}
-  .rb-model{margin:1.5rem 0}
-  .rb-model iframe{display:block;width:100%;height:min(86vh,780px);min-height:520px;border:0;border-radius:8px;box-shadow:0 2px 10px rgba(11,34,57,.15);background:#0e1e2c}
-  .pilot-h{color:var(--navy);font-size:1.25rem;margin:1.6rem 0 .8rem}
-  .tidebar{background:var(--brick);color:#fff;text-align:center;font-family:Helvetica,Arial,sans-serif;font-size:.92rem;padding:.55rem 1rem;letter-spacing:.02em}
-  .tidebar b{color:#fff}
-  .card .eyebrow{font-family:Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);display:block;margin-bottom:.2rem}
-  .card p.alone{font-style:italic;color:var(--brick);font-size:.9rem;margin:.65rem 0 0}
-  .paradigm-note{background:var(--card);color:#dce9f3;border-radius:8px;padding:1.4rem 1.6rem;margin-top:1.9rem;border-top:4px solid var(--gold)}
-  .paradigm-note p{margin-bottom:0;font-size:1.02rem}
-  .paradigm-note strong{color:var(--gold)}
-
-  /* --- Barrier Options + Join In ------------------------------------------ */
-  .card p.fit{font-size:.9rem;color:#33475c;border-top:1px solid #e1e8ef;padding-top:.6rem;margin-top:.6rem}
-  .card p.fit b{color:var(--navy)}
-  .card.open{border-top-color:var(--brick);background:#fdfaf2}
-  .opt-sources{margin-top:1.4rem}
-  .join{background:var(--card);color:#dce9f3;border-radius:10px;padding:1.8rem 1.9rem;border-top:4px solid var(--gold)}
-  .join h2{color:#fff;border-bottom-color:var(--gold)}
-  .join p{color:#dce9f3}
-  .join ul{margin:0 0 1.1rem 1.3rem}
-  .join li{margin-bottom:.45rem}
-  .join strong{color:var(--gold)}
-  .join a{color:var(--gold)}
-  /* --- Lead band: AI concept images of potential solutions, first thing on the page */
-  .solutions{margin:0;background:var(--deep);border-top:1px solid rgba(255,255,255,.08);color:#e9eef4;padding:1.6rem 1.25rem 1.9rem}
-  .solutions .inner{max-width:76rem;margin:0 auto}
-  .solutions h2{color:#fff;border-bottom-color:var(--gold);font-size:clamp(1.4rem,3vw,1.9rem)}
-  .solutions h2 span{color:var(--gold)}
-  .solutions .intro{max-width:50rem;color:#c9d6e2;font-size:1.02rem;margin-bottom:.2rem}
-  .sol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1.4rem;margin-top:1.1rem}
-  .solutions figure{margin:0;text-align:left}
-  .solutions figure img,.solutions figure video{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.45);background:#0b2239;aspect-ratio:16/9;object-fit:cover}
-  .solutions figcaption{color:#c9d6e2;font-size:.9rem;line-height:1.5;margin-top:.6rem}
-  .solutions figcaption b{color:var(--gold);display:block;font-size:1.05rem;margin-bottom:.1rem;font-family:Georgia,'Times New Roman',serif}
-  .solutions .concept-note{display:block;margin-top:.3rem;font-size:.76rem;font-style:italic;color:#8fa5b8}
-  .solutions .more{margin:1.1rem 0 0}
-</style>
-<!-- Link previews (Messages, Facebook, LinkedIn, Slack) and Google. Paste inside <head>, just above </head>. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Gate Barrier: should we study a movable gate for San Francisco Bay?</title>
+<meta name="description" content="San Francisco Bay has 400 miles of shoreline and one opening to the ocean. We want a movable tidal barrier at the Golden Gate to be properly studied, in the open.">
 <link rel="canonical" href="https://jimpalozola.github.io/golden-gate-barrier/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Golden Gate Barrier">
 <meta property="og:url" content="https://jimpalozola.github.io/golden-gate-barrier/">
 <meta property="og:title" content="Golden Gate Barrier">
-<meta property="og:description" content="An open invitation to study an operable tidal barrier at the Golden Gate.">
+<meta property="og:description" content="The Bay has 400 miles of shoreline and one opening to the ocean. Let's study a gate.">
 <meta property="og:image" content="https://jimpalozola.github.io/golden-gate-barrier/assets/barrier-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -141,402 +18,370 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jimpalozola.github.io/golden-gate-barrier/assets/barrier-preview.png">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Golden Gate Barrier",
-  "url": "https://jimpalozola.github.io/golden-gate-barrier/",
-  "description": "An open invitation to study an operable tidal barrier at the Golden Gate.",
-  "primaryImageOfPage": {
-    "@type": "ImageObject",
-    "url": "https://jimpalozola.github.io/golden-gate-barrier/assets/barrier-preview.png",
-    "width": 1200,
-    "height": 630
-  }
-}
+{"@context":"https://schema.org","@type":"WebPage","name":"Golden Gate Barrier","url":"https://jimpalozola.github.io/golden-gate-barrier/","description":"An open invitation to study an operable tidal barrier at the Golden Gate.","primaryImageOfPage":{"@type":"ImageObject","url":"https://jimpalozola.github.io/golden-gate-barrier/assets/barrier-preview.png","width":1200,"height":630}}
 </script>
+<link rel="stylesheet" href="site.css">
+<style>
+  .hero{background:var(--ink);color:#fff}
+  .hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:2.5rem 4rem;align-items:end;padding-top:3rem;padding-bottom:2.4rem}
+  .hero p{color:#d3dee0;margin-bottom:1.4rem}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--ink)}
+  .pair video{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .pair figcaption{color:#d3dee0;padding:0 1.5rem 1.6rem;font-size:1.02rem;max-width:36rem}
+  .pair b{font-weight:600;color:#fff}
+  .ai{padding-bottom:2rem}.note.ai{color:#a9bbc0}
+  .tide{background:var(--orange);color:#fff;font:500 1.05rem/1.4 var(--sans);padding:.75rem 0}
+  .film video{width:100%;aspect-ratio:16/9;background:#1b4a5c}
+  .film details{margin-top:1rem;font-family:var(--sans);font-size:1rem;color:#c8d5d8}
+  .film summary{cursor:pointer}
+  .film details p{max-width:46rem;margin-top:.7rem}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4rem;align-items:start}
+  .map text{font:500 24px var(--sans);fill:#4a5e66}.map .w{fill:#fff}.map .y{fill:#f1c40f;font-weight:600;font-size:28px}
+  /* water */
+  .gauge{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 3rem;align-items:start}
+  .gauge svg{width:100%}
+  #sea{transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
+  @media (prefers-reduced-motion:reduce){#sea{transition:none}}
+  .pick{display:flex;flex-wrap:wrap;border:2px solid var(--ink);border-radius:3px;width:fit-content;margin-bottom:.9rem}
+  .pick button{font:600 1.05rem/1 var(--sans);padding:.75rem .95rem;border:0;background:none;color:var(--ink);cursor:pointer}
+  .pick button+button{border-left:2px solid var(--ink)}
+  .pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .pick.sub{border-width:1px}.pick.sub button{font-weight:500;font-size:.98rem;padding:.6rem .8rem;border-width:1px}
+  .read{font:600 clamp(4rem,8vw,6rem)/1 var(--cond);margin:1.3rem 0 .3rem;font-variant-numeric:tabular-nums}
+  .rel{font:600 1.5rem/1.2 var(--cond);color:var(--strait)}.rel.over{color:var(--orange)}
+  .sum{margin-top:1rem;font:400 1.05rem/1.7 var(--sans);border-top:1px solid var(--rule);padding-top:.8rem}
+  .sum div{display:flex;justify-content:space-between}
+  /* depth + barriers */
+  .depth .n{font:500 21px var(--sans);fill:#12262e}.depth .d{font:600 32px var(--cond);fill:#12262e}.depth .o{fill:#b23226}.depth .b{font:600 38px var(--cond);fill:#fff}
+  .gates{margin-top:3rem;border-top:2px solid var(--ink)}
+  .gates>div{display:grid;grid-template-columns:15rem 1fr 1fr;gap:.4rem 2.5rem;padding:1.5rem 0;border-bottom:1px solid var(--rule)}
+  .gates h3{margin:0;font-size:1.5rem}.gates p{font-size:1.06rem;line-height:1.5}
+  .gates .where{font-family:var(--sans);font-size:.98rem;color:var(--slate)}
+  .gates .head{padding:.7rem 0;font:600 1rem/1.3 var(--sans);color:var(--slate)}
+  table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:1.04rem;line-height:1.4;font-variant-numeric:tabular-nums}
+  th,td{text-align:left;padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+  td{white-space:nowrap}#limits td{white-space:normal}
+  th{font-weight:600}thead th{border-bottom:2px solid var(--ink)}
+  caption{caption-side:bottom;text-align:left;padding-top:.8rem}
+  .t{display:block;height:.7rem;background:var(--gate);margin-top:.35rem;min-width:2px}
+  .bars{display:grid;grid-template-columns:auto 1fr;gap:.7rem 1.2rem;font:500 1.04rem/1.3 var(--sans);align-items:center}
+  .bars i{display:block;position:relative;height:1.5rem;background:var(--strait);min-width:3px}
+  .bars i.gg{background:var(--gate)}
+  .bars i.gg::after{content:"";position:absolute;left:62.5%;width:125%;top:50%;border-top:3px solid var(--ink)}
+  .bars span{display:flex;align-items:center;gap:.7rem}.bars em{font-style:normal;white-space:nowrap}
+  .model{position:relative;background:var(--ink);margin-top:2.4rem}
+  .model img{width:100%;height:min(66vh,34rem);object-fit:cover}
+  .model iframe{display:block;width:100%;height:min(86vh,780px);min-height:520px;border:0}
+  .model button{position:absolute;left:1.5rem;bottom:1.5rem}
+  .models{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 1.6rem}
+  .models a{color:var(--ink);text-decoration:none}.models a:hover h3{color:var(--orange)}
+  .models img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .models h3{margin:.8rem 0 .3rem;font-size:1.45rem}.models p{font-size:1.04rem;line-height:1.45}
+  .files{margin-top:2.6rem;border-top:2px solid var(--ink);list-style:none}
+  .files li{padding:.9rem 0;border-bottom:1px solid var(--rule)}
+  .join{background:var(--strait);color:#fff}.join a:not(.btn){color:#fff}.join .btns{margin-top:1.8rem}
+  .about{display:grid;grid-template-columns:minmax(0,39rem) 17rem;gap:4rem}
+  .about blockquote{border-left:5px solid var(--gate);padding-left:1.3rem;font-style:italic}
+  .sources ol{padding-left:1.3rem;max-width:58rem}.sources li{margin-bottom:.6rem;overflow-wrap:anywhere}.sources li:target{background:#fff3b8}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:3rem 4rem}
+  .two h3{margin-top:0}
+  @media (max-width:900px){
+    .hero .wrap,.split,.gauge,.about,.two{grid-template-columns:minmax(0,1fr);gap:1.8rem}
+    .pair{grid-template-columns:1fr}.pair figcaption{padding:0 1.15rem 1.4rem}
+    .gates>div{grid-template-columns:1fr}.gates .head{display:none}
+    .models{grid-template-columns:1fr 1fr}
+    .about figure{max-width:15rem}
+    .gauge .panel{order:-1}
+    .depth .n{font-size:20px}
+  }
+  .phone{display:none}
+  @media (max-width:560px){.model img{height:15rem}.wide{display:none}.phone{display:block}.phone .n{font-size:26px}.phone .d{font-size:42px}.map text{font-size:36px}.map .y{font-size:40px}th,td{padding-right:.6rem}.models{grid-template-columns:1fr}.pick button{padding:.7rem .62rem;font-size:1rem}.bars{grid-template-columns:1fr;gap:.15rem}.bars span{margin-bottom:.6rem}}
+</style>
 </head>
 <body>
 
-<div id="model">
-  <iframe src="golden-gate-mose-3d-v3.html?embed=1" title="Golden Gate Barrier interactive 3D model (MOSE-style gates)"
-          loading="eager" scrolling="no"></iframe>
-  <div id="modelCaption">
-    <span>A storm tide builds, the barriers rise, the Bay holds.</span>
-    <a href="#interactive">Explore the models &#8594;</a>
-  </div>
-</div>
+<div class="bar"><div class="wrap">
+  <a class="name" href="#top">Golden Gate Barrier</a>
+  <nav aria-label="Site"><a href="#question">The question</a><a href="#water">The water</a><a href="#options">Options</a><a href="#richardson-bay">Richardson Bay</a><a href="#interactive">3D models</a><a href="faq.html">FAQ</a><a href="#about">About</a><a href="#join">Join in</a></nav>
+</div></div>
 
-<header class="hero">
-  <h1>GOLDEN GATE <span>BARRIER</span></h1>
-  <p class="lead-line">Audacious cities build audacious infrastructure. This is our time.</p>
-  <p class="tag">Venice and Rotterdam built machines against the sea. The Bay Area should at least study one &mdash; and we want your input on these potential solutions, or your even better ideas.</p>
-  <a class="btn" href="#the-case">The Case</a>
-  <a class="btn alt" href="#options">Barrier Options</a>
-  <a class="btn alt" href="#join">Join In</a>
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Audacious cities build audacious infrastructure.</h1>
+    <div>
+      <p>Venice and Rotterdam built machines against the sea. The Bay Area should at least study one.</p>
+      <div class="btns"><a class="btn" href="#film">Watch the one-minute film</a><a class="btn line" href="#join">Tell us what you think</a></div>
+    </div>
+  </div>
 </header>
 
-<section class="solutions" id="solutions" aria-label="Potential solutions">
-  <div class="inner">
-    <h2>Potential Solutions</h2>
-    <p class="intro">Two working European storm barriers, imagined in front of the Golden Gate Bridge. Neither has been built at anything like the Golden Gate's width or depth. They are starting points for the conversation, not answers &mdash; and we want your ideas too.</p>
-    <div class="sol-grid">
-      <figure>
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/golden-gate-barrier-mose-concept.jpg" aria-label="Artist's concept: a row of yellow MOSE-style flap gates raised across the Golden Gate on the ocean side of the Golden Gate Bridge, holding back storm waves" width="1280" height="720">
-          <source src="assets/golden-gate-barrier-mose-motion.mp4" type="video/mp4">
-          <img src="assets/golden-gate-barrier-mose-concept.jpg" alt="Artist's concept: a row of yellow MOSE-style flap gates raised across the Golden Gate on the ocean side of the Golden Gate Bridge, holding back storm waves" width="1600" height="900">
-        </video>
-        <figcaption><b>MOSE-style flap gates (Venice)</b>Hollow steel gates rest flat on the seabed, invisible in normal weather, leaving the shipping channel clear. When a dangerous tide is forecast, compressed air raises them into a wall against the sea.
-          <span class="concept-note">AI-generated artist's concept. Not to scale and not an engineering design.</span></figcaption>
-      </figure>
-      <figure>
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/golden-gate-barrier-maeslant-concept.jpg" aria-label="Artist's concept: two white Maeslant-style swing gates on truss arms swung closed across the Golden Gate in front of the Golden Gate Bridge" width="1280" height="720">
-          <source src="assets/golden-gate-barrier-maeslant-motion.mp4" type="video/mp4">
-          <img src="assets/golden-gate-barrier-maeslant-concept.jpg" alt="Artist's concept: two white Maeslant-style swing gates on truss arms swung closed across the Golden Gate in front of the Golden Gate Bridge" width="1600" height="900">
-        </video>
-        <figcaption><b>Maeslant-style swing gates (Rotterdam)</b>Two giant floating gates wait in dry docks on each shore. When a storm surge is forecast, the docks flood, the gates swing out on huge truss arms, meet in the middle and are sunk onto a sill to close the strait.
-          <span class="concept-note">AI-generated artist's concept. Not to scale and not an engineering design.</span></figcaption>
-      </figure>
-    </div>
-    <p class="more"><a class="btn" href="#options">Compare all barrier options</a> <a class="btn alt" href="#interactive">Explore the 3D models</a> <a class="btn alt" href="#join">Suggest a better idea</a></p>
-  </div>
-</section>
-
-
-<section class="problem" aria-label="The problem">
-  <p>The Bay doesn't flood one town at a time. When the big one comes, airports, freeways, ports and downtowns go under together &mdash; <strong>$230 billion in damage by 2050</strong> if the shoreline stays unprotected.</p>
-  <span class="src">Damage estimate: BCDC Regional Shoreline Adaptation Plan &middot; <a href="#sources">source note</a></span>
-</section>
-
-<!-- KING TIDE BANNER: seasonal, delete this block after Dec 25 -->
-<div class="tidebar"><b>King tides return December 23&ndash;25</b> &mdash; a preview of the water this project is about.</div>
-<!-- /KING TIDE BANNER -->
-
-<nav>
-  <ul>
-    <li><a href="#solutions">Potential Solutions</a></li>
-    <li><a href="#position">Where We Stand</a></li>
-    <li><a href="faq.html">FAQ</a></li>
-    <li><a href="#the-case">The Case</a></li>
-    <li><a href="#options">Barrier Options</a></li>
-    <li><a href="#richardson-bay">Richardson Bay</a></li>
-    <li><a href="#numbers">The Numbers</a></li>
-    <li><a href="how-it-works.html">How MOSE Works</a></li>
-    <li><a href="#interactive">Models</a></li>
-    <li><a href="#documents">Documents</a></li>
-    <li><a href="media.html">MOSE in Action</a></li>
-    <li><a href="#paradigm">Stewardship</a></li>
-    <li><a href="#join">Join In</a></li>
-    <li><a href="#about">About</a></li>
-  </ul>
-</nav>
-
-<section class="position" id="position">
-  <div class="inner">
-    <h2>Where We Stand</h2>
-    <p>We support, without reservation, the shoreline adaptation work already underway across the San Francisco Bay Area — the levee and seawall upgrades, the marsh and wetland restoration, the beneficial reuse of dredged sediment, the horizontal levees, and the regional sea-level-rise study authorized by the Water Resources Development Act of 2024. <strong>This work is necessary, it is well-conceived, and it deserves every dollar it is asking for — and more.</strong> Nothing on this site should be read as an argument against any of it.</p>
-    <p>This project competes for none of that funding. It seeks no appropriation, no grant, and no line item in anyone's budget. It is <strong>privately and philanthropically funded</strong>, and everything it produces is given away — published in the open, free for the agencies, communities, and engineers already doing this work to use, adapt, or discard entirely as they judge best.</p>
-    <p>The funding model is older than any agency. The Romans called it <em>euergetism</em>: wealthy citizens paid for aqueducts, baths and libraries as gifts to the public, and their names were carved on them. Agrippa's name is still on the Pantheon. The Bay Area has its own version of this tradition: Stanford, Lick, Sutro, Coit. This project asks the region's billionaires and centi-millionaires to carry it on.</p>
-    <p>The means are here. Henley &amp; Partners counted about 342,400 millionaires and 82 billionaires in the Bay Area in 2025, more billionaires than New York. When San Francisco-based Anthropic went public on November 19, 2026, press estimates put about 600 of its employees above $100 million and its seven cofounders above $20 billion each, all on paper at IPO-week prices. OpenAI, also based in San Francisco, has filed confidentially to go public, and other potential IPOs could add new wealth of their own.</p>
-    <p class="fineprint">Sources: <a href="https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025">Henley &amp; Partners, Apr 8, 2025</a> &middot; <a href="https://www.newsweek.com/the-millionaires-and-billionaires-minted-by-anthropics-record-ipo-12746025">Newsweek, Nov 20, 2026</a> &middot; <a href="https://fortune.com/2026/11/23/anthropic-centimillionaires-more-than-major-cities-or-third-of-us-households-wealth-distribution-warnings-billionaire-ceo-dario-amodei/">Fortune, Nov 23, 2026</a> &middot; <a href="https://www.thedailystar.net/news/tech-startup/news/openai-files-ipo-targets-1-trillion-valuation-report-4194501">Reuters via The Daily Star, Jun 9, 2026</a></p>
-    <p>Our purpose is narrow and additive: to think seriously about the scenarios that current plans are not designed to hold, and to explore possibilities that no one has yet had the time or the tools to explore. <strong>We are not opposing anyone's plan. We are asking one additional question, at our own expense.</strong></p>
-    <p>Throughout history, great and wealthy cities have come together to build infrastructure the world had never seen, from Rome's aqueducts to the Golden Gate Bridge. Today the Bay Area produces more wealth every year than the entire Roman Empire did &mdash; by modern scholarly estimates, many times over.</p>
-    <p><strong>The Bay Area has done this before. We can do it again.</strong></p>
-    <p style="font-family:Helvetica,Arial,sans-serif;font-size:.95rem;margin-top:1rem"><a href="faq.html" style="color:var(--navy);font-weight:bold">Isn't this a dam? What about ships, salmon, earthquakes and cost? Read the FAQ &rarr;</a></p>
-  </div>
-</section>
-
-<main>
-
-<section id="the-case">
-  <h2>The Case</h2>
-  <p class="lede">The San Francisco Bay's water level is set in one place: a mile-wide gap in the coastal hills that we named, before we understood how literally, the Golden Gate. The region's own planners have already counted the cost of leaving it undefended: <strong><span style="color:var(--brick)">$230 billion</span> in flood damage by 2050 if the shoreline goes unprotected</strong><a href="#sources" id="ref1" class="fnref">1</a> &mdash; and that figure stops at mid-century, before the worst case even arrives. Under California's official High sea-level scenario, a king tide with an El Niño storm behind it stacks to roughly <strong>16&frac12; feet above today's low water by 2100, and over 20 feet by 2150</strong>: both airports, the ports, US-101 and I-880, dozens of wastewater plants, and every downtown built on Bay fill &mdash; flooded in the same hour, in all nine counties, with commerce stopped across the entire region at once. That is not a distant abstraction. It is the largest uncounted liability on the Bay Area's books.</p>
-  <p>Venice faced the same problem and built a machine for it: <strong>MOSE</strong> — 78 steel gates lying invisible on the seabed, raised by compressed air for a few hours when a dangerous tide is forecast. Since 2020 the gates have closed roughly a hundred times and turned the world's most famous drowning city into a place that simply doesn't drown anymore.</p>
-  <p>Rotterdam built a different machine: the <strong>Maeslant Barrier</strong>, two floating steel gates on giant swinging arms that rest in docks on the riverbanks and close across the shipping channel only when a storm surge is coming. London, Zeeland and others have built still other designs. Each one is evidence that a great port can be protected from the sea without being closed to it. None of them was designed for a strait as deep and fast as the Golden Gate &mdash; which is exactly why the question deserves study.</p>
-  <p>Could the Bay Area do the same thing at the Golden Gate? Nobody knows — because nobody has ever seriously studied it with modern tools. This project makes one specific, modest ask: the federal sea-level-rise study beginning in 2026, already authorized by the Water Resources Development Act of 2024, should <em>formally examine</em> an operable tidal barrier at the Golden Gate. Not build one. Study one — while the option is still open, and alongside every other measure the region is rightly pursuing.</p>
-  <blockquote>Maybe the study concludes it can't be done, or shouldn't. That conclusion would be worth every penny of the study that reached it.</blockquote>
+<section class="pair" id="solutions" aria-label="Two ideas, imagined at the Golden Gate">
   <figure>
-    <img src="assets/golden_gate_mose_map.png" alt="Map of proposed operable tidal barrier alignment at the Golden Gate">
-    <figcaption>Concept alignment: an operable barrier at the Bay's single control point.</figcaption>
-  </figure>
-</section>
-
-<section id="options">
-  <h2>Barrier Options</h2>
-  <p class="lede">This project began with Venice's MOSE. It does not end there. Several countries already run operable barriers against the sea, each built a different way. One of them, a combination of them, or something nobody has drawn yet might be the right answer for the Golden Gate. This is where the comparison starts, not where it ends.</p>
-  <p>The Golden Gate is a hard place to put any of them. At its narrowest the strait is about 1.1 miles (1.8&nbsp;km) wide; at its deepest it reaches about 377 feet (115&nbsp;m); its tidal currents are powerful; and its shores on both sides are national park land, part of the Golden Gate National Recreation Area.<a href="#opt-sources" class="fnref">a</a> Every barrier described below stands in water a fraction of that depth.</p>
-
-  <h3 class="pilot-h">Rotterdam's approach, imagined at the Golden Gate</h3>
-  <p>The Maeslant Barrier guards the waterway between Rotterdam and the North Sea. Its two hollow steel gates are each 210 metres long, carried on truss arms 237 metres long that pivot on giant ball joints ashore. In normal weather the gates sit in docks on each bank and the 360-metre shipping channel is completely clear. When a storm surge of about 3 metres is forecast, a computer closes it: the docks flood, the gates float out, swing across, meet in the middle, and are sunk onto a sill on the riverbed.<a href="#opt-sources" class="fnref">b</a> Completed in 1997, it closed on its own for the first time during Storm Pia in December 2023.<a href="#opt-sources" class="fnref">c</a></p>
-  <figure class="rb-model">
-    <iframe src="golden-gate-maeslant-3d.html?inline=1" title="Golden Gate Barrier, Maeslant-style swing gates, interactive 3D concept model" loading="lazy" allowfullscreen></iframe>
-    <figcaption>Concept model: the gates float out of docks cut into both headlands, swing across the strait, and sink onto a sill as the storm tide builds. Drag sideways to orbit. <a href="golden-gate-maeslant-3d.html">Open full screen &rarr;</a></figcaption>
-  </figure>
-  <p>What the model makes plain is where this option gets hard. At the Golden Gate each gate would have to be several times longer and taller than Rotterdam's, and the docks that store them would be cut deep into the Marin Headlands and the San Francisco shore. That is the biggest question for this approach &mdash; not the gates themselves.</p>
-
-  <h3 class="pilot-h">The working barriers we are comparing</h3>
-  <div class="cards">
-    <div class="card">
-      <span class="eyebrow">Venice, Italy &middot; in service since 2020</span>
-      <h3>MOSE: flap gates on the seabed</h3>
-      <p>78 hollow steel gates lie flat in the seabed across three inlets and are raised by compressed air when a dangerous tide is forecast.</p>
-      <p class="fit"><b>At the Golden Gate:</b> invisible when open, with nothing standing in the shipping channel. But Venice's inlets are shallow by comparison, and no flap gate has been built for anything near the Golden Gate's depth.</p>
-      <a class="go" href="golden-gate-mose-3d-v3.html">MOSE-style model &rarr;</a>
-    </div>
-    <div class="card">
-      <span class="eyebrow">Rotterdam, Netherlands &middot; 1997</span>
-      <h3>Maeslant: floating swing gates</h3>
-      <p>Two curved gates on giant truss arms swing out from shore docks, meet mid-channel, and sink onto a sill.</p>
-      <p class="fit"><b>At the Golden Gate:</b> leaves the channel completely open in normal weather. But the gates would be far larger than any yet built, and their docks would have to be carved into both headlands.</p>
-      <a class="go" href="golden-gate-maeslant-3d.html">Maeslant-style model &rarr;</a>
-    </div>
-    <div class="card">
-      <span class="eyebrow">Zeeland, Netherlands &middot; 1986</span>
-      <h3>Eastern Scheldt: lift gates between piers</h3>
-      <p>A 9-kilometre barrier with 62 sliding gates hung between concrete piers, across tidal channels up to about 130 feet deep. It was first planned as a solid dam; fishermen and environmentalists won a barrier that stays open except in storms.<a href="#opt-sources" class="fnref">d</a></p>
-      <p class="fit"><b>At the Golden Gate:</b> the closest precedent for a long barrier across deep, fast tidal water. But its piers stand in the water permanently, which would change currents and narrow the shipping lanes.</p>
-    </div>
-    <div class="card">
-      <span class="eyebrow">London, England &middot; 1982</span>
-      <h3>Thames Barrier: rotating sector gates</h3>
-      <p>Ten steel gates span 520 metres of the Thames. The largest lie in curved sills on the riverbed and rotate up to close.<a href="#opt-sources" class="fnref">e</a></p>
-      <p class="fit"><b>At the Golden Gate:</b> proven over four decades of closures. But its openings are about 61 metres wide in a river about 20 metres deep, so it would need many piers here.</p>
-    </div>
-    <div class="card">
-      <span class="eyebrow">Ramspol, Netherlands</span>
-      <h3>Inflatable barriers</h3>
-      <p>The world's largest inflatable storm-surge barrier: rubber dams on the riverbed that fill with air and water to close.<a href="#opt-sources" class="fnref">c</a></p>
-      <p class="fit"><b>At the Golden Gate:</b> not at this scale. Better suited to smaller channels &mdash; possibly side channels or pilot sites elsewhere in the Bay.</p>
-    </div>
-    <div class="card open">
-      <span class="eyebrow">Anywhere &middot; not yet built</span>
-      <h3>Your idea</h3>
-      <p>A hybrid of the above, a design nobody has drawn yet, or a strong case that no barrier belongs here at all.</p>
-      <p class="fit"><b>At the Golden Gate:</b> that is what this project is for.</p>
-      <a class="go" href="#join">Tell us &rarr;</a>
-    </div>
-  </div>
-
-  <div class="sources opt-sources" id="opt-sources">
-    <h3>Sources for this section</h3>
-    <ol type="a">
-      <li>Golden Gate width and depth: <a href="https://en.wikipedia.org/wiki/Golden_Gate" target="_blank" rel="noopener">Wikipedia, &ldquo;Golden Gate&rdquo;</a> (minimum width 1.8&nbsp;km, maximum depth 115&nbsp;m; shoreline and waters managed by the Golden Gate National Recreation Area).</li>
-      <li>Maeslant Barrier dimensions and operation: <a href="https://www.rijkswaterstaat.nl/en/about-us/gems-of-rijkswaterstaat/maeslant-barrier" target="_blank" rel="noopener">Rijkswaterstaat, &ldquo;Maeslant Barrier&rdquo;</a>; <a href="https://structurae.net/en/structures/maeslant-barrier" target="_blank" rel="noopener">Structurae, &ldquo;Maeslant Barrier&rdquo;</a>; <a href="https://en.wikipedia.org/wiki/Maeslantkering" target="_blank" rel="noopener">Wikipedia, &ldquo;Maeslantkering&rdquo;</a>.</li>
-      <li>First automatic storm closure, 21 December 2023, and Ramspol: <a href="https://www.rijkswaterstaat.nl/nieuws/archief/2023/12/keringleider-sluiting-maeslantkering-liep-als-een-goed-geoliede-machine" target="_blank" rel="noopener">Rijkswaterstaat (22 Dec 2023, in Dutch)</a>; <a href="https://www.waternewseurope.com/worlds-largest-storm-surge-barrier-closes-for-first-time-during-storm/" target="_blank" rel="noopener">Water News Europe (8 Jan 2024)</a>.</li>
-      <li>Eastern Scheldt Barrier: <a href="https://www.rijkswaterstaat.nl/en/about-us/gems-of-rijkswaterstaat/eastern-scheldt-barrier" target="_blank" rel="noopener">Rijkswaterstaat, &ldquo;Eastern Scheldt Barrier&rdquo;</a>; <a href="https://www.enr.com/articles/62377-hydraulic-engineering-marvel-still-protects-the-dutch-delta" target="_blank" rel="noopener">ENR, &ldquo;Hydraulic Engineering Marvel Still Protects the Dutch Delta&rdquo;</a>; <a href="https://en.wikipedia.org/wiki/Oosterscheldekering" target="_blank" rel="noopener">Wikipedia, &ldquo;Oosterscheldekering&rdquo;</a>.</li>
-      <li>Thames Barrier: <a href="https://www.gov.uk/guidance/the-thames-barrier" target="_blank" rel="noopener">UK Environment Agency, &ldquo;The Thames Barrier&rdquo;</a>; <a href="https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/thames-barrier" target="_blank" rel="noopener">Institution of Civil Engineers, &ldquo;Thames Barrier&rdquo;</a>.</li>
-    </ol>
-  </div>
-</section>
-
-<section id="richardson-bay">
-  <h2>Start with Richardson Bay</h2>
-  <p class="lede">Great cities build great things. San Francisco brought its water more than 160 miles from Hetch Hetchy, and it built the Golden Gate Bridge in the middle of the Depression. Protecting the Bay from the sea belongs in that tradition.</p>
-  <p>A barrier across the Golden Gate would be a project on the scale of the Hoover Dam. Protecting Marin's most exposed shoreline would not. A line of gates about <strong>2,700 feet long</strong>, from the US-101 shore at Marin City to Strawberry Point, would close off upper Richardson Bay &mdash; shallow water where the gates now protecting Venice would work without modification.</p>
-  <p>It is the natural place to prove the idea: small enough to fund privately, close enough for anyone to go and see, and right in front of a shoreline Marin already watches go under during king tides: the Manzanita park-and-ride, the Highway 1 ramp, Bothin Marsh and the Mill Valley flats.</p>
-  <p>The line crosses Richardson Bay's Eelgrass Protection Zone and ends beside the Audubon Sanctuary at Strawberry Point &mdash; waters set aside for eelgrass, Pacific herring and tens of thousands of wintering waterbirds. Because the gates lie flat on the bay floor and rise only for dangerous tides, the normal ebb and flow would continue; construction would still have to be scheduled and designed around both.</p>
-  <figure class="rb-model">
-    <iframe src="richardson-bay-mose-3d.html?inline=1" title="Richardson Bay pilot, interactive 3D model" loading="lazy" allowfullscreen></iframe>
-    <figcaption>Interactive model: a king tide rises, the gates come up, and upper Richardson Bay stays dry. Drag sideways to orbit. <a href="richardson-bay-mose-3d.html">Open full screen &rarr;</a></figcaption>
-  </figure>
-  <h3 class="pilot-h">What a pilot would cost</h3>
-  <div class="numbers">
-    <div class="num"><b>~$1.45B</b><small>Proposed line, Marin City to Strawberry Point &middot; ~2,700 ft, ~40 gates &middot; range $1.2&ndash;2.4 billion</small></div>
-    <div class="num"><b>~$800M</b><small>Shortest crossing, Manzanita to Seminary Drive &middot; ~1,300 ft, ~20 gates &middot; range $0.65&ndash;1.3 billion</small></div>
-    <div class="num"><b>~10 yrs</b><small>To build either: feasibility from 2026, construction in the early 2030s</small></div>
-    <div class="num"><b>2&ndash;4%</b><small>Of the ~$40 billion planning figure for a full Golden Gate barrier</small></div>
-  </div>
-  <p>The <a href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">feasibility study</a> priced a Richardson Bay barrier at roughly <strong>$600 million</strong> (range $0.5&ndash;1 billion) for a crossing of about 900 feet at the Highway 101 bridge. Scaled to the proposed line and to the shortest crossing, that becomes about <strong>$1.45 billion</strong> for the proposed 2,700-foot line and about <strong>$800 million</strong> for the 1,300-foot shortest crossing. A cross-check against Venice, which spent about $8 billion (in today's dollars) on a mile of gates in water up to 100 feet deep, lands in the same range once adjusted for Richardson Bay's water &mdash; mostly five feet deep or less at low tide. For scale, San Francisco's plan to defend just 7.5 miles of its own waterfront is priced at $13.5 billion.</p>
-  <p>Running costs are modest by comparison. Venice spends about &euro;63 million a year maintaining 78 gates across three inlets, and roughly &euro;200,000&ndash;300,000 per closure. At Venice's rate per gate, upkeep would run under $40 million a year for the proposed line and under $20 million for the shortest crossing &mdash; likely less, since these gates would be far smaller.</p>
-  <p class="fineprint">These are planning estimates, not engineering estimates: the study's figure split into fixed costs (design, permitting, controls, the small-craft gate, eelgrass mitigation) and a cost per foot of gates, then cross-checked against Venice's cost per meter. Marine megaprojects routinely overrun &mdash; Venice's did by four times &mdash; which is why the ranges run high.</p>
-  <p>Either way, the pilot is within reach of a small group of donors &mdash; and it buys something no study can: a working proof, in this estuary, that operable gates can function ecologically, institutionally and politically before anyone asks the region to consider one at the Golden Gate. <strong>Build the small one; study the big one.</strong></p>
-</section>
-
-<section id="numbers">
-  <h2>The Numbers</h2>
-  <div class="numbers">
-    <div class="num"><b>$110B</b><small>Regional planning estimate to armor the Bay shoreline by 2050</small></div>
-    <div class="num"><b>$230B</b><small>Estimated damages if the shoreline is not protected</small></div>
-    <div class="num"><b>400 mi</b><small>Of Bay shoreline the region is working to protect</small></div>
-    <div class="num"><b>1 mile</b><small>Width of the Golden Gate — the region's single control point</small></div>
-    <div class="num"><b>6.6 ft</b><small>California's official High-scenario sea-level rise by 2100 — and nearly 12 ft by 2150</small></div>
-    <div class="num"><b>~100</b><small>Times Venice's MOSE gates have closed since 2020 — and Venice doesn't flood</small></div>
-  </div>
-  <figure>
-    <img src="assets/worst_case_tide_stack_chart.png" alt="Worst-case tide stack chart for San Francisco Bay">
-    <figcaption>The stack is the story: highest astronomical tide + sea-level rise (California's High scenario) + El Niño storm effects ≈ 16&frac12; ft above today's MLLW by 2100, ~22 ft by 2150.</figcaption>
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/golden-gate-barrier-mose-concept.jpg" width="1920" height="1080" aria-label="Artist's concept: a row of yellow flap gates raised across the Golden Gate, holding back storm waves"><source src="assets/golden-gate-barrier-mose-motion-small.mp4" type="video/mp4" media="(max-width:700px)"><source src="assets/golden-gate-barrier-mose-motion.mp4" type="video/mp4"></video>
+    <figcaption><b>Venice's way.</b> Hollow steel gates lie flat on the seabed. When a dangerous tide is forecast, air floats them up.</figcaption>
   </figure>
   <figure>
-    <img src="assets/sea_level_rise_scenarios_chart.png" alt="Sea level rise scenarios chart">
-    <figcaption>California's 2024 guidance scenarios for sea-level rise at the Golden Gate through 2150. The retired 2018 H++ scenario is shown dashed for reference.</figcaption>
-  </figure>
-  <figure>
-    <img src="assets/barrier_cost_comparison_chart.png" alt="Barrier cost comparison chart">
-    <figcaption>Order-of-magnitude cost comparison from the feasibility study. A barrier would complement shoreline protection, not replace it.</figcaption>
-  </figure>
-  <figure>
-    <img src="assets/golden_gate_tidal_chart.png" alt="Golden Gate tidal chart">
-    <figcaption>NOAA station 9414290 at the Golden Gate — the oldest continuously operating tide gauge in the Americas.</figcaption>
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/golden-gate-barrier-maeslant-concept.jpg" width="1920" height="1080" aria-label="Artist's concept: two white swing gates on truss arms closed across the Golden Gate"><source src="assets/golden-gate-barrier-maeslant-motion-small.mp4" type="video/mp4" media="(max-width:700px)"><source src="assets/golden-gate-barrier-maeslant-motion.mp4" type="video/mp4"></video>
+    <figcaption><b>Rotterdam's way.</b> Two floating gates wait in docks on shore, then swing out, meet in the middle and sink into place.</figcaption>
   </figure>
 </section>
+<div class="dark"><p class="wrap note ai">AI-generated artist's concepts. Not to scale, and not engineering designs.</p></div>
 
-<section id="interactive">
-  <h2>Interactive Models</h2>
-  <p>Concept models of two working barrier designs adapted to the Golden Gate, plus the Richardson Bay pilot and a close look at how a MOSE gate works. All are illustrations for discussion, not engineering designs.</p>
-  <div class="cards">
-    <div class="card">
-      <h3>Golden Gate Barrier: MOSE-Style Gates</h3>
-      <p>Flap gates rise from the seabed at the Golden Gate, Venice-style, with day/night cycle and shipping traffic.</p>
-      <a class="go" href="golden-gate-mose-3d-v3.html">Open model →</a>
+<!-- Seasonal strip. It hides itself after the last day of the king tides; change data-until to reuse it. -->
+<div class="tide" id="tide" data-until="2026-12-25"><div class="wrap">King tides, December 23 to 25: a preview of the water this project is about.</div></div>
+
+<section class="band" id="question">
+  <div class="wrap split">
+    <div class="text" id="the-case">
+      <h2>One opening</h2>
+      <p>San Francisco Bay meets the ocean in one place, a gap about a mile wide. The airports, the Embarcadero, Highway 101 in Marin: everything we've built at the water's edge depends on what comes through it.</p>
+      <p>The region's own planners put the cost of doing nothing at <strong>$230 billion in flood damage by 2050</strong>. Protecting the shoreline, mile by mile, would run about $110 billion.<sup><a href="#s1">1</a></sup> That work has to happen, and we support all of it.</p>
+      <p>We're asking one more question. Could a movable gate at the Golden Gate, open nearly all the time and closed for a few hours on the worst tides, carry some of the load?</p>
+      <p>Nobody knows. A USGS-led team recently ran floodgates at four smaller spots around the Bay through a modern computer model.<sup><a href="#s2">2</a></sup> As far as we can find, nobody has done that for a movable gate at the Golden Gate itself.</p>
+      <p>So here is the whole ask. In 2024 Congress authorized a sea-level study of all nine Bay counties.<sup><a href="#s3">3</a></sup> It should look at a movable Golden Gate barrier alongside everything else. Study one, not build one. And if the answer turns out to be no, that would be worth every penny too.</p>
     </div>
-    <div class="card">
-      <h3>Golden Gate Barrier: Maeslant-Style Swing Gates</h3>
-      <p>Two giant floating gates swing out from docks in the headlands and close the strait, Rotterdam-style.</p>
-      <a class="go" href="golden-gate-maeslant-3d.html">Open model →</a>
+    <figure>
+      <svg class="map" viewBox="60 0 880 804" role="img" aria-label="Map of San Francisco Bay. The whole Bay shoreline is outlined; its only opening to the ocean, the Golden Gate, is marked in yellow.">
+<rect x="0" width="1000" height="804" fill="#1b4a5c"/><path d="M736 650L736 654L739 672L740 673L743 673L747 670L748 668L748 665L740 652L737 650ZM513 321L511 324L510 327L515 336L516 341L518 343L523 345L524 343L525 341L523 340L521 340L519 338L519 336L522 331L522 329L516 322ZM454 288L454 290L461 295L473 296L474 295L475 294L474 284L472 280L468 277L465 277L463 279ZM981 106L981 108L982 110L988 113L990 113L990 111L984 107ZM973 92L975 93L981 91L988 90L992 87L996 85L997 83L995 81L978 75L974 76L972 78ZM796 62L797 63L805 65L808 65L809 63L808 61L801 59L798 60ZM798 41L798 43L800 46L807 47L809 48L810 55L813 57L827 58L830 55L830 51L825 47L803 39L800 39ZM1021 826L1021 -21L78 -21L78 -21L88 -13L91 -10L93 -3L98 2L99 11L107 17L109 22L110 24L118 26L128 37L130 42L130 44L129 46L117 45L95 19L82 6L78 -0L73 -4L70 -13L61 -21L24 -21L14 25L-12 101L-21 122L-21 145L-9 145L9 148L9 146L0 143L-2 141L-3 136L-0 130L13 113L40 105L43 105L49 108L75 111L93 116L127 138L133 143L142 154L157 168L167 195L206 219L208 223L214 241L215 243L225 246L230 251L234 252L238 251L250 242L254 240L269 241L280 246L292 256L299 267L302 268L319 273L336 291L338 292L343 292L347 296L353 298L356 301L364 316L367 318L373 321L375 323L377 330L380 333L382 333L386 328L388 327L398 328L407 331L415 326L424 325L426 321L430 317L430 313L424 303L424 292L415 287L412 285L410 280L409 278L405 276L402 273L398 271L394 267L391 265L388 262L388 261L389 259L391 259L395 262L400 266L405 269L407 269L407 267L404 257L404 254L406 252L417 253L425 259L429 256L433 256L434 258L429 263L429 271L430 275L438 282L439 281L440 277L447 276L451 275L458 267L457 262L451 254L441 252L429 243L428 241L429 237L429 233L428 230L425 228L410 223L407 220L401 208L401 205L404 202L407 202L414 206L417 206L421 204L423 202L423 200L418 194L415 179L412 175L412 173L414 171L420 171L425 169L429 161L432 158L436 157L445 160L450 156L450 154L440 137L431 135L419 126L410 123L407 120L407 116L412 91L415 85L420 63L420 55L417 28L401 14L398 11L398 8L400 7L402 7L409 9L412 13L415 18L417 19L422 19L442 12L445 12L449 14L456 13L461 11L482 -7L486 -18L488 -20L490 -20L495 -15L513 -8L516 -7L518 -8L520 -13L521 -21L578 -21L577 -20L579 -18L583 -16L593 -18L596 -18L606 -9L607 -5L605 -2L600 1L600 5L602 11L604 13L612 14L613 15L613 17L610 19L596 19L589 14L578 10L574 7L559 -15L553 -21L539 -21L539 -9L538 -7L536 -5L527 -5L526 -4L526 -2L572 27L592 55L597 67L602 68L610 66L617 63L620 59L623 57L626 58L627 62L629 64L638 69L640 69L651 67L655 67L663 73L665 73L667 72L670 67L672 67L676 69L683 77L690 81L692 83L693 85L693 91L694 92L700 93L710 93L716 95L719 92L722 89L736 66L771 28L773 22L779 -4L777 -5L769 -5L766 -3L765 2L762 3L758 -1L758 -5L760 -8L763 -10L779 -10L786 -6L821 -11L827 -10L834 -3L842 13L843 17L837 23L834 26L826 30L822 34L817 35L817 37L819 39L839 47L840 48L840 50L839 54L840 56L844 56L847 54L849 54L852 58L855 59L859 59L864 56L873 58L886 53L900 51L905 52L907 55L907 58L905 61L899 65L898 75L896 77L891 80L891 82L902 86L915 85L918 84L939 73L941 71L940 67L944 63L947 61L956 60L964 57L969 58L972 62L977 65L995 71L1000 71L1021 58L1021 71L1016 74L1012 78L1013 83L1013 96L1014 101L1016 104L1021 108L1021 122L1017 124L995 122L987 119L979 114L966 113L964 111L964 109L966 106L966 104L959 87L957 80L954 77L952 79L950 89L948 90L939 93L935 96L935 98L936 101L935 103L930 102L928 100L926 96L924 95L910 97L905 97L894 93L885 92L875 86L851 89L846 87L837 81L827 83L814 78L809 78L797 80L784 84L772 83L767 87L757 89L752 94L737 97L721 109L718 110L713 110L707 115L703 115L688 108L685 104L679 92L673 86L668 83L648 78L625 77L621 78L609 85L606 94L605 96L599 98L592 113L590 115L585 116L582 122L577 127L574 128L567 127L562 127L552 136L548 137L545 137L525 128L521 128L520 131L520 139L523 146L524 150L521 158L519 161L513 165L506 167L502 171L496 174L494 180L494 186L492 188L489 188L484 185L480 179L476 177L471 177L469 179L474 189L474 196L481 202L482 210L484 212L489 213L492 216L496 217L501 222L502 224L502 228L500 235L501 237L512 239L517 241L521 241L529 237L530 234L533 232L535 234L536 237L537 238L549 238L553 239L555 242L555 247L556 249L563 249L566 251L566 255L560 258L564 263L568 272L569 276L567 277L565 278L561 274L559 274L557 275L557 277L560 281L563 288L564 288L568 286L571 286L574 288L576 289L575 303L577 309L574 313L578 316L579 321L577 324L575 325L562 325L555 328L554 330L555 332L559 333L564 332L565 333L564 335L558 342L555 343L548 343L543 346L543 348L551 347L554 349L554 352L551 356L549 360L550 372L553 375L566 378L569 378L571 376L574 376L576 377L577 383L582 387L590 387L594 389L597 390L602 396L624 406L625 407L624 409L617 410L611 416L611 418L612 421L619 430L619 435L620 437L641 456L647 460L650 459L652 456L653 451L655 449L657 449L662 456L667 458L667 465L669 469L671 471L675 472L678 475L694 497L700 524L702 529L701 533L701 536L703 541L702 550L704 554L707 563L708 577L708 578L711 577L724 566L727 566L731 570L745 586L748 591L748 596L744 622L744 626L747 628L759 628L761 628L763 631L763 639L764 642L782 662L782 663L779 665L765 666L763 668L763 669L768 672L780 675L791 682L798 682L805 685L837 684L857 679L861 679L862 681L862 684L855 699L855 703L872 725L875 728L887 737L886 739L884 740L856 740L854 741L852 743L839 764L837 766L835 765L811 743L810 740L810 734L818 707L817 704L815 703L791 703L788 704L788 708L789 710L792 710L798 709L802 714L805 716L805 717L801 722L800 724L800 741L799 743L795 745L767 751L762 751L751 743L749 740L749 738L755 731L755 728L744 718L734 714L728 707L726 702L721 702L719 701L720 698L724 693L725 689L720 674L718 670L714 669L710 669L700 673L696 678L691 677L688 670L680 664L677 658L675 656L671 655L665 651L662 652L657 655L655 654L656 650L663 644L665 641L665 638L662 634L658 632L648 633L644 630L641 629L638 624L634 620L624 619L616 603L611 598L606 597L601 599L598 599L590 595L580 596L578 595L572 595L564 587L563 578L559 578L552 580L549 580L542 577L527 577L525 575L521 570L515 566L512 562L512 559L515 555L518 555L524 557L526 557L528 556L528 553L520 546L519 539L514 538L510 536L505 536L504 534L507 529L505 527L501 525L499 523L499 519L501 518L507 517L510 514L511 511L510 503L506 498L501 499L499 497L500 494L501 493L506 491L507 489L507 487L506 485L500 483L498 479L499 474L498 455L501 453L509 452L510 450L511 446L513 443L520 443L522 442L524 440L526 431L524 428L520 426L515 426L513 424L513 423L518 420L518 418L513 411L511 406L508 402L504 390L506 383L503 378L504 367L503 365L492 348L490 347L482 343L474 343L470 345L467 345L463 347L460 347L457 346L454 345L442 348L438 348L429 344L426 343L424 346L418 363L415 365L404 366L401 367L396 372L395 375L401 436L410 481L412 523L406 567L402 571L395 571L391 575L392 583L390 596L394 606L395 614L391 634L391 648L393 653L406 673L407 679L409 681L413 683L417 682L428 676L431 676L434 677L444 688L450 703L455 747L463 768L469 775L472 792L483 809L485 822L488 826Z" fill="#ccd4cf"/><path d="M736 650L736 654L739 672L740 673L743 673L747 670L748 668L748 665L740 652L737 650L736 650M513 321L511 324L510 327L515 336L516 341L518 343L523 345L524 343L525 341L523 340L521 340L519 338L519 336L522 331L522 329L516 322L513 321M454 288L454 290L461 295L473 296L474 295L475 294L474 284L472 280L468 277L465 277L463 279L454 288M981 106L981 108L982 110L988 113L990 113L990 111L984 107L981 106M973 92L975 93L981 91L988 90L992 87L996 85L997 83L995 81L978 75L974 76L972 78L973 92M796 62L797 63L805 65L808 65L809 63L808 61L801 59L798 60L796 62M798 41L798 43L800 46L807 47L809 48L810 55L813 57L827 58L830 55L830 51L825 47L803 39L800 39L798 41M426 321L430 317L430 313L424 303L424 292L415 287L412 285L410 280L409 278L405 276L402 273L398 271L394 267L391 265L388 262L388 261L389 259L391 259L395 262L400 266L405 269L407 269L407 267L404 257L404 254L406 252L417 253L425 259L429 256L433 256L434 258L429 263L429 271L430 275L438 282L439 281L440 277L447 276L451 275L458 267L457 262L451 254L441 252L429 243L428 241L429 237L429 233L428 230L425 228L410 223L407 220L401 208L401 205L404 202L407 202L414 206L417 206L421 204L423 202L423 200L418 194L415 179L412 175L412 173L414 171L420 171L425 169L429 161L432 158L436 157L445 160L450 156L450 154L440 137L431 135L419 126L410 123L407 120L407 116L412 91L415 85L420 63L420 55L417 28L401 14L398 11L398 8L400 7L402 7L409 9L412 13L415 18L417 19L422 19L442 12L445 12L449 14L456 13L461 11M600 1L600 5L602 11L604 13L612 14L613 15L613 17L610 19L596 19L589 14L578 10L574 7M572 27L592 55L597 67L602 68L610 66L617 63L620 59L623 57L626 58L627 62L629 64L638 69L640 69L651 67L655 67L663 73L665 73L667 72L670 67L672 67L676 69L683 77L690 81L692 83L693 85L693 91L694 92L700 93L710 93L716 95L719 92L722 89L736 66L771 28L773 22M765 2L762 3M842 13L843 17L837 23L834 26L826 30L822 34L817 35L817 37L819 39L839 47L840 48L840 50L839 54L840 56L844 56L847 54L849 54L852 58L855 59L859 59L864 56L873 58L886 53L900 51L905 52L907 55L907 58L905 61L899 65L898 75L896 77L891 80L891 82L902 86L915 85L918 84L939 73L941 71L940 67L944 63L947 61L956 60L964 57L969 58L972 62L977 65L995 71L1000 71L1045 44L1071 20L1076 18L1077 11L1084 5L1089 3L1095 4L1097 6L1098 12L1100 15L1099 18L1096 19L1089 19L1083 20L1082 26L1079 29L1074 30L1055 48L1047 52L1016 74L1012 78L1013 83L1013 96L1014 101L1016 104L1022 109L1023 112L1026 112L1028 107L1030 106L1033 106L1036 107L1041 107L1054 103L1072 91L1083 88L1088 83L1091 83L1093 84L1092 89L1089 94L1080 102L1070 104L1068 106L1066 108L1066 110L1067 112L1073 115L1078 114L1084 111L1089 111L1094 113L1098 118L1099 122L1097 124L1088 128L1082 129L1079 127L1077 127L1075 130L1072 131L1059 124L1054 119L1048 120L1032 119L1017 124L995 122L987 119L979 114L966 113L964 111L964 109L966 106L966 104L959 87L957 80L954 77L952 79L950 89L948 90L939 93L935 96L935 98L936 101L935 103L930 102L928 100L926 96L924 95L910 97L905 97L894 93L885 92L875 86L851 89L846 87L837 81L827 83L814 78L809 78L797 80L784 84L772 83L767 87L757 89L752 94L737 97L721 109L718 110L713 110L707 115L703 115L688 108L685 104L679 92L673 86L668 83L648 78L625 77L621 78L609 85L606 94L605 96L599 98L592 113L590 115L585 116L582 122L577 127L574 128L567 127L562 127L552 136L548 137L545 137L525 128L521 128L520 131L520 139L523 146L524 150L521 158L519 161L513 165L506 167L502 171L496 174L494 180L494 186L492 188L489 188L484 185L480 179L476 177L471 177L469 179L474 189L474 196L481 202L482 210L484 212L489 213L492 216L496 217L501 222L502 224L502 228L500 235L501 237L512 239L517 241L521 241L529 237L530 234L533 232L535 234L536 237L537 238L549 238L553 239L555 242L555 247L556 249L563 249L566 251L566 255L560 258L564 263L568 272L569 276L567 277L565 278L561 274L559 274L557 275L557 277L560 281L563 288L564 288L568 286L571 286L574 288L576 289L575 303L577 309L574 313L578 316L579 321L577 324L575 325L562 325L555 328L554 330L555 332L559 333L564 332L565 333L564 335L558 342L555 343L548 343L543 346L543 348L551 347L554 349L554 352L551 356L549 360L550 372L553 375L566 378L569 378L571 376L574 376L576 377L577 383L582 387L590 387L594 389L597 390L602 396L624 406L625 407L624 409L617 410L611 416L611 418L612 421L619 430L619 435L620 437L641 456L647 460L650 459L652 456L653 451L655 449L657 449L662 456L667 458L667 465L669 469L671 471L675 472L678 475L694 497L700 524L702 529L701 533L701 536L703 541L702 550L704 554L707 563L708 577L708 578L711 577L724 566L727 566L731 570L745 586L748 591L748 596L744 622L744 626L747 628L759 628L761 628L763 631L763 639L764 642L782 662L782 663L779 665L765 666L763 668L763 669L768 672L780 675L791 682L798 682L805 685L837 684L857 679L861 679L862 681L862 684L855 699L855 703L872 725L875 728L887 737L886 739L884 740L856 740L854 741L852 743L839 764L837 766L835 765L811 743L810 740L810 734L818 707L817 704L815 703L791 703L788 704L788 708L789 710L792 710L798 709L802 714L805 716L805 717L801 722L800 724L800 741L799 743L795 745L767 751L762 751L751 743L749 740L749 738L755 731L755 728L744 718L734 714L728 707L726 702L721 702L719 701L720 698L724 693L725 689L720 674L718 670L714 669L710 669L700 673L696 678L691 677L688 670L680 664L677 658L675 656L671 655L665 651L662 652L657 655L655 654L656 650L663 644L665 641L665 638L662 634L658 632L648 633L644 630L641 629L638 624L634 620L624 619L616 603L611 598L606 597L601 599L598 599L590 595L580 596L578 595L572 595L564 587L563 578L559 578L552 580L549 580L542 577L527 577M515 566L512 562L512 559L515 555L518 555L524 557L526 557L528 556L528 553L520 546L519 539L514 538L510 536L505 536L504 534L507 529L505 527L501 525L499 523L499 519L501 518L507 517L510 514L511 511L510 503L506 498L501 499L499 497L500 494L501 493L506 491L507 489L507 487L506 485L500 483L498 479L499 474L498 455L501 453L509 452L510 450L511 446L513 443L520 443L522 442L524 440L526 431L524 428L520 426L515 426L513 424L513 423L518 420L518 418L513 411L511 406L508 402L504 390L506 383L503 378L504 367L503 365L492 348L490 347L482 343L474 343L470 345L467 345L463 347L460 347L457 346L454 345L442 348L438 348L429 344L426 343" fill="none" stroke="#c0362c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M426 343L424 320" stroke="#f1c40f" stroke-width="9" stroke-linecap="round"/>
+<text x="342" y="339" text-anchor="end" class="y">The Golden Gate</text><text x="392" y="442" text-anchor="end" class="w">San Francisco</text><text x="691" y="354" text-anchor="middle" class="">Oakland</text><text x="342" y="172" text-anchor="middle" class="">San Rafael</text>
+</svg>
+      <figcaption>The Bay shoreline in orange, and its only door in yellow. Simplified from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band dark film" id="film">
+  <div class="wrap">
+    <h2>The idea in about a minute</h2>
+    <video controls playsinline preload="none" poster="assets/img/film-poster.jpg" width="1920" height="1080"><source src="assets/golden-gate-barrier-film.mp4" type="video/mp4"></video>
+    <details><summary>Read it instead (the film has no sound)</summary>
+      <p>San Francisco Bay has 400 miles of shoreline and one opening to the ocean: the Golden Gate, 1.1 miles across. An ordinary high tide reaches 5.8 feet. On November 24, 2026 the water reached 8.2 feet, a November record, and parts of the Embarcadero flooded. A king tide plus an El Niño storm, on California's High sea-level scenario, reaches 11.2 feet in 2050 and 16.6 feet in 2100. That is 4.7 feet over the average top of the seawall.</p>
+      <p>In Venice, gates lie flat on the seabed most of the time, full of water. When a dangerous tide is forecast, compressed air pushes the water out, and the gates float up and hold the sea until the tide turns. Venice has done this 160 times since 2020. But Venice's deepest gates stand in 49 feet of water and Rotterdam's in 56. The Golden Gate is 377 feet deep. Nobody has built a movable gate anywhere near that deep. So let's study it, in the open, with engineers, and with the people who think it's a bad idea.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="water">
+  <div class="wrap" id="numbers">
+    <h2>How high the water gets</h2>
+    <div class="gauge">
+      <div><svg viewBox="0 0 1000 520" aria-hidden="true"><rect width="1000" height="520" fill="#ccdbdf"/><g fill="#a5b7bd"><rect x="515" y="134" width="58" height="148"/><rect x="581" y="111" width="80" height="171"/><rect x="669" y="164" width="48" height="118"/><rect x="725" y="102" width="80" height="180"/><rect x="817" y="144" width="48" height="138"/><rect x="885" y="137" width="70" height="145"/><rect x="963" y="139" width="48" height="143"/></g><rect x="430" y="282" width="570" height="240" fill="#5b6060"/><rect x="430" y="282" width="24" height="240" fill="#3f4446"/>
+<g fill="#12262e" stroke="#12262e" stroke-linecap="round"><g transform="translate(492 282)"><circle cy="-103" r="10"/><path d="M0-83V-52" stroke-width="20"/><path d="M-5-48L-7-4M5-48L7-4M-11-84L-15-50M11-84L15-50" stroke-width="9"/></g><g transform="translate(690 282)"><circle cy="-103" r="10"/><path d="M0-83V-52" stroke-width="20"/><path d="M-5-48L-7-4M5-48L7-4M-11-84L-15-50M11-84L15-50" stroke-width="9"/></g><g transform="translate(880 282)"><circle cy="-103" r="10"/><path d="M0-83V-52" stroke-width="20"/><path d="M-5-48L-7-4M5-48L7-4M-11-84L-15-50M11-84L15-50" stroke-width="9"/></g></g>
+<clipPath id="cl"><path d="M0 0H1000V282H430V520H0Z"/></clipPath><g clip-path="url(#cl)"><g id="sea"><path d="M0 6q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0V600H0Z" fill="#1b4a5c" fill-opacity=".84"/></g></g>
+<path d="M60 282H430" stroke="#c0362c" stroke-width="4" stroke-dasharray="12 8"/></svg><p class="note" style="margin-top:.7rem">The dashed line is the average top of the Embarcadero seawall, 11.9 feet. People drawn to scale. Heights are above mean lower low water at the San Francisco gauge.<sup><a href="#s4">4</a></sup></p></div>
+      <div class="panel">
+        <div class="pick" id="yr" role="group" aria-label="When"><button data-y="now">Usual</button><button data-y="nov">Nov 2026</button><button data-y="2050">2050</button><button data-y="2100" aria-pressed="true">2100</button><button data-y="2150">2150</button></div>
+        <div class="pick sub" id="sc" role="group" aria-label="Sea-level scenario"><button data-s="i">Middle scenario</button><button data-s="h" aria-pressed="true">High scenario</button></div>
+        <div aria-live="polite"><div class="read" id="ft">16.6 ft</div><div class="rel over" id="rel">4.7 ft over the wall</div><div class="sum" id="sum"></div></div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Richardson Bay Pilot in 3D</h3>
-      <p>The ~2,700-foot pilot barrier from Marin City to Strawberry Point: a king tide floods Manzanita and Highway 101 until the gates rise. With kayaks, a seaplane and the protected waters marked.</p>
-      <a class="go" href="richardson-bay-mose-3d.html">Open model →</a>
-    </div>
-    <div class="card">
-      <h3>Gate Anatomy — Interactive Cutaway</h3>
-      <p>A cutaway of a single MOSE gate: ballast compartments, hinges, air lines, and the physics of controlled buoyancy.</p>
-      <a class="go" href="mose-gate-anatomy-3d.html">Open model →</a>
-    </div>
-    <div class="card">
-      <h3>MOSE System Blueprint</h3>
-      <p>Blueprint-style schematic of the full Venice MOSE system — shore plants, caissons, galleries, and gate arrays.</p>
-      <a class="go" href="mose-system-blueprint.html">Open blueprint →</a>
-    </div>
-    <div class="card">
-      <h3>MOSE-Style Golden Gate Blueprint</h3>
-      <p>Concept blueprint adapting the MOSE approach to the Golden Gate's depth, currents, and shipping channel.</p>
-      <a class="go" href="golden-gate-mose-blueprint.html">Open blueprint →</a>
+    <div class="text" style="margin-top:2.4rem">
+      <p>The future years stack three things: the highest tide the moon and sun can make, California's 2024 sea-level projections, and about three feet for an El Niño storm. It's a bad day on purpose, not a forecast for a particular year. High is the top of the state's range. On the middle scenario the same storm still goes over the wall by 2100.</p>
     </div>
   </div>
 </section>
 
-<section id="documents">
-  <h2>Documents</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Feasibility Study</h3>
-      <p>The original feasibility study, written when this project was called Golden Gate MOSE: history, engineering, costs, ecology, and the path through the 2026 federal study.</p>
-      <a class="go" href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">Download PDF →</a>
+<section class="band" id="options" style="background:#dbe2e0">
+  <div class="wrap">
+    <div class="split">
+      <div class="text">
+        <h2>Five barriers that work, and one very deep channel</h2>
+        <p>Other countries have been doing this for decades, each in its own way. None of them had to do it here.</p>
+        <p>The deepest of 18 major barriers reviewed in 2017 sits in about 56 feet of water.<sup><a href="#s5">5</a></sup> The Golden Gate goes down to 377.<sup><a href="#s6">6</a></sup> The currents are fierce, the San Andreas Fault runs just offshore, and both shores are national park. We'd rather say that at the start than have you find it later.</p>
+        <p>One of these designs, a mix of them, or something nobody has drawn yet might get around it. Or nothing will. That's what a study is for.</p>
+      </div>
+      <figure><svg class="depth wide" viewBox="0 0 1000 640" role="img" aria-label="Depths to scale: Ramspol 15 feet, London 30, Zeeland 36, Venice 49, Rotterdam 56, and the Golden Gate 377 feet."><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23647a"/><stop offset="1" stop-color="#0d2630"/></linearGradient></defs><rect y="78" width="1000" height="562" fill="#6b655d"/><rect x="24" y="78" width="92" height="21" fill="#23647a"/><rect x="24" y="93" width="92" height="6" fill="#f1c40f"/><text x="24" y="34" class="n">Ramspol</text><text x="24" y="64" class="d">15 ft</text><rect x="136" y="78" width="92" height="43" fill="#23647a"/><rect x="136" y="115" width="92" height="6" fill="#f1c40f"/><text x="136" y="34" class="n">London</text><text x="136" y="64" class="d">30 ft</text><rect x="248" y="78" width="92" height="51" fill="#23647a"/><rect x="248" y="123" width="92" height="6" fill="#f1c40f"/><text x="248" y="34" class="n">Zeeland</text><text x="248" y="64" class="d">36 ft</text><rect x="360" y="78" width="92" height="70" fill="#23647a"/><rect x="360" y="142" width="92" height="6" fill="#f1c40f"/><text x="360" y="34" class="n">Venice</text><text x="360" y="64" class="d">49 ft</text><rect x="472" y="78" width="92" height="80" fill="#23647a"/><rect x="472" y="152" width="92" height="6" fill="#f1c40f"/><text x="472" y="34" class="n">Rotterdam</text><text x="472" y="64" class="d">56 ft</text><path d="M600 78C690 78 700 613 800 613S900 78 985 78Z" fill="url(#dg)"/><text x="604" y="34" class="n o">Golden Gate</text><text x="604" y="64" class="d o">377 ft</text><text x="24" y="560" class="b">All five barriers fit</text><text x="24" y="600" class="b">in the top sixth.</text></svg><svg class="depth phone" viewBox="0 0 500 640" role="img" aria-label="Depths to scale: Venice 49 feet, Rotterdam 56, and the Golden Gate 377 feet."><defs><linearGradient id="dg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23647a"/><stop offset="1" stop-color="#0d2630"/></linearGradient></defs><rect y="84" width="500" height="560" fill="#6b655d"/><rect x="14" y="84" width="112" height="70" fill="#23647a"/><rect x="14" y="148" width="112" height="6" fill="#f1c40f"/><text x="14" y="30" class="n">Venice</text><text x="14" y="70" class="d">49 ft</text><rect x="146" y="84" width="112" height="80" fill="#23647a"/><rect x="146" y="158" width="112" height="6" fill="#f1c40f"/><text x="146" y="30" class="n">Rotterdam</text><text x="146" y="70" class="d">56 ft</text><path d="M282 84C340 84 340 613 396 613S450 84 498 84Z" fill="url(#dg2)"/><text x="284" y="30" class="n o">Golden Gate</text><text x="284" y="70" class="d o">377 ft</text></svg><figcaption>Depth of the deepest gate sill at each barrier, against the deepest point of the Golden Gate. Depths to scale; widths and channel shape are not.</figcaption></figure>
     </div>
-    <div class="card">
-      <h3>MOSE Technical Blueprints</h3>
-      <p>Printable blueprint set describing the MOSE gate and system specifications.</p>
-      <a class="go" href="assets/MOSE-blueprints.pdf">Download PDF →</a>
-    </div>
-    <div class="card">
-      <h3>How the MOSE Works</h3>
-      <p>A plain-language scientific description of the buoyancy-stabilized flap gate at the heart of the system.</p>
-      <a class="go" href="how-it-works.html">Read →</a>
-    </div>
-    <div class="card">
-      <h3>Frequently Asked Questions</h3>
-      <p>28 plain answers on ships, fish, earthquakes, cost and closures, with sources, including what we don't know yet.</p>
-      <a class="go" href="faq.html">Read →</a>
-    </div>
-    <div class="card">
-      <h3>MOSE in Action</h3>
-      <p>Documentaries, news footage, and satellite imagery of Venice's gates holding back the Adriatic.</p>
-      <a class="go" href="media.html">Watch →</a>
+    <div class="gates">
+      <div class="head"><span>Barrier</span><span>How it works</span><span>What it would face here</span></div>
+      <div><div><h3>MOSE</h3><span class="where">Venice, first used 2020</span></div><p>78 hollow steel gates hinged to the seabed. Water holds them down, air floats them up. Built to close two to five times a year; it had closed 160 times by late November 2026.<sup><a href="#s7">7</a></sup></p><p>Nothing stands in the channel when it's open. But the foundations would sit more than seven times deeper than Venice's deepest. <a href="golden-gate-mose-3d-v3.html">See the model</a></p></div>
+      <div><div><h3>Maeslant</h3><span class="where">Rotterdam, 1997</span></div><p>Two floating gates, each 690 feet long, swing out from docks on the banks and sink onto a sill. In December 2023 a storm reached its closing level for the first time.<sup><a href="#s8">8</a></sup></p><p>Also leaves the channel clear. But each gate would have to be several times longer, and the docks would have to be cut into the headland on one side and built on new fill on the other. <a href="golden-gate-maeslant-3d.html">See the model</a></p></div>
+      <div><div><h3>Eastern Scheldt</h3><span class="where">Zeeland, 1986</span></div><p>62 lift gates hung between piers along nine kilometers. It was going to be a solid dam until fishermen and environmentalists won a version that stays open.<sup><a href="#s9">9</a></sup></p><p>The best precedent for a long barrier in fast tidal water. But the piers never leave: they'd narrow the shipping lanes and change the currents.</p></div>
+      <div><div><h3>Thames Barrier</h3><span class="where">London, 1982</span></div><p>Ten steel gates across the river. The biggest lie in curved sills on the bottom and rotate up. It has closed 221 times.<sup><a href="#s10">10</a></sup></p><p>Forty years of proof. But its widest openings are 200 feet, so the Golden Gate would need a forest of piers.</p></div>
+      <div><div><h3>Ramspol</h3><span class="where">Netherlands</span></div><p>Rubber dams on the riverbed that inflate with air and water.<sup><a href="#s8">8</a></sup></p><p>Not at this scale. Perhaps on a side channel elsewhere in the Bay.</p></div>
+      <div><div><h3>Yours</h3><span class="where">Not built yet</span></div><p>A hybrid, something new, or a good argument that no barrier belongs here at all.</p><p><a href="#join">Send it to us</a></p></div>
     </div>
   </div>
+</section>
 
-  <div class="sources" id="sources">
-    <h3>Sources &amp; notes</h3>
+<section class="band" id="limits">
+  <div class="wrap split">
+    <div class="text">
+      <h2>The hardest question is how often it closes</h2>
+      <p>A gate that closes a few times a winter is a gate. One that closes every day is a wall, with everything that means for ships, salmon and marshes.</p>
+      <p>The USGS-led team counted closures for a gate at San Leandro Bay.<sup><a href="#s2">2</a></sup> With about a foot and a half of sea-level rise it closes once a week on average, for under two hours at a time. With three feet, it closes most days.</p>
+      <p>A Golden Gate barrier would have its own numbers. But the pattern is a warning, and Venice is already living it. Finding the sea level at which a gate stops making sense is the first thing we'd want a study to do.</p>
+    </div>
+    <table>
+      <caption class="note">San Leandro Bay gate, closing at 2.75 m above the NAVD88 datum. Nederhoff and others, 2025, Table 4.</caption>
+      <thead><tr><th scope="col">Sea-level rise</th><th scope="col">Closures a year</th><th scope="col">Share of the year closed</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Today</th><td>About one every four years</td><td>0%</td></tr>
+        <tr><th scope="row">1.6 ft</th><td>52</td><td>1%<span class="t" style="width:2.2%"></span></td></tr>
+        <tr><th scope="row">3.3 ft</th><td>311</td><td>14%<span class="t" style="width:31%"></span></td></tr>
+        <tr><th scope="row">4.9 ft</th><td>337</td><td>41%<span class="t" style="width:90%"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="richardson-bay" style="background:#dbe2e0">
+  <div class="wrap">
+    <h2>Start with Richardson Bay</h2>
+    <div class="two">
+      <div class="text">
+        <p>The Golden Gate is a job on the scale of Hoover Dam. Richardson Bay isn't. A line of gates about <strong>2,700 feet long</strong>, from the 101 shore at Marin City across to Strawberry Point, would close off the upper bay. Most of that water is five feet deep or less at low tide, and Venice runs this kind of gate in water far deeper.</p>
+        <p>It would stand in front of places Marin watches go under every winter: the Manzanita park-and-ride, the Highway 1 ramp, Bothin Marsh, the Mill Valley flats.</p>
+      </div>
+      <div class="text">
+        <p>Somebody has already modeled something close. The 2025 USGS-led study tested a movable gate at Highway 101 on Richardson Bay, near Mill Valley, against the great storm of 1983. It lowered the water behind it by <strong>more than 20 centimeters</strong>, about eight inches, with little or no harm elsewhere, and it kept working at every sea level they tried, up to nearly five feet of rise.<sup><a href="#s2">2</a></sup> Our line is longer and farther out, so it needs its own run.</p>
+        <p>It also crosses protected eelgrass and ends beside the Audubon sanctuary. Herring spawn there in the same months as the king tides. Those are the pilot's biggest questions, and <a href="faq.html#q10">we don't have the answers yet</a>.</p>
+      </div>
+    </div>
+    <div class="model" data-src="richardson-bay-mose-3d.html?inline=1" data-title="Richardson Bay pilot, interactive 3D model"><img src="assets/img/model-richardson.jpg" alt="3D model of upper Richardson Bay with a line of yellow gates raised between Marin City and Strawberry Point" loading="lazy"><button class="btn" type="button">Run the king tide in 3D</button></div>
+    <p class="note" style="margin-top:.7rem">Concept alignment, for an engineer to refine. <a href="richardson-bay-mose-3d.html">Open full screen</a></p>
+
+    <div class="two" style="margin-top:3.4rem">
+      <div>
+        <h3>What the pilot might cost</h3>
+        <table>
+          <thead><tr><th scope="col">Crossing</th><th scope="col">Length</th><th scope="col">Estimate</th><th scope="col">Range</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Marin City to Strawberry Point (proposed)</th><td>2,700 ft</td><td>$1.45B</td><td>$1.2–2.4B</td></tr>
+            <tr><th scope="row">Manzanita to Seminary Drive</th><td>1,300 ft</td><td>$800M</td><td>$0.65–1.3B</td></tr>
+            <tr><th scope="row">At the Highway 101 bridge</th><td>900 ft</td><td>$600M</td><td>$0.5–1B</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:1rem">Planning estimates scaled up from the 900-foot crossing in our <a href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">feasibility study</a>. No engineer has priced this. Venice came in at four times its budget, which is why the ranges run high. Allow about ten years, and up to $40 million a year to run it.</p>
+      </div>
+      <div>
+        <h3>And the big one?</h3>
+        <div class="bars">
+          <span>Maeslant, Rotterdam</span><span><i style="width:1.3%"></i><em>$1B</em></span>
+          <span>Thames Barrier</span><span><i style="width:3.3%"></i><em>$2.5B</em></span>
+          <span>MOSE, Venice</span><span><i style="width:10.7%"></i><em>$8B</em></span>
+          <span>SF waterfront, 7.5 miles</span><span><i style="width:18%"></i><em>$13.5B</em></span>
+          <span>Golden Gate barrier</span><span><i class="gg" style="width:35%"></i></span>
+        </div>
+        <p class="note" style="margin-top:1rem">Billions of 2026 dollars, approximate. The Golden Gate bar is $40 billion with a range of $25 to 75 billion, and it's a placeholder. Our study scaled it from Venice, assuming gates there in up to 100 feet of water. The deepest actually stand in about 49, so the true figure could be higher.</p>
+      </div>
+    </div>
+    <p style="margin-top:2.6rem;font:600 clamp(1.7rem,3vw,2.3rem)/1.15 var(--cond)">Build the small one. Study the big one.</p>
+  </div>
+</section>
+
+<section class="band" id="position">
+  <div class="wrap">
+    <h2>Where we stand, and who should pay</h2>
+    <div class="two">
+      <div class="text">
+        <p>We support the levees, seawalls, marsh restoration and sediment work already under way around the Bay, without reservation. It deserves every dollar it's asking for and more. We aren't competing for any of them.</p>
+        <p>So far everything here has been donated. The next step is an independent engineering study, and we'd like the Bay Area's billionaires and centi-millionaires to pay for it.</p>
+        <p>There are enough of them. Henley &amp; Partners counted 82 billionaires here in 2025, more than in New York.<sup><a href="#s11">11</a></sup> When Anthropic went public on November 19, press estimates put about 600 of its employees above $100 million, on paper.<sup><a href="#s12">12</a></sup></p>
+      </div>
+      <div class="text">
+        <p>They'd be joining an old tradition. Rich Romans paid for aqueducts, baths and libraries, and Agrippa's name is still on the Pantheon. Ours were Stanford, Lick, Sutro and Coit. This is a region that brought its water 160 miles from Hetch Hetchy and built the Golden Gate Bridge in the middle of the Depression.</p>
+        <p id="paradigm">What we'd build with the money is a small, open research shop: patrons to fund it, anyone at all to contribute, and frontier AI to help run the models. Agencies have to study what their mandates name. This would be for the questions that fall outside. Everything gets published, including whatever proves us wrong. <a href="assets/new-paradigm-open-source-institution.jpg">Here's the idea as a diagram.</a></p>
+        <p><strong>The Bay Area has done this before. We can do it again.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="interactive" style="background:#dbe2e0">
+  <div class="wrap">
+    <h2>Models you can play with</h2>
+    <div class="models">
+      <a href="golden-gate-mose-3d-v3.html"><img src="assets/img/model-mose.jpg" alt="" loading="lazy"><h3>Venice-style gates at the Golden Gate</h3><p>Raise the storm, raise the gates, summon the fog.</p></a>
+      <a href="golden-gate-maeslant-3d.html"><img src="assets/img/model-maeslant.jpg" alt="" loading="lazy"><h3>Rotterdam-style gates at the Golden Gate</h3><p>Watch two floating walls swing out of their docks and close the strait.</p></a>
+      <a href="mose-gate-anatomy-3d.html"><img src="assets/img/model-anatomy.jpg" alt="" loading="lazy"><h3>Inside a single gate</h3><p>A cutaway: ballast, hinges, air lines.</p></a>
+    </div>
+    <p class="note" style="margin-top:1.6rem">In the two Golden Gate models the shoreline and bridge are in true proportion, drawn from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> data. The hills are approximate, and the gates, waves and ships are enlarged so you can see them.</p>
+    <ul class="files" id="documents">
+      <li><a href="how-it-works.html">How a MOSE gate works</a>, with a short animation</li>
+      <li><a href="media.html">Venice's gates in action</a>: documentaries and satellite photos</li>
+      <li><a href="mose-system-blueprint.html">Blueprint of the Venice system</a> and <a href="golden-gate-mose-blueprint.html">a Golden Gate version</a>, or <a href="assets/MOSE-blueprints.pdf">both to print (PDF)</a></li>
+      <li><a href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">Our feasibility study (PDF)</a>, from when the project was called Golden Gate MOSE.
+        <span class="note">Two corrections since: Venice's deepest gates stand in about 49 feet of water, not 100, and the figure of 52 closures a year is for San Leandro Bay, not the Golden Gate.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="wrap"><div class="text">
+    <h2>Tell us where we're wrong</h2>
+    <p>We don't claim to have the answer. We want the question asked properly, and that takes more minds than one.</p>
+    <p>If you're an engineer, a scientist, a bar pilot, a birder, or someone whose street floods, write to us. Pick apart an option, including our favorites. Fix a number. Send a better design. Every serious note gets read, and with your permission the best will be published here with your name on them, especially the ones that argue against a barrier.</p>
+    <div class="btns"><a class="btn" href="mailto:jimpalozola@gmail.com?subject=Golden%20Gate%20Barrier">Email Jim Palozola</a><a class="btn line" href="faq.html">Read the FAQ first</a></div>
+    <p class="small" style="color:#d3dee0;margin-top:1rem">jimpalozola@gmail.com</p>
+  </div></div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="text">
+      <h2>Who's behind this</h2>
+      <p>Jim Palozola is a longtime Marin County resident with a habit of starting things early. He co-founded RockNet, one of the first online music services, in 1984. He started Tailwinds, the aviation catalog, in 1986 and put it on the internet in 1996. He owns nothing a barrier would protect and has no financial stake in one.</p>
+      <blockquote><p>"For forty years, I've tried to recognize major changes before they became obvious to everyone else — solar energy in the 1970s, online music in 1984, and e-commerce in 1996. Rising water is the most obvious change I've ever seen coming. Venice waited until the catastrophic flood of 1966 before acting, then spent the next fifty years building its flood barrier system. Our 1966 hasn't happened yet. That's our opportunity — but it also means the window to act is limited."</p></blockquote>
+      <p>He studied under Buckminster Fuller in the summer of 1978 and worked as his assistant for two months the next year. What stuck wasn't a technique. It was the conviction that people have a duty to think big, and to do it before they're forced to. He also grew up around the family iron-and-steel shop, founded by his grandfather, a structural engineer in Missouri, so he knows that somebody has to actually build the thing.</p>
+      <p>This site was drafted with AI and revised by hand. The judgments are Jim's, the sources are below, and the argument stands or falls on its merits.</p>
+    </div>
+    <figure><img src="assets/img/bucky-and-jim.jpg" alt="Buckminster Fuller with a young Jim Palozola" loading="lazy"><figcaption>Buckminster Fuller and Jim.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band sources" id="sources" style="padding-top:0">
+  <div class="wrap small">
+    <h3 style="color:var(--ink)">Sources</h3>
     <ol>
-      <li id="fn1">The <strong>$230 billion</strong> figure is the estimated cumulative flood damage to the nine-county San Francisco Bay shoreline by 2050 under an unprotected (no-additional-adaptation) scenario, as published in the San Francisco Bay Conservation and Development Commission (BCDC) Regional Shoreline Adaptation Plan. The same plan estimates roughly <strong>$110 billion</strong> to adapt the shoreline by 2050 — the cost of acting. Both figures stop at mid-century; they do not include the state's High sea-level scenario (+6.6 ft by 2100, +11.9 ft by 2150), which arrives after 2050 and drives the storm-tide stack described above: roughly 16&frac12; ft above today's low water by 2100 and over 20 ft by 2150. Heights are measured from mean lower low water (MLLW), the average lowest daily low tide, at NOAA's San Francisco tide gauge 9414290. Sea-level figures are from the California Ocean Protection Council's <em>State Sea Level Rise Guidance: 2024 Science &amp; Policy Update</em>, which retired the 2018 guidance's H++ scenario (+10.2 ft by 2100). The Embarcadero seawall averages about 11.9 ft MLLW (U.S. Army Corps of Engineers, San Francisco Waterfront Coastal Flood Study). The "commerce stopped across the entire region" language describes the simultaneous, region-wide nature of a Golden Gate storm-tide event rather than a separately published business-interruption dollar figure. Full derivation and citations are in the <a href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">feasibility study</a>. <a href="#ref1">&#8617;</a></li>
+      <li id="s1">Bay Conservation and Development Commission (BCDC), Regional Shoreline Adaptation Plan: about $230 billion in damage by 2050 with no further adaptation, about $110 billion to adapt. Both figures stop at mid-century.</li>
+      <li id="s2">Nederhoff, K., Saleh, R., Barnard, P., and Stacey, M., "Mitigating Flood Risks in Urban Estuaries," <em>Journal of Waterway, Port, Coastal, and Ocean Engineering</em> 151(6), 2025. <a href="https://doi.org/10.1061/JWPED5.WWENG-2342">Open access</a>. Gates modeled: San Leandro Bay, Richardson Bay at Highway 101, the Napa River and the Dumbarton Bridge. It mentions a Golden Gate barrier as a past proposal and does not model one.</li>
+      <li id="s3">Water Resources Development Act of 2024. As of February 2026 the study was <a href="https://scc.ca.gov/webmaster/ftp/pdf/sccbb/2026/0219/20260219Board08_Flood_Studies.pdf">waiting for funding</a> (State Coastal Conservancy).</li>
+      <li id="s4">Tides: <a href="https://tidesandcurrents.noaa.gov/benchmarks/9414290.html">NOAA station 9414290</a>. Usual high tide is mean higher high water, 5.84 ft. November 24, 2026 reading, 8.23 ft: <a href="https://www.cbsnews.com/sanfrancisco/news/king-tides-san-francisco-bay-area-flooding-storm-thanksgiving-week/">CBS San Francisco</a>. Sea-level rise: California Ocean Protection Council, <em>State Sea Level Rise Guidance</em>, 2024, Intermediate (0.8, 3.1, 6.1 ft) and High (1.2, 6.6, 11.9 ft) scenarios for 2050, 2100 and 2150. Seawall height: U.S. Army Corps of Engineers, <a href="https://www.swt.usace.army.mil/Portals/41/SFWCFS_DIFR_EIS_Appendix_B_1%20Hydrology_Hydraulics_and_Coastal.pdf">San Francisco Waterfront Coastal Flood Study, Appendix B.1</a>. The three-foot storm allowance is our own round number.</li>
+      <li id="s5">Mooyaart, L.F., and Jonkman, S.N., <a href="https://pure.tudelft.nl/ws/portalfiles/portal/12627619/WW937_p_LM.pdf">"Overview and Design Considerations of Storm Surge Barriers,"</a> 2017. Deepest sills below mean sea level: Maeslant 17 m, Venice (Malamocco) 15 m, Eastern Scheldt 10.9 m, Thames 9.25 m, Ramspol 4.65 m.</li>
+      <li id="s6">USGS, <a href="https://pubs.usgs.gov/publication/ofr20151068">California State Waters Map Series: Offshore of San Francisco</a>, 2015.</li>
+      <li id="s7">Closure count and design rate: <a href="https://visit.venice.it/plan-your-trip/how-often-will-mose-close">Visit Venice</a>, citing the log of the <a href="https://www.autoritalaguna.it/operativita-m-o-s-e/">Autorità per la Laguna di Venezia</a> as read on November 22, 2026, and Giupponi and others, 2024.</li>
+      <li id="s8">Rijkswaterstaat, <a href="https://www.rijkswaterstaat.nl/en/about-us/gems-of-rijkswaterstaat/maeslant-barrier">Maeslant Barrier</a> and <a href="https://www.rijkswaterstaat.nl/nieuws/archief/2023/12/keringleider-sluiting-maeslantkering-liep-als-een-goed-geoliede-machine">report on the December 2023 closure</a> (Dutch). Storm closures in 2007 and 2018 used a temporarily lowered trigger. Ramspol: <a href="https://www.waternewseurope.com/worlds-largest-storm-surge-barrier-closes-for-first-time-during-storm/">Water News Europe</a>, January 8, 2024.</li>
+      <li id="s9">Rijkswaterstaat, <a href="https://www.rijkswaterstaat.nl/en/about-us/gems-of-rijkswaterstaat/eastern-scheldt-barrier">Eastern Scheldt Barrier</a>; <a href="https://www.enr.com/articles/62377-hydraulic-engineering-marvel-still-protects-the-dutch-delta">ENR</a>.</li>
+      <li id="s10">UK Environment Agency, <a href="https://www.gov.uk/guidance/the-thames-barrier">The Thames Barrier</a>.</li>
+      <li id="s11"><a href="https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025">Henley &amp; Partners</a>, April 8, 2025.</li>
+      <li id="s12"><a href="https://www.newsweek.com/the-millionaires-and-billionaires-minted-by-anthropics-record-ipo-12746025">Newsweek</a>, November 20, 2026; <a href="https://fortune.com/2026/11/23/anthropic-centimillionaires-more-than-major-cities-or-third-of-us-households-wealth-distribution-warnings-billionaire-ceo-dario-amodei/">Fortune</a>, November 23, 2026. Estimates at IPO-week prices.</li>
     </ol>
   </div>
 </section>
 
-<section id="paradigm">
-  <h2>A New Paradigm of Stewardship</h2>
-  <p class="lede">The hardest problem here isn't engineering. It is that <strong>nobody has the capacity to search the whole solution space.</strong> Public agencies are bound — properly and by design — to their mandates, their timelines, and the specific alternatives their authorizations name. That is how responsible public planning has to work. But it means the ideas that never made it onto the list never get examined, and the questions that fall outside a study's design basis stay unasked. Not because anyone was careless. Because no one was funded to ask them.</p>
-  <p>So we are building something to ask them: <strong>a self-funded, open-source research commons</strong> — a think tank with no budget to defend and no plan to protect, aimed at the questions nobody is resourced to chase. It stands on three things that have never been welded together before, and the shape they make is the reason it holds.</p>
-
-  <figure class="tetra">
-    <a href="assets/new-paradigm-open-source-institution.jpg" title="Open the full-size diagram">
-      <img src="assets/new-paradigm-open-source-institution.jpg"
-           alt="Diagram over a photograph of the Golden Gate and San Francisco Bay: three organisms — an Endowed Civic Foundation, an Open Commons, and a Frontier-AI Sandbox — fused into one mission-locked engine aimed at protecting the Bay Area."
-           width="1647" height="955" loading="lazy">
-    </a>
-    <a class="hint" href="assets/new-paradigm-open-source-institution.jpg">Open the diagram full size &#8594;</a>
-    <figcaption>Three organisms usually built apart, fused onto one mission. Every pairing already exists at scale — Wikipedia and the Linux Foundation have funding and a commons; DARPA and CZI have funding and compute; Folding@home has a commons and compute. No one has welded all three onto a single mission-locked instrument aimed at a physical public works project.</figcaption>
-  </figure>
-
-  <div class="cards">
-    <div class="card">
-      <span class="eyebrow">The Endowment</span>
-      <h3>An endowed civic foundation</h3>
-      <p>Philanthropic capital, given for the public good and never repaid — the oldest instrument in civic life, from Rome's aqueducts to Carnegie's libraries. What it buys is independence: no appropriation to win, no constituency to satisfy, and no deadline but the sea's. Its prestige is also what draws the labs in.</p>
-      <p class="alone">Alone: a checkbook with a plaque.</p>
-    </div>
-    <div class="card">
-      <span class="eyebrow">The Crowd</span>
-      <h3>An open research commons</h3>
-      <p>Anyone may contribute, and ideas rise on merit rather than letterhead. Every model, dataset, assumption, and negative result is published in the open — including the findings that undercut our own hypothesis. That radical transparency is what earns public trust, and what makes the donated compute safe to give.</p>
-      <p class="alone">Alone: energy that fizzles.</p>
-    </div>
-    <div class="card">
-      <span class="eyebrow">The Horsepower</span>
-      <h3>A frontier-AI sandbox</h3>
-      <p>Donated advanced model access, walled to this mission alone — modeling capability of a kind that until very recently required a national laboratory, turned on hydrodynamics, ecology, sediment, cost, and failure modes. It is what lets a distributed crowd run work that used to need a federal lab.</p>
-      <p class="alone">Alone: expensive tooling with no mission.</p>
-    </div>
-  </div>
-
-  <div class="paradigm-note">
-    <p><strong>And we do not yet know what the answer is.</strong> This project started with Venice's MOSE, and a MOSE-style barrier is still one of the strongest candidates &mdash; alongside Rotterdam's swing gates and the other designs above. None of them is our conclusion, and none is our identity. That is why this project is now called the Golden Gate Barrier rather than Golden Gate MOSE. It is entirely possible that the honest result of this work is that a barrier is the wrong idea for this Bay, or that the right answer is something nobody has drawn yet. We would count either outcome as a success. The point is not to win an argument for a particular machine. The point is to make certain the question was asked — thoroughly, in the open, and while there is still time to act on whatever the answer turns out to be.</p>
-  </div>
-</section>
-
-<section id="join" class="join">
-  <h2>Help Us Find the Right Answer</h2>
-  <p class="lede">This project does not claim to have the solution. It exists to make sure the question gets asked properly &mdash; and that takes many more minds than one.</p>
-  <p>We are inviting engineers, scientists, agency staff, mariners, environmental groups, and anyone who lives or works along the Bay to:</p>
-  <ul>
-    <li><strong>Critique</strong> any option on this site, including the ones we like best.</li>
-    <li><strong>Propose</strong> a design we have not shown, or a combination of the ones we have.</li>
-    <li><strong>Correct</strong> our numbers, our sources, or our models wherever they are wrong.</li>
-    <li><strong>Tell us what we have missed</strong> about the Bay, its wildlife, its shipping, or its communities.</li>
-  </ul>
-  <p>Every serious contribution will be read. With your permission, the best will be credited and published here &mdash; including the ones that argue against a barrier altogether.</p>
-  <p>Write to Jim Palozola at <a href="mailto:jimpalozola@gmail.com?subject=Golden%20Gate%20Barrier">jimpalozola@gmail.com</a>.</p>
-</section>
-
-<section id="about">
-  <h2>About This Project</h2>
-  <p>Jim Palozola is a serial entrepreneur and longtime Marin County resident. More than forty years ago, he co-founded RockNet, one of the internet's earliest online music bulletin boards and music information services, featured on AOL, CompuServe, MSN and others. Since 1986 he has built Tailwinds Catalog, serving over 250,000 aviation-enthusiast customers, which he took online in 1996 to become one of America's pioneering e-commerce retailers. He is also the author of a proposal for an operable tidal barrier to protect Richardson Bay.</p>
-  <p>"For forty years, I've tried to recognize major changes before they became obvious to everyone else — solar energy in the 1970s, online music in 1984, and e-commerce in 1996. Rising water is the most obvious change I've ever seen coming. Venice waited until the catastrophic flood of 1966 before acting, then spent the next fifty years building its flood barrier system. Our 1966 hasn't happened yet. That's our opportunity — but it also means the window to act is limited."</p>
-
-  <h3 style="color:var(--navy);font-size:1.2rem;margin:2rem 0 .5rem">The lineage behind the idea</h3>
-  <p>The instinct to think about large structures at the scale of a whole system isn't new for Jim. He studied under <strong>Buckminster Fuller</strong> in the summer of 1978 and served as Fuller's assistant for two months in 1979. What he carried away from the inventor of the geodesic dome and "Spaceship Earth" wasn't a technique — it was a conviction: that new, and even audacious, thinking is something humanity has a responsibility to pursue, because that is how we build a better planet. A Golden Gate barrier is exactly that kind of idea — large, unconventional, and worth thinking seriously about before the sea forces the question. Jim was also raised in a family iron-and-steel fabrication business founded by his grandfather, a licensed structural engineer in Missouri — a childhood spent around how large structures actually get built, not merely imagined.</p>
-  <figure>
-    <img src="assets/bucky-and-jim.png" alt="Buckminster Fuller with a young Jim Palozola" style="max-width:340px">
-    <figcaption>Buckminster Fuller and Jim Palozola. From Fuller came the conviction that audacious thinking is a human responsibility — the spirit behind this proposal.</figcaption>
-  </figure>
-
-  <h3 style="color:var(--navy);font-size:1.2rem;margin:2rem 0 .5rem">A note on method</h3>
-  <p>This site — its text, its diagrams, and its code — was drafted with AI assistance and revised by hand. That is worth stating plainly rather than leaving to be inferred. A project arguing that frontier AI should be turned on the Bay's hardest unanswered question would be a poor advocate for its own case if it were coy about using those tools itself. The judgments here are the author's, the sources are cited, and the argument stands or falls on its merits — which is the only standard this project asks to be held to.</p>
-</section>
-
-</main>
-
-<footer>
-  <p>Golden Gate Barrier Project · Marin County, California · 2026</p>
-  <p><a href="#options">Barrier Options</a> · <a href="#join">Join In</a> · <a href="faq.html">FAQ</a> · <a href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">Feasibility Study</a> · <a href="how-it-works.html">How MOSE Works</a> · <a href="media.html">Media</a></p>
-</footer>
+<footer><div class="wrap"><span>Golden Gate Barrier, Marin County, California</span><nav aria-label="Footer"><a href="faq.html">FAQ</a><a href="how-it-works.html">How a gate works</a><a href="media.html">Venice in action</a><a href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">Feasibility study</a><a href="#join">Join in</a></nav></div></footer>
 
 <script>
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.solutions video').forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); });
+(function(){
+  var $=function(s){return document.querySelector(s)}, all=function(s){return [].slice.call(document.querySelectorAll(s))};
+  // seasonal strip
+  var t=$('#tide'), u=t.dataset.until.split('-');
+  if(new Date()>new Date(+u[0],u[1]-1,+u[2],23,59)) t.hidden=true;
+  // reduced motion: concept clips stay still
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) all('.pair video').forEach(function(v){v.removeAttribute('autoplay');v.pause()});
+  // water gauge
+  var rise={i:{2050:.8,2100:3.1,2150:6.1},h:{2050:1.2,2100:6.6,2150:11.9}}, y='2100', s='h', WALL=11.9;
+  function row(a,b){return '<div><span>'+a+'</span><span>'+b.toFixed(1)+' ft</span></div>'}
+  function draw(){
+    var now=y==='now', nov=y==='nov', v=now?5.84:nov?8.23:7+rise[s][y]+3, d=Math.round((v-WALL)*10)/10;
+    $('#sea').style.transform='translateY('+(520-20*v-6)+'px)';
+    $('#ft').textContent=v.toFixed(1)+' ft';
+    $('#rel').textContent=d>0?d.toFixed(1)+' ft over the wall':Math.abs(d).toFixed(1)+' ft below the wall';
+    $('#rel').className='rel'+(d>0?' over':'');
+    $('#sum').innerHTML=now?'An ordinary day\u2019s higher high tide.':nov?'November 24, 2026: the highest November reading on record. Highway 101 exits in Marin and the Embarcadero flooded.':row('Highest tide',7)+row('Sea-level rise by '+y,rise[s][y])+row('El Ni\u00f1o storm',3);
+    all('#yr button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.y===y)});
+    all('#sc button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s)});
+    $('#sc').style.visibility=now||nov?'hidden':'visible';
   }
+  all('#yr button').forEach(function(b){b.onclick=function(){y=b.dataset.y;draw()}});
+  all('#sc button').forEach(function(b){b.onclick=function(){s=b.dataset.s;draw()}});
+  draw();
+  // the 3D model loads only when asked for
+  all('.model button').forEach(function(b){b.onclick=function(){
+    var m=b.parentNode,f=document.createElement('iframe');f.src=m.dataset.src;f.title=m.dataset.title;f.allowFullscreen=true;m.innerHTML='';m.appendChild(f)}});
+})();
 </script>
 </body>
 </html>
