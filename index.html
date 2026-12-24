@@ -67,7 +67,6 @@
   .bars{display:grid;grid-template-columns:auto 1fr;gap:.7rem 1.2rem;font:500 1.04rem/1.3 var(--sans);align-items:center}
   .bars i{display:block;position:relative;height:1.5rem;background:var(--strait);min-width:3px}
   .bars i.gg{background:var(--gate)}
-  .bars i.gg::after{content:"";position:absolute;left:62.5%;width:125%;top:50%;border-top:3px solid var(--ink)}
   .bars span{display:flex;align-items:center;gap:.7rem}.bars em{font-style:normal;white-space:nowrap}
   .model{position:relative;background:var(--ink);margin-top:2.4rem}
   .model img{width:100%;height:min(66vh,34rem);object-fit:cover}
@@ -258,13 +257,13 @@
       <div>
         <h3>And the big one?</h3>
         <div class="bars">
-          <span>Maeslant, Rotterdam</span><span><i style="width:1.3%"></i><em>$1B</em></span>
-          <span>Thames Barrier</span><span><i style="width:3.3%"></i><em>$2.5B</em></span>
-          <span>MOSE, Venice</span><span><i style="width:10.7%"></i><em>$8B</em></span>
-          <span>SF waterfront, 7.5 miles</span><span><i style="width:18%"></i><em>$13.5B</em></span>
-          <span>Golden Gate barrier</span><span><i class="gg" style="width:35%"></i></span>
+          <span>Maeslant, Rotterdam</span><span><i style="width:.8%"></i><em>$1B</em></span>
+          <span>Thames Barrier</span><span><i style="width:1.9%"></i><em>$2.5B</em></span>
+          <span>MOSE, Venice</span><span><i style="width:6%"></i><em>$8B</em></span>
+          <span>SF waterfront, 7.5 miles</span><span><i style="width:10%"></i><em>$13.5B</em></span>
+          <span>Golden Gate barrier</span><span><i class="gg" style="width:78%;background:linear-gradient(90deg,var(--gg,#f0c02c) 0 33.3%,transparent 33.3%),repeating-linear-gradient(135deg,#f0c02c 0 4px,#f7e3a0 4px 9px)"></i><em>$40–120B</em></span>
         </div>
-        <p class="note" style="margin-top:1rem">Billions of 2026 dollars, approximate. The Golden Gate bar is $40 billion with a range of $25 to 75 billion, and it's a placeholder. Our study scaled it from Venice, assuming gates there in up to 100 feet of water. The deepest actually stand in about 49, so the true figure could be higher.</p>
+        <p class="note" style="margin-top:1rem">Billions of 2026 dollars, approximate. No engineer has checked the Golden Gate range. The solid part, $40 billion, assumes a gate there costs no more per square foot than Venice's did, in water more than seven times deeper. It would almost certainly cost more. <a href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">Our study</a> shows the arithmetic.</p>
       </div>
     </div>
     <p style="margin-top:2.6rem;font:600 clamp(1.7rem,3vw,2.3rem)/1.15 var(--cond)">Build the small one. Study the big one.</p>
@@ -302,8 +301,7 @@
       <li><a href="how-it-works.html">How a MOSE gate works</a>, with a short animation</li>
       <li><a href="media.html">Venice's gates in action</a>: documentaries and satellite photos</li>
       <li><a href="mose-system-blueprint.html">Blueprint of the Venice system</a> and <a href="golden-gate-mose-blueprint.html">a Golden Gate version</a>, or <a href="assets/MOSE-blueprints.pdf">both to print (PDF)</a></li>
-      <li><a href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">Our feasibility study (PDF)</a>, from when the project was called Golden Gate MOSE.
-        <span class="note">Two corrections since: Venice's deepest gates stand in about 49 feet of water, not 100, and the figure of 52 closures a year is for San Leandro Bay, not the Golden Gate.</span></li>
+      <li><a href="assets/Golden_Gate_MOSE_Feasibility_Study.pdf">Our feasibility study (PDF)</a>, corrected in December 2026. It dates from when the project was called Golden Gate MOSE.</li>
     </ul>
   </div>
 </section>
