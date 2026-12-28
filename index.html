@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Golden Gate Barrier: should we study a movable gate for San Francisco Bay?</title>
+<title>Golden Gate Barrier: the water is already here</title>
 <meta name="description" content="San Francisco Bay has 400 miles of shoreline and one opening to the ocean. We want a movable tidal barrier at the Golden Gate to be properly studied, in the open.">
 <link rel="canonical" href="https://jimpalozola.github.io/golden-gate-barrier/">
 <meta property="og:type" content="website">
@@ -22,15 +22,6 @@
 </script>
 <link rel="stylesheet" href="site.css">
 <style>
-  .hero{background:var(--ink);color:#fff}
-  .hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:2.5rem 4rem;align-items:end;padding-top:3rem;padding-bottom:2.4rem}
-  .hero p{color:#d3dee0;margin-bottom:1.4rem}
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--ink)}
-  .pair video{width:100%;aspect-ratio:16/9;object-fit:cover}
-  .pair figcaption{color:#d3dee0;padding:0 1.5rem 1.6rem;font-size:1.02rem;max-width:36rem}
-  .pair b{font-weight:600;color:#fff}
-  .ai{padding-bottom:2rem}.note.ai{color:#a9bbc0}
-  .tide{background:var(--orange);color:#fff;font:500 1.05rem/1.4 var(--sans);padding:.75rem 0}
   .film video{width:100%;aspect-ratio:16/9;background:#1b4a5c}
   .film details{margin-top:1rem;font-family:var(--sans);font-size:1rem;color:#c8d5d8}
   .film summary{cursor:pointer}
@@ -95,58 +86,310 @@
   }
   .phone{display:none}
   @media (max-width:560px){.model img{height:15rem}.wide{display:none}.phone{display:block}.phone .n{font-size:26px}.phone .d{font-size:42px}.map text{font-size:36px}.map .y{font-size:40px}th,td{padding-right:.6rem}.models{grid-template-columns:1fr}.pick button{padding:.7rem .62rem;font-size:1rem}.bars{grid-template-columns:1fr;gap:.15rem}.bars span{margin-bottom:.6rem}}
+/* ---- new opening, Dec 27 2026 ---- */
+  :root{--flare:#e8634c}
+  .hero{position:relative;background:var(--ink);color:#fff;min-height:min(calc(100svh - 6.9rem),62rem);display:flex;flex-direction:column;overflow:hidden}
+  .hero picture,.hero .shade{position:absolute;inset:0}
+  .hero picture{left:24%}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;animation:settle 9s cubic-bezier(.2,.6,.2,1) both}
+  @keyframes settle{from{transform:scale(1.09)}to{transform:none}}
+  .hero .shade{background:linear-gradient(90deg,#12262e 24%,rgba(18,38,46,.86) 32%,rgba(18,38,46,.34) 46%,transparent 58%),linear-gradient(0deg,rgba(12,28,35,.6) 0,transparent 16%)}
+  .hero .say{position:relative;margin-top:auto;margin-bottom:auto;width:100%;padding-top:3rem;padding-bottom:2rem}
+  .hero h1{font-size:clamp(3.9rem,9.6vw,9.6rem);line-height:.88;letter-spacing:-.015em;max-width:4.3em;text-wrap:initial}
+  .hero .lead{font:500 clamp(1.2rem,1.9vw,1.55rem)/1.4 var(--sans);max-width:31rem;margin:1.7rem 0 1.8rem;color:#eef4f4}
+  .hero .cap{position:relative;font:400 .92rem/1.45 var(--sans);color:#dce6e7;padding-bottom:1rem;width:100%}
+  .hero .cap a{color:#fff}
+  .strip{background:var(--orange);color:#fff;font:500 1.08rem/1.4 var(--sans);padding:.85rem 0}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:.3rem 2.5rem;justify-content:space-between}
+  .strip b{font-weight:600;font-variant-numeric:tabular-nums}
+  .dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#fff;margin-right:.55em;animation:blink 2s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.25}}
+  h2.big{font-size:clamp(2.7rem,6.4vw,5.6rem);line-height:.96;letter-spacing:-.01em;margin-bottom:1.5rem}
+  /* 31 days */
+  .days{position:relative;display:grid;grid-template-columns:repeat(47,1fr);gap:2px;align-items:end;height:clamp(15rem,38vw,27rem);margin:2.6rem 0 0;border-bottom:2px solid var(--ink)}
+  .days i{position:relative;display:block;height:100%;cursor:default}
+  .days i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--n)/31*100%);background:#8fa3a8;border-radius:3px 3px 0 0;transform-origin:bottom;transition:transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k)*14ms)}
+  .days i:hover::after{background:var(--slate)}
+  .days i.now::after,.days i.now:hover::after{background:var(--orange);transition-duration:1.5s;transition-delay:.75s}
+  .js .days:not(.in) i::after{transform:scaleY(0)}
+  .days em{position:absolute;font:600 1.5rem/1 var(--cond);font-style:normal;transform:translateX(-50%);left:50%;white-space:nowrap}
+  .days .now em{font-size:clamp(4rem,9vw,7.5rem);color:var(--orange);left:auto;right:calc(100% + .9rem);top:-.06em;transform:none;text-align:right}
+  .days .now em small{display:block;font:500 clamp(1rem,1.5vw,1.2rem)/1.3 var(--sans);color:var(--ink)}
+  .yrs{display:grid;grid-template-columns:repeat(47,1fr);gap:2px;font:500 .95rem/1 var(--sans);color:var(--slate);padding-top:.5rem}
+  .yrs span{white-space:nowrap;width:0;justify-self:center;display:flex;justify-content:center}
+  .yrs span:last-child{justify-content:flex-end;justify-self:end;color:var(--orange);font-weight:600}
+  .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font:500 .95rem/1.3 var(--sans);padding:.4rem .6rem;border-radius:3px;transform:translate(-50%,-130%);white-space:nowrap;opacity:0;z-index:3}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 3rem;margin-top:3rem}
+  .three div{border-top:3px solid var(--orange);padding-top:.9rem}
+  .three b{display:block;font:600 2.5rem/1 var(--cond)}.three span{font:600 1rem/1.4 var(--sans);color:var(--slate)}
+  .three p{font-size:1.06rem;line-height:1.5;margin-top:.5rem}
+  details.data{margin-top:1.4rem;font:400 .98rem/1.6 var(--sans);color:var(--slate)}details.data summary{cursor:pointer}
+  /* one opening */
+  .open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:3.5rem;align-items:start}
+  .open .stick{position:sticky;top:5rem}
+  .bay .land{fill:#24404a}.bay .shore{stroke:var(--flare)}
+  .bay text{font:500 25px var(--sans);fill:#e9efee;paint-order:stroke;stroke:#12262e;stroke-width:6px;stroke-linejoin:round}
+  .bay .y{fill:#f1c40f;font-weight:600;font-size:30px}
+  .bay .pin circle{fill:#fff;stroke:#12262e;stroke-width:3;transition:r .25s}
+  .bay .pin{opacity:1;transition:opacity .5s}
+  .js .open:not(.in) .pin{opacity:0}
+  .open.in .pin{transition-delay:var(--d)}
+  .bay .pin.on circle{r:17px;fill:var(--gate)}.bay .pin.on text{fill:var(--gate)}
+  .bay .pulse{fill:none;stroke:#7fc4da;stroke-width:5;opacity:0;transform-origin:425px 331px}
+  .open.in .pulse{animation:pulse 6s linear infinite}.open.in .pulse:nth-of-type(2){animation-delay:2s}.open.in .pulse:nth-of-type(3){animation-delay:4s}
+  @keyframes pulse{0%{transform:scale(.02);opacity:0}8%{opacity:.75}100%{transform:scale(1);opacity:0}}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 1rem}
+  .shots img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .shots figcaption{margin-top:.45rem;font-size:1rem;color:#d3dee0}.shots b{font-weight:600;color:#fff}
+  .shots figure{outline:3px solid transparent;outline-offset:4px;transition:outline-color .2s}.shots figure.on{outline-color:var(--gate)}
+  /* the price of doing nothing: columns, bars and numerals share one scale, 230 to 110 */
+  #the-case{padding-bottom:3rem}
+  .price{--drop:clamp(0rem,(100vw - 90rem)*.21,9rem);position:relative;overflow:hidden;background:var(--ink);color:#fff}
+  .price .storm{position:absolute;left:0;top:calc(2.2rem + -10.2vw);width:100%;height:max(60vw,50rem);object-fit:cover;object-position:54% 0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 80%,transparent 99.5%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 80%,transparent 99.5%)}
+  .price .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,46,.72) 3rem,rgba(18,38,46,calc(.72*.62)) 8rem,rgba(18,38,46,.04) 14rem,rgba(18,38,46,0) calc(31rem + var(--drop)),rgba(14,31,38,.28) calc(37rem + var(--drop)),rgba(14,31,38,.6) calc(46rem + var(--drop)),var(--ink) 100%)}
+  .price .wrap{position:relative;padding-top:2.2rem;padding-bottom:1.6rem}
+  .price h2.big{margin:0}
+  .price .scale{display:grid;grid-template-columns:230fr 110fr;column-gap:2.6rem;margin-top:calc(26rem + var(--drop))}
+  .price strong{text-shadow:0 2px 22px rgba(8,20,26,.45)}
+  .price .scale>div{position:relative;padding-top:1.5rem;container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between}
+  .price .scale>div::before{content:"";position:absolute;left:0;top:0;width:100%;height:.8rem;background:var(--flare);transform-origin:left;transition:transform 1.5s cubic-bezier(.3,.6,.2,1) .15s}
+  .price .save::before{background:#fff!important;transition-duration:.72s!important}
+  .js .price:not(.in) .scale>div::before{transform:scaleX(0)}
+  .price strong{display:block;font:600 10rem/.84 var(--cond);font-size:25.9cqi;letter-spacing:-.02em;white-space:nowrap;margin-left:-.03em}
+  .price .lose strong{color:var(--flare)}
+  .price .scale p,.price .save span{font:500 1.3rem/1.42 var(--sans);color:#eef4f4}
+  .price .save span{display:block}
+  .price .save strong{margin-top:.12em;font-size:28.2cqi}
+  .price .scale p{margin-top:1rem}.price .scale b{font-weight:600;color:#fff}.price .lose b{white-space:nowrap}.price .scale p{text-wrap:pretty}.price .scale p,.price .save span{text-shadow:0 1px 12px rgba(8,20,26,.8)}
+  .price .wait{font:600 clamp(1.6rem,2.75vw,2.35rem)/1.14 var(--cond);margin-top:2rem;text-wrap:balance}
+  .price .note{margin-top:1rem;color:#a9bbc0}.price .note a{color:var(--gate)}
+  .vow{padding:1.05rem 0 1.15rem}.vow .wrap{align-items:baseline}
+  .vow p{font:600 clamp(2.1rem,4.4vw,3.6rem)/1 var(--cond);letter-spacing:-.005em}.vow span{font-size:1.2rem}
+  /* the rising water */
+  .rise{position:relative;height:460vh;background:#0c1c23}
+  .rise .pinned{position:sticky;top:3.6rem;height:calc(100vh - 3.6rem);height:calc(100svh - 3.6rem);overflow:hidden}
+  .rise canvas{position:absolute;inset:0;width:100%;height:100%}
+  .rise .over{position:relative;padding-top:clamp(1.4rem,5vh,3.4rem);color:#fff;text-shadow:0 1px 14px rgba(8,20,26,.75)}
+  .rise .lv{font:600 clamp(5.4rem,13vw,11rem)/.84 var(--cond);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .rise .lv small{font-size:.42em;letter-spacing:0;margin-left:.12em}
+  .rise .steps{position:relative;margin-top:.9rem}
+  .rise .step{position:absolute;left:0;top:0;max-width:27rem;opacity:0;transition:opacity .35s}
+  .rise .step.on{opacity:1}
+  .rise .step h3{margin:0 0 .35rem;font-size:clamp(1.6rem,2.7vw,2.2rem)}
+  .rise .step p{font:500 clamp(1.04rem,1.35vw,1.2rem)/1.45 var(--sans)}
+  .rise sup a,.dark sup a,.hero sup a{color:var(--gate)}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* the clock */
+  .clock{margin-top:2.8rem;position:relative;font-family:var(--sans)}
+  .clock .row{display:grid;grid-template-columns:10.5rem minmax(0,1fr) 8.5rem;gap:0 1.5rem;align-items:center;padding:.85rem 0}
+  .clock h3{margin:0;font-size:1.75rem}.clock .row span{font-size:1rem;color:var(--slate)}
+  .clock .bar2{position:relative;height:3.1rem;width:calc(var(--y)/54*100%);background:var(--strait);display:flex;align-items:center;justify-content:space-between;padding:0 2.1rem 0 .9rem;color:#fff;font:500 1rem/1 var(--sans);white-space:nowrap;transform-origin:left;transition:clip-path 1.6s cubic-bezier(.3,.6,.2,1) calc(var(--k)*.18s);clip-path:inset(0 0 0 0)}
+  .js .clock:not(.in) .bar2{clip-path:inset(0 100% 0 0)}
+  .clock .bar2::after{content:"";position:absolute;right:0;top:-.35rem;bottom:-.35rem;width:.85rem;background:var(--gate)}
+  .clock .bar2 b{font:600 1.55rem/1 var(--cond)}
+  .clock .fin{font:600 2.3rem/1 var(--cond);color:var(--orange)}
+  .clock .head{padding:0 0 .3rem;align-items:end}.clock .head span{font-weight:600}
+  .clock .mark{position:absolute;top:0;bottom:0;left:calc(12rem + (100% - 22rem)*24/54);border-left:3px dashed var(--orange)}
+  .clock .mark span{position:absolute;bottom:calc(100% + .3rem);left:0;transform:translateX(-50%);font:600 1.25rem/1 var(--cond);color:var(--orange);white-space:nowrap}
+  .pull{margin-top:3.4rem;border-left:6px solid var(--gate);padding-left:1.6rem}
+  .pull p{font:600 clamp(2rem,4.4vw,3.6rem)/1.05 var(--cond);max-width:18em;text-wrap:balance}
+  .pull footer{background:none;color:var(--slate);padding:.7rem 0 0;font:500 1rem/1.4 var(--sans)}
+  /* gates */
+  .gate{position:relative;background:var(--ink);color:#fff}
+  .gate video{width:100%;height:min(92vh,56.25vw);object-fit:cover}
+  .gate video[hidden]{display:none}
+  .gate .on-top{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,28,35,.84) 0,rgba(12,28,35,.5) 30%,transparent 58%);pointer-events:none}
+  .gate .on-top>*{pointer-events:auto}
+  .gate .on-top .wrap{padding-top:clamp(1.8rem,3.2vw,3.4rem)}
+  .gate h2{margin:0;max-width:13em;font-size:clamp(2.4rem,5.4vw,6rem);line-height:.94}
+  .gate h2 span{display:block;color:var(--gate)}
+  .gate .foot{background:var(--ink);padding:1.4rem 0 2.2rem}
+  .gate .foot .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem 2.5rem;align-items:center}
+  .gate .pick{border-color:#8ea5ac;margin:0}.gate .pick button{color:#fff}.gate .pick button+button{border-color:#8ea5ac}.gate .pick button[aria-pressed=true]{background:var(--gate);color:var(--ink)}
+  .gate .foot p{font-size:1.06rem;color:#d3dee0}.gate .foot .note{grid-column:1/-1;font-size:.92rem;color:#a9bbc0}
+  .ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem 4rem}
+  .ask h2{grid-column:1/-1}
+  @media (max-width:900px){
+    .open,.three,.ask{grid-template-columns:minmax(0,1fr)}
+    .open{gap:2rem}.open .stick{position:static}.three{gap:1.8rem}
+    .gate video{height:auto;aspect-ratio:4/5;object-position:62% 50%}
+    .gate .foot .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .price .storm{top:.4rem;height:35rem;object-position:54% 0}.price .wrap{padding-top:1rem}
+    .price .veil{background:linear-gradient(180deg,rgba(18,38,46,.72) 1rem,rgba(18,38,46,calc(.72*.6)) 6rem,rgba(18,38,46,.04) 11rem,rgba(18,38,46,0) 25rem,rgba(14,31,38,.36) 31rem,var(--ink) 37rem)}
+    .price .scale{grid-template-columns:minmax(0,1fr);row-gap:2.2rem;margin-top:21.6rem}
+    .price .save::before{width:47.83%!important}.price .save strong{font-size:13.5cqi}
+    .price .scale p,.price .save span{font-size:1.16rem}
+    .vow span{font-size:1.08rem}
+    .hero{min-height:calc(100svh - 10.4rem)}
+    .hero picture{left:0}.hero h1{max-width:none}
+    .hero img{object-position:50% 40%}
+    .hero .say{margin-bottom:0;padding-top:36svh;padding-bottom:1rem}
+    .hero h1{font-size:clamp(3.6rem,17.5vw,5.4rem)}
+    .hero .lead{margin:1rem 0 1.2rem;font-size:1.16rem}
+    .hero .shade{background:linear-gradient(0deg,rgba(12,28,35,.96) 0,rgba(12,28,35,.86) 36%,rgba(12,28,35,.25) 62%,transparent 78%)}
+    .strip{font-size:1rem}
+    .rise .pinned{top:5.6rem;height:calc(100svh - 5.6rem)}
+    .days{gap:1px}.yrs{gap:1px}.days i::after{border-radius:1px 1px 0 0}
+    .days i:not(.now) em{font-size:1.15rem}
+    .shots{gap:1.1rem .7rem}.shots figcaption{font-size:.93rem;line-height:1.35}
+    .clock .row{grid-template-columns:minmax(0,1fr) auto;gap:.35rem 1rem}
+    .clock .bar2{grid-column:1/-1;grid-row:2;height:2.5rem}.clock .fin{font-size:1.7rem}
+    .clock .row h3{font-size:1.45rem}.clock .row>div:first-child span{display:none}
+    .clock .head span:nth-child(2){display:none}
+    .clock .mark{left:calc(100%*24/54);top:2rem}
+    .clock .mark span{display:none}
+    .clock .bar2>span{display:none}.yrs span:nth-child(41){visibility:hidden}
+    .gate .on-top .wrap{padding-top:1.8rem}
+    .bay text{font-size:32px}.bay .y{font-size:36px}
+  }
+  @media (prefers-reduced-motion:reduce){.hero img,.dot,.open.in .pulse{animation:none}.days i::after,.clock .bar2,.price .scale>div::before{transition:none}}
 </style>
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
 
 <div class="bar"><div class="wrap">
   <a class="name" href="#top">Golden Gate Barrier</a>
-  <nav aria-label="Site"><a href="#question">The question</a><a href="#water">The water</a><a href="#options">Options</a><a href="#richardson-bay">Richardson Bay</a><a href="#interactive">3D models</a><a href="faq.html">FAQ</a><a href="#about">About</a><a href="#join">Join in</a></nav>
+  <nav aria-label="Site"><a href="#now">The water</a><a href="#clock">Why now</a><a href="#options">Options</a><a href="#richardson-bay">Richardson Bay</a><a href="#interactive">3D models</a><a href="faq.html">FAQ</a><a href="#about">About</a><a href="#join">Join in</a></nav>
 </div></div>
 
 <header class="hero" id="top">
+  <picture><source media="(max-width:760px)" srcset="assets/img/flood-manzanita-phone.jpg"><img src="assets/img/flood-manzanita.jpg" width="1835" height="1379" alt="Aerial photo on a clear day: the on-ramp and roadway where Highway 1 meets Highway 101 in Mill Valley are underwater, with lane arrows visible beneath the surface, while traffic passes on the freeway beside them." fetchpriority="high"></picture>
+  <div class="shade"></div>
+  <div class="wrap say">
+    <h1>The water is already here.</h1>
+    <p class="lead">This is Mill Valley on a clear December day.<br>There's no storm. It's just the tide.</p>
+    <div class="btns"><a class="btn" href="#water">See how high it gets</a><a class="btn line" href="#join">Tell us what you think</a></div>
+  </div>
+  <p class="wrap cap">Highway 1 at Highway 101, December 4, 2025. Photo: <a href="https://www.coastal.ca.gov/kingtides/gallery.html">California King Tides Project</a></p>
+</header>
+<div class="strip"><div class="wrap">
+  <span id="live">On December 26, 2026, the tide table said <b>6.7 feet</b>. The water came to <b>8.1</b>.</span>
+  <span id="next" data-until="2027-01-23">Next king tides: January 20 to 23</span>
+</div></div>
+
+<section class="band" id="now">
   <div class="wrap">
-    <h1>Audacious cities build audacious infrastructure.</h1>
-    <div>
-      <p>Venice and Rotterdam built machines against the sea. The Bay Area should at least study one.</p>
-      <div class="btns"><a class="btn" href="#film">Watch the one-minute film</a><a class="btn line" href="#join">Tell us what you think</a></div>
+    <h2 class="big">That was 7.5 feet. In 2026 we've seen it 31 times.</h2>
+    <div class="text">
+      <p>On the day of that photo, the San Francisco gauge peaked at about 7.5 feet. It has reached that height on 31 days in 2026. That's more than in the previous 20 years put together.<sup><a href="#s13">13</a></sup></p>
+    </div>
+    <div class="days" role="img" aria-label="Bar chart: days each year the San Francisco gauge reached 7.5 feet, 1980 to 2026. Most years have none to four. 1983 had 14. 2026 has 31 through December 27."><i data-y="1980" style="--n:3;--k:0"></i><i data-y="1981" style="--n:0;--k:1"></i><i data-y="1982" style="--n:4;--k:2"></i><i data-y="1983" style="--n:14;--k:3"><em style="bottom:calc(14/31*100% + .4rem)">14</em></i><i data-y="1984" style="--n:0;--k:4"></i><i data-y="1985" style="--n:0;--k:5"></i><i data-y="1986" style="--n:0;--k:6"></i><i data-y="1987" style="--n:0;--k:7"></i><i data-y="1988" style="--n:1;--k:8"></i><i data-y="1989" style="--n:0;--k:9"></i><i data-y="1990" style="--n:0;--k:10"></i><i data-y="1991" style="--n:0;--k:11"></i><i data-y="1992" style="--n:0;--k:12"></i><i data-y="1993" style="--n:3;--k:13"></i><i data-y="1994" style="--n:1;--k:14"></i><i data-y="1995" style="--n:0;--k:15"></i><i data-y="1996" style="--n:1;--k:16"></i><i data-y="1997" style="--n:4;--k:17"></i><i data-y="1998" style="--n:5;--k:18"></i><i data-y="1999" style="--n:0;--k:19"></i><i data-y="2000" style="--n:0;--k:20"></i><i data-y="2001" style="--n:2;--k:21"></i><i data-y="2002" style="--n:0;--k:22"></i><i data-y="2003" style="--n:2;--k:23"></i><i data-y="2004" style="--n:0;--k:24"></i><i data-y="2005" style="--n:6;--k:25"></i><i data-y="2006" style="--n:2;--k:26"></i><i data-y="2007" style="--n:0;--k:27"></i><i data-y="2008" style="--n:0;--k:28"></i><i data-y="2009" style="--n:0;--k:29"></i><i data-y="2010" style="--n:1;--k:30"></i><i data-y="2011" style="--n:2;--k:31"></i><i data-y="2012" style="--n:2;--k:32"></i><i data-y="2013" style="--n:0;--k:33"></i><i data-y="2014" style="--n:2;--k:34"></i><i data-y="2015" style="--n:1;--k:35"></i><i data-y="2016" style="--n:1;--k:36"></i><i data-y="2017" style="--n:4;--k:37"></i><i data-y="2018" style="--n:0;--k:38"></i><i data-y="2019" style="--n:4;--k:39"></i><i data-y="2020" style="--n:0;--k:40"></i><i data-y="2021" style="--n:0;--k:41"></i><i data-y="2022" style="--n:2;--k:42"></i><i data-y="2023" style="--n:2;--k:43"></i><i data-y="2024" style="--n:1;--k:44"></i><i data-y="2025" style="--n:2;--k:45"></i><i class=now data-y="2026" style="--n:31;--k:46"><em>31<small>days in 2026</small></em></i><div class="tip"></div></div>
+    <div class="yrs" aria-hidden="true"><span></span><span></span><span></span><span>1983</span><span></span><span></span><span></span><span></span><span></span><span></span><span>1990</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span>2000</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span>2010</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span>2020</span><span></span><span></span><span></span><span></span><span></span><span>2026</span></div>
+    <p class="note" style="margin-top:.9rem">Days each year the San Francisco gauge reached 7.5 feet or more, 1980 through December 27, 2026.</p>
+    <details class="data"><summary>See the numbers</summary><p>1980: 3, 1981: 0, 1982: 4, 1983: 14, 1984: 0, 1985: 0, 1986: 0, 1987: 0, 1988: 1, 1989: 0, 1990: 0, 1991: 0, 1992: 0, 1993: 3, 1994: 1, 1995: 0, 1996: 1, 1997: 4, 1998: 5, 1999: 0, 2000: 0, 2001: 2, 2002: 0, 2003: 2, 2004: 0, 2005: 6, 2006: 2, 2007: 0, 2008: 0, 2009: 0, 2010: 1, 2011: 2, 2012: 2, 2013: 0, 2014: 2, 2015: 1, 2016: 1, 2017: 4, 2018: 0, 2019: 4, 2020: 0, 2021: 0, 2022: 2, 2023: 2, 2024: 1, 2025: 2, 2026: 31.</p></details>
+    <div class="three">
+      <div><b>8.4 feet</b><span>January 3, 2026</span><p>The highest water in San Francisco since 1998. Highway 101 flooded in both directions at Corte Madera.<sup><a href="#s14">14</a></sup></p></div>
+      <div><b>8.2 feet</b><span>November 24, 2026</span><p>The highest November reading on record. Parts of the Embarcadero flooded.<sup><a href="#s4">4</a></sup></p></div>
+      <div><b>8.1 feet</b><span>December 25 and 26, 2026</span><p>On Christmas Day the Bay covered the only road to a Sausalito houseboat community. The next day, tide and rain together closed Miller Avenue in Mill Valley.<sup><a href="#s15">15</a></sup></p></div>
+    </div>
+    <div class="text" style="margin-top:2.6rem">
+      <p>Some of this is El Niño, and some is the moon, whose long cycle is near its peak. Both will pass. The eight inches the sea has risen here over the past century won't.<sup><a href="#s16">16</a></sup></p>
     </div>
   </div>
-</header>
-
-<section class="pair" id="solutions" aria-label="Two ideas, imagined at the Golden Gate">
-  <figure>
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/golden-gate-barrier-mose-concept.jpg" width="1920" height="1080" aria-label="Artist's concept: a row of yellow flap gates raised across the Golden Gate, holding back storm waves"><source src="assets/golden-gate-barrier-mose-motion-small.mp4" type="video/mp4" media="(max-width:700px)"><source src="assets/golden-gate-barrier-mose-motion.mp4" type="video/mp4"></video>
-    <figcaption><b>Venice's way.</b> Hollow steel gates lie flat on the seabed. When a dangerous tide is forecast, air floats them up.</figcaption>
-  </figure>
-  <figure>
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/golden-gate-barrier-maeslant-concept.jpg" width="1920" height="1080" aria-label="Artist's concept: two white swing gates on truss arms closed across the Golden Gate"><source src="assets/golden-gate-barrier-maeslant-motion-small.mp4" type="video/mp4" media="(max-width:700px)"><source src="assets/golden-gate-barrier-maeslant-motion.mp4" type="video/mp4"></video>
-    <figcaption><b>Rotterdam's way.</b> Two floating gates wait in docks on shore, then swing out, meet in the middle and sink into place.</figcaption>
-  </figure>
 </section>
-<div class="dark"><p class="wrap note ai">AI-generated artist's concepts. Not to scale, and not engineering designs.</p></div>
 
-<!-- Seasonal strip. It hides itself after the last day of the king tides; change data-until to reuse it. -->
-<div class="tide" id="tide" data-until="2026-12-25"><div class="wrap">King tides, December 23 to 25: a preview of the water this project is about.</div></div>
+<section class="band dark" id="the-case">
+  <div class="wrap">
+    <div class="open">
+      <div class="stick">
+        <h2 class="big">Two days. Eight places. One opening.</h2>
+        <p>The Bay doesn't flood one town at a time. These photos were all taken on January 2 and 3, 2026, when a king tide met a storm. Some of that water was rain. The rest came through a single gap about a mile wide.</p>
+        <svg class="bay" style="margin-top:1.6rem" viewBox="60 0 880 804" role="img" aria-label="Map of San Francisco Bay with eight flooded places marked, all behind one opening, the Golden Gate."><defs><clipPath id="inbay"><path d="M425 331L418 200L380 -10H950V810H400V360Z"/></clipPath></defs><rect x="60" width="880" height="804" fill="#0d3949"/><g clip-path="url(#inbay)"><circle class="pulse" cx="425" cy="331" r="470"/><circle class="pulse" cx="425" cy="331" r="470"/><circle class="pulse" cx="425" cy="331" r="470"/></g><path class="land" d="M736 650L736 654L739 672L740 673L743 673L747 670L748 668L748 665L740 652L737 650ZM513 321L511 324L510 327L515 336L516 341L518 343L523 345L524 343L525 341L523 340L521 340L519 338L519 336L522 331L522 329L516 322ZM454 288L454 290L461 295L473 296L474 295L475 294L474 284L472 280L468 277L465 277L463 279ZM981 106L981 108L982 110L988 113L990 113L990 111L984 107ZM973 92L975 93L981 91L988 90L992 87L996 85L997 83L995 81L978 75L974 76L972 78ZM796 62L797 63L805 65L808 65L809 63L808 61L801 59L798 60ZM798 41L798 43L800 46L807 47L809 48L810 55L813 57L827 58L830 55L830 51L825 47L803 39L800 39ZM1021 826L1021 -21L78 -21L78 -21L88 -13L91 -10L93 -3L98 2L99 11L107 17L109 22L110 24L118 26L128 37L130 42L130 44L129 46L117 45L95 19L82 6L78 -0L73 -4L70 -13L61 -21L24 -21L14 25L-12 101L-21 122L-21 145L-9 145L9 148L9 146L0 143L-2 141L-3 136L-0 130L13 113L40 105L43 105L49 108L75 111L93 116L127 138L133 143L142 154L157 168L167 195L206 219L208 223L214 241L215 243L225 246L230 251L234 252L238 251L250 242L254 240L269 241L280 246L292 256L299 267L302 268L319 273L336 291L338 292L343 292L347 296L353 298L356 301L364 316L367 318L373 321L375 323L377 330L380 333L382 333L386 328L388 327L398 328L407 331L415 326L424 325L426 321L430 317L430 313L424 303L424 292L415 287L412 285L410 280L409 278L405 276L402 273L398 271L394 267L391 265L388 262L388 261L389 259L391 259L395 262L400 266L405 269L407 269L407 267L404 257L404 254L406 252L417 253L425 259L429 256L433 256L434 258L429 263L429 271L430 275L438 282L439 281L440 277L447 276L451 275L458 267L457 262L451 254L441 252L429 243L428 241L429 237L429 233L428 230L425 228L410 223L407 220L401 208L401 205L404 202L407 202L414 206L417 206L421 204L423 202L423 200L418 194L415 179L412 175L412 173L414 171L420 171L425 169L429 161L432 158L436 157L445 160L450 156L450 154L440 137L431 135L419 126L410 123L407 120L407 116L412 91L415 85L420 63L420 55L417 28L401 14L398 11L398 8L400 7L402 7L409 9L412 13L415 18L417 19L422 19L442 12L445 12L449 14L456 13L461 11L482 -7L486 -18L488 -20L490 -20L495 -15L513 -8L516 -7L518 -8L520 -13L521 -21L578 -21L577 -20L579 -18L583 -16L593 -18L596 -18L606 -9L607 -5L605 -2L600 1L600 5L602 11L604 13L612 14L613 15L613 17L610 19L596 19L589 14L578 10L574 7L559 -15L553 -21L539 -21L539 -9L538 -7L536 -5L527 -5L526 -4L526 -2L572 27L592 55L597 67L602 68L610 66L617 63L620 59L623 57L626 58L627 62L629 64L638 69L640 69L651 67L655 67L663 73L665 73L667 72L670 67L672 67L676 69L683 77L690 81L692 83L693 85L693 91L694 92L700 93L710 93L716 95L719 92L722 89L736 66L771 28L773 22L779 -4L777 -5L769 -5L766 -3L765 2L762 3L758 -1L758 -5L760 -8L763 -10L779 -10L786 -6L821 -11L827 -10L834 -3L842 13L843 17L837 23L834 26L826 30L822 34L817 35L817 37L819 39L839 47L840 48L840 50L839 54L840 56L844 56L847 54L849 54L852 58L855 59L859 59L864 56L873 58L886 53L900 51L905 52L907 55L907 58L905 61L899 65L898 75L896 77L891 80L891 82L902 86L915 85L918 84L939 73L941 71L940 67L944 63L947 61L956 60L964 57L969 58L972 62L977 65L995 71L1000 71L1021 58L1021 71L1016 74L1012 78L1013 83L1013 96L1014 101L1016 104L1021 108L1021 122L1017 124L995 122L987 119L979 114L966 113L964 111L964 109L966 106L966 104L959 87L957 80L954 77L952 79L950 89L948 90L939 93L935 96L935 98L936 101L935 103L930 102L928 100L926 96L924 95L910 97L905 97L894 93L885 92L875 86L851 89L846 87L837 81L827 83L814 78L809 78L797 80L784 84L772 83L767 87L757 89L752 94L737 97L721 109L718 110L713 110L707 115L703 115L688 108L685 104L679 92L673 86L668 83L648 78L625 77L621 78L609 85L606 94L605 96L599 98L592 113L590 115L585 116L582 122L577 127L574 128L567 127L562 127L552 136L548 137L545 137L525 128L521 128L520 131L520 139L523 146L524 150L521 158L519 161L513 165L506 167L502 171L496 174L494 180L494 186L492 188L489 188L484 185L480 179L476 177L471 177L469 179L474 189L474 196L481 202L482 210L484 212L489 213L492 216L496 217L501 222L502 224L502 228L500 235L501 237L512 239L517 241L521 241L529 237L530 234L533 232L535 234L536 237L537 238L549 238L553 239L555 242L555 247L556 249L563 249L566 251L566 255L560 258L564 263L568 272L569 276L567 277L565 278L561 274L559 274L557 275L557 277L560 281L563 288L564 288L568 286L571 286L574 288L576 289L575 303L577 309L574 313L578 316L579 321L577 324L575 325L562 325L555 328L554 330L555 332L559 333L564 332L565 333L564 335L558 342L555 343L548 343L543 346L543 348L551 347L554 349L554 352L551 356L549 360L550 372L553 375L566 378L569 378L571 376L574 376L576 377L577 383L582 387L590 387L594 389L597 390L602 396L624 406L625 407L624 409L617 410L611 416L611 418L612 421L619 430L619 435L620 437L641 456L647 460L650 459L652 456L653 451L655 449L657 449L662 456L667 458L667 465L669 469L671 471L675 472L678 475L694 497L700 524L702 529L701 533L701 536L703 541L702 550L704 554L707 563L708 577L708 578L711 577L724 566L727 566L731 570L745 586L748 591L748 596L744 622L744 626L747 628L759 628L761 628L763 631L763 639L764 642L782 662L782 663L779 665L765 666L763 668L763 669L768 672L780 675L791 682L798 682L805 685L837 684L857 679L861 679L862 681L862 684L855 699L855 703L872 725L875 728L887 737L886 739L884 740L856 740L854 741L852 743L839 764L837 766L835 765L811 743L810 740L810 734L818 707L817 704L815 703L791 703L788 704L788 708L789 710L792 710L798 709L802 714L805 716L805 717L801 722L800 724L800 741L799 743L795 745L767 751L762 751L751 743L749 740L749 738L755 731L755 728L744 718L734 714L728 707L726 702L721 702L719 701L720 698L724 693L725 689L720 674L718 670L714 669L710 669L700 673L696 678L691 677L688 670L680 664L677 658L675 656L671 655L665 651L662 652L657 655L655 654L656 650L663 644L665 641L665 638L662 634L658 632L648 633L644 630L641 629L638 624L634 620L624 619L616 603L611 598L606 597L601 599L598 599L590 595L580 596L578 595L572 595L564 587L563 578L559 578L552 580L549 580L542 577L527 577L525 575L521 570L515 566L512 562L512 559L515 555L518 555L524 557L526 557L528 556L528 553L520 546L519 539L514 538L510 536L505 536L504 534L507 529L505 527L501 525L499 523L499 519L501 518L507 517L510 514L511 511L510 503L506 498L501 499L499 497L500 494L501 493L506 491L507 489L507 487L506 485L500 483L498 479L499 474L498 455L501 453L509 452L510 450L511 446L513 443L520 443L522 442L524 440L526 431L524 428L520 426L515 426L513 424L513 423L518 420L518 418L513 411L511 406L508 402L504 390L506 383L503 378L504 367L503 365L492 348L490 347L482 343L474 343L470 345L467 345L463 347L460 347L457 346L454 345L442 348L438 348L429 344L426 343L424 346L418 363L415 365L404 366L401 367L396 372L395 375L401 436L410 481L412 523L406 567L402 571L395 571L391 575L392 583L390 596L394 606L395 614L391 634L391 648L393 653L406 673L407 679L409 681L413 683L417 682L428 676L431 676L434 677L444 688L450 703L455 747L463 768L469 775L472 792L483 809L485 822L488 826Z"/><path class="shore" d="M736 650L736 654L739 672L740 673L743 673L747 670L748 668L748 665L740 652L737 650L736 650M513 321L511 324L510 327L515 336L516 341L518 343L523 345L524 343L525 341L523 340L521 340L519 338L519 336L522 331L522 329L516 322L513 321M454 288L454 290L461 295L473 296L474 295L475 294L474 284L472 280L468 277L465 277L463 279L454 288M981 106L981 108L982 110L988 113L990 113L990 111L984 107L981 106M973 92L975 93L981 91L988 90L992 87L996 85L997 83L995 81L978 75L974 76L972 78L973 92M796 62L797 63L805 65L808 65L809 63L808 61L801 59L798 60L796 62M798 41L798 43L800 46L807 47L809 48L810 55L813 57L827 58L830 55L830 51L825 47L803 39L800 39L798 41M426 321L430 317L430 313L424 303L424 292L415 287L412 285L410 280L409 278L405 276L402 273L398 271L394 267L391 265L388 262L388 261L389 259L391 259L395 262L400 266L405 269L407 269L407 267L404 257L404 254L406 252L417 253L425 259L429 256L433 256L434 258L429 263L429 271L430 275L438 282L439 281L440 277L447 276L451 275L458 267L457 262L451 254L441 252L429 243L428 241L429 237L429 233L428 230L425 228L410 223L407 220L401 208L401 205L404 202L407 202L414 206L417 206L421 204L423 202L423 200L418 194L415 179L412 175L412 173L414 171L420 171L425 169L429 161L432 158L436 157L445 160L450 156L450 154L440 137L431 135L419 126L410 123L407 120L407 116L412 91L415 85L420 63L420 55L417 28L401 14L398 11L398 8L400 7L402 7L409 9L412 13L415 18L417 19L422 19L442 12L445 12L449 14L456 13L461 11M600 1L600 5L602 11L604 13L612 14L613 15L613 17L610 19L596 19L589 14L578 10L574 7M572 27L592 55L597 67L602 68L610 66L617 63L620 59L623 57L626 58L627 62L629 64L638 69L640 69L651 67L655 67L663 73L665 73L667 72L670 67L672 67L676 69L683 77L690 81L692 83L693 85L693 91L694 92L700 93L710 93L716 95L719 92L722 89L736 66L771 28L773 22M765 2L762 3M842 13L843 17L837 23L834 26L826 30L822 34L817 35L817 37L819 39L839 47L840 48L840 50L839 54L840 56L844 56L847 54L849 54L852 58L855 59L859 59L864 56L873 58L886 53L900 51L905 52L907 55L907 58L905 61L899 65L898 75L896 77L891 80L891 82L902 86L915 85L918 84L939 73L941 71L940 67L944 63L947 61L956 60L964 57L969 58L972 62L977 65L995 71L1000 71L1045 44L1071 20L1076 18L1077 11L1084 5L1089 3L1095 4L1097 6L1098 12L1100 15L1099 18L1096 19L1089 19L1083 20L1082 26L1079 29L1074 30L1055 48L1047 52L1016 74L1012 78L1013 83L1013 96L1014 101L1016 104L1022 109L1023 112L1026 112L1028 107L1030 106L1033 106L1036 107L1041 107L1054 103L1072 91L1083 88L1088 83L1091 83L1093 84L1092 89L1089 94L1080 102L1070 104L1068 106L1066 108L1066 110L1067 112L1073 115L1078 114L1084 111L1089 111L1094 113L1098 118L1099 122L1097 124L1088 128L1082 129L1079 127L1077 127L1075 130L1072 131L1059 124L1054 119L1048 120L1032 119L1017 124L995 122L987 119L979 114L966 113L964 111L964 109L966 106L966 104L959 87L957 80L954 77L952 79L950 89L948 90L939 93L935 96L935 98L936 101L935 103L930 102L928 100L926 96L924 95L910 97L905 97L894 93L885 92L875 86L851 89L846 87L837 81L827 83L814 78L809 78L797 80L784 84L772 83L767 87L757 89L752 94L737 97L721 109L718 110L713 110L707 115L703 115L688 108L685 104L679 92L673 86L668 83L648 78L625 77L621 78L609 85L606 94L605 96L599 98L592 113L590 115L585 116L582 122L577 127L574 128L567 127L562 127L552 136L548 137L545 137L525 128L521 128L520 131L520 139L523 146L524 150L521 158L519 161L513 165L506 167L502 171L496 174L494 180L494 186L492 188L489 188L484 185L480 179L476 177L471 177L469 179L474 189L474 196L481 202L482 210L484 212L489 213L492 216L496 217L501 222L502 224L502 228L500 235L501 237L512 239L517 241L521 241L529 237L530 234L533 232L535 234L536 237L537 238L549 238L553 239L555 242L555 247L556 249L563 249L566 251L566 255L560 258L564 263L568 272L569 276L567 277L565 278L561 274L559 274L557 275L557 277L560 281L563 288L564 288L568 286L571 286L574 288L576 289L575 303L577 309L574 313L578 316L579 321L577 324L575 325L562 325L555 328L554 330L555 332L559 333L564 332L565 333L564 335L558 342L555 343L548 343L543 346L543 348L551 347L554 349L554 352L551 356L549 360L550 372L553 375L566 378L569 378L571 376L574 376L576 377L577 383L582 387L590 387L594 389L597 390L602 396L624 406L625 407L624 409L617 410L611 416L611 418L612 421L619 430L619 435L620 437L641 456L647 460L650 459L652 456L653 451L655 449L657 449L662 456L667 458L667 465L669 469L671 471L675 472L678 475L694 497L700 524L702 529L701 533L701 536L703 541L702 550L704 554L707 563L708 577L708 578L711 577L724 566L727 566L731 570L745 586L748 591L748 596L744 622L744 626L747 628L759 628L761 628L763 631L763 639L764 642L782 662L782 663L779 665L765 666L763 668L763 669L768 672L780 675L791 682L798 682L805 685L837 684L857 679L861 679L862 681L862 684L855 699L855 703L872 725L875 728L887 737L886 739L884 740L856 740L854 741L852 743L839 764L837 766L835 765L811 743L810 740L810 734L818 707L817 704L815 703L791 703L788 704L788 708L789 710L792 710L798 709L802 714L805 716L805 717L801 722L800 724L800 741L799 743L795 745L767 751L762 751L751 743L749 740L749 738L755 731L755 728L744 718L734 714L728 707L726 702L721 702L719 701L720 698L724 693L725 689L720 674L718 670L714 669L710 669L700 673L696 678L691 677L688 670L680 664L677 658L675 656L671 655L665 651L662 652L657 655L655 654L656 650L663 644L665 641L665 638L662 634L658 632L648 633L644 630L641 629L638 624L634 620L624 619L616 603L611 598L606 597L601 599L598 599L590 595L580 596L578 595L572 595L564 587L563 578L559 578L552 580L549 580L542 577L527 577M515 566L512 562L512 559L515 555L518 555L524 557L526 557L528 556L528 553L520 546L519 539L514 538L510 536L505 536L504 534L507 529L505 527L501 525L499 523L499 519L501 518L507 517L510 514L511 511L510 503L506 498L501 499L499 497L500 494L501 493L506 491L507 489L507 487L506 485L500 483L498 479L499 474L498 455L501 453L509 452L510 450L511 446L513 443L520 443L522 442L524 440L526 431L524 428L520 426L515 426L513 424L513 423L518 420L518 418L513 411L511 406L508 402L504 390L506 383L503 378L504 367L503 365L492 348L490 347L482 343L474 343L470 345L467 345L463 347L460 347L457 346L454 345L442 348L438 348L429 344L426 343" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M426 343L424 320" stroke="#f1c40f" stroke-width="12" stroke-linecap="round"/><text x="400" y="342" text-anchor="end" class="y">The Golden Gate</text><g class="pin" data-p="sanrafael" style="--d:1.38s"><circle cx="395" cy="169" r="10"/><text x="377" y="177" text-anchor="end">San Rafael</text></g><g class="pin" data-p="strawberry" style="--d:0.70s"><circle cx="400" cy="251" r="10"/><text x="382" y="259" text-anchor="end">Strawberry</text></g><g class="pin" data-p="richmond" style="--d:1.22s"><circle cx="512" cy="213" r="10"/><text x="530" y="221" text-anchor="start">Richmond</text></g><g class="pin" data-p="benicia" style="--d:3.19s"><circle cx="710" cy="79" r="10"/><text x="728" y="87" text-anchor="start">Benicia</text></g><g class="pin" data-p="oakland" style="--d:1.62s"><circle cx="616" cy="365" r="10"/><text x="634" y="373" text-anchor="start">Oakland</text></g><g class="pin" data-p="southsf" style="--d:1.64s"><circle cx="513" cy="507" r="10"/><text x="495" y="515" text-anchor="end">South San Francisco</text></g><g class="pin" data-p="burlingame" style="--d:2.28s"><circle cx="527" cy="583" r="10"/><text x="509" y="591" text-anchor="end">Burlingame</text></g><g class="pin" data-p="redwoodcity" style="--d:3.57s"><circle cx="660" cy="688" r="10"/><text x="642" y="696" text-anchor="end">Redwood City</text></g></svg>
+        <p class="note" style="margin-top:.7rem">Shoreline simplified from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> data. Pins are approximate.</p>
+      </div>
+      <div class="shots">
+        <figure data-p="sanrafael"><img src="assets/img/flood-sanrafael.jpg" width="900" height="600" alt="Cars driving through deep water that covers a commercial street" loading="lazy"><figcaption><b>San Rafael.</b> Francisco Boulevard East, January 3</figcaption></figure>
+        <figure data-p="strawberry"><img src="assets/img/flood-strawberry.jpg" width="900" height="600" alt="A playground standing in water" loading="lazy"><figcaption><b>Strawberry.</b> Strawberry Cove playground, January 3</figcaption></figure>
+        <figure data-p="richmond"><img src="assets/img/flood-richmond.jpg" width="900" height="600" alt="A flooded intersection at a freeway on-ramp" loading="lazy"><figcaption><b>Richmond.</b> The on-ramp to Interstate 580, January 3</figcaption></figure>
+        <figure data-p="benicia"><img src="assets/img/flood-benicia.jpg" width="900" height="600" alt="A flooded street and lot beside houses" loading="lazy"><figcaption><b>Benicia.</b> East Second Street, January 2</figcaption></figure>
+        <figure data-p="oakland"><img src="assets/img/flood-oakland.jpg" width="900" height="600" alt="A van and a cyclist crossing a flooded road" loading="lazy"><figcaption><b>Oakland.</b> The Embarcadero, January 2</figcaption></figure>
+        <figure data-p="southsf"><img src="assets/img/flood-southsf.jpg" width="900" height="600" alt="A road that runs straight into the Bay, with a marina building surrounded by water" loading="lazy"><figcaption><b>South San Francisco.</b> Oyster Point Marina, January 2</figcaption></figure>
+        <figure data-p="burlingame"><img src="assets/img/flood-burlingame.jpg" width="900" height="600" alt="Parked cars standing in water on a flooded street" loading="lazy"><figcaption><b>Burlingame.</b> Burlway Road, near the airport, January 3</figcaption></figure>
+        <figure data-p="redwoodcity"><img src="assets/img/flood-redwoodcity.jpg" width="900" height="600" alt="A flooded street lined with palm trees, with a dog standing at the edge" loading="lazy"><figcaption><b>Redwood City.</b> By the port, January 3</figcaption></figure>
+        <p class="note" style="grid-column:1/-1">Photos: <a href="https://www.coastal.ca.gov/kingtides/gallery.html">California King Tides Project</a>, California Coastal Commission.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="cost" aria-labelledby="price-h">
+  <img class="storm" src="assets/img/whitecaps-san-francisco.jpg" width="1760" height="990" alt="Whitecaps on San Francisco Bay at golden hour, with a sailboat and the hills and towers of San Francisco behind." loading="lazy">
+  <div class="veil"></div>
+  <div class="wrap">
+    <h2 class="big" id="price-h">The price of doing nothing</h2>
+    <div class="scale">
+      <div class="lose"><strong>$230 billion</strong><p>That's the projected cost of letting flooding overtake our region <b>by 2050.</b></p></div>
+      <div class="save"><span>Invest approximately</span><strong>$110 billion</strong><p>to protect our shoreline, or face <b>more than twice that amount</b> in potential flood damage.</p></div>
+    </div>
+    <p class="wait">Every year we wait makes the challenge harder and the consequences more costly.</p>
+    <p class="note">The bars are to scale. Both figures come from the region's own planners.<sup><a href="#s1">1</a></sup> The shoreline work has to happen, and we support all of it. Photo: <a href="https://unsplash.com/photos/sailboat-on-san-francisco-bay-DtlftAqrc3Y">Kellen Riggin</a> on Unsplash.</p>
+  </div>
+</section>
+<div class="strip vow"><div class="wrap"><p>The water isn't waiting. Neither can we.</p><span>Protecting our communities starts now.</span></div></div>
+
+<section class="rise" id="water" aria-label="How high the water gets">
+  <div class="pinned">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap over" id="numbers">
+      <div class="lv" aria-hidden="true"><span id="lv">5.8</span><small>ft</small></div>
+      <div class="steps">
+        <div class="step on"><h3><span class="vh">5.8 feet. </span>An ordinary high tide</h3><p>The Embarcadero seawall averages 11.9 feet at the top. There's room to spare. Keep scrolling.</p></div>
+        <div class="step"><h3><span class="vh">8.4 feet. </span>January 3, 2026</h3><p>The low spots go first. The Embarcadero flooded in places, well below the average height of the wall.<sup><a href="#s14">14</a></sup></p></div>
+        <div class="step"><h3><span class="vh">11.2 feet. </span>2050, on a bad day</h3><p>A king tide, California's High projection and an El Niño storm. About eight inches from the top, before you count the waves.<sup><a href="#s4">4</a></sup></p></div>
+        <div class="step"><h3><span class="vh">16.6 feet. </span>2100, same storm</h3><p>Shoulder-deep on the Embarcadero. On the state's middle projection it still goes over the wall, by more than a foot.<sup><a href="#s4">4</a></sup></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="dark"><p class="wrap note" style="padding-top:1.1rem;padding-bottom:1.3rem;max-width:76rem">Heights are above mean lower low water at the San Francisco gauge. People, car and wall are to scale; the skyline isn't. The future levels stack a 7-foot king tide, the state's sea-level projection and three feet of storm. That's a bad day on purpose, not a forecast for a particular year, and High is the top of the state's range.</p></div>
+
+<section class="band" id="clock">
+  <div class="wrap">
+    <h2 class="big">Every one of these was built after the flood.</h2>
+    <div class="text">
+      <p>The North Sea flooded England and the Netherlands in 1953. Venice went under in 1966. Then each of them spent a generation or more getting a gate into the water.<sup><a href="#s17">17</a></sup> If we started today at London's pace, we'd finish in 2055. At Venice's, 2080.</p>
+    </div>
+    <div class="clock" style="margin-top:4.6rem">
+      <div class="mark" aria-hidden="true"><span>2050</span></div>
+      <div class="row head"><span></span><span>From the flood to a working gate</span><span>Start now, finish in</span></div>
+      <div class="row"><div><h3>London</h3><span>Thames Barrier</span></div><div class="bar2" style="--y:29;--k:0"><span style="color:#fff">1953 to 1982</span><b>29 years</b></div><div class="fin">2055</div></div>
+      <div class="row"><div><h3>Zeeland</h3><span>Eastern Scheldt</span></div><div class="bar2" style="--y:33;--k:1"><span style="color:#fff">1953 to 1986</span><b>33 years</b></div><div class="fin">2059</div></div>
+      <div class="row"><div><h3>Rotterdam</h3><span>Maeslant</span></div><div class="bar2" style="--y:44;--k:2"><span style="color:#fff">1953 to 1997</span><b>44 years</b></div><div class="fin">2070</div></div>
+      <div class="row"><div><h3>Venice</h3><span>MOSE</span></div><div class="bar2" style="--y:54;--k:3"><span style="color:#fff">1966 to 2020</span><b>54 years</b></div><div class="fin">2080</div></div>
+    </div>
+    <p class="note" style="margin-top:1rem">The dashed line is 2050, 24 years from now. None of these was built that fast.</p>
+    <blockquote class="pull"><p>"Our 1966 hasn't happened yet. That's our opportunity — but it also means the window to act is limited."</p><footer>Jim Palozola</footer></blockquote>
+  </div>
+</section>
+
+<section class="gate" id="solutions" aria-label="Two ideas, imagined at the Golden Gate">
+  <div style="position:relative">
+    <video data-g="v" autoplay muted loop playsinline preload="metadata" poster="assets/golden-gate-barrier-mose-concept.jpg" width="1920" height="1080" aria-label="Artist's concept: a row of yellow flap gates raised across the Golden Gate, holding back storm waves"><source src="assets/golden-gate-barrier-mose-motion-small.mp4" type="video/mp4" media="(max-width:700px)"><source src="assets/golden-gate-barrier-mose-motion.mp4" type="video/mp4"></video>
+    <video data-g="r" hidden muted loop playsinline preload="none" poster="assets/golden-gate-barrier-maeslant-concept.jpg" width="1920" height="1080" aria-label="Artist's concept: two white swing gates on truss arms closed across the Golden Gate"><source src="assets/golden-gate-barrier-maeslant-motion-small.mp4" type="video/mp4" media="(max-width:700px)"><source src="assets/golden-gate-barrier-maeslant-motion.mp4" type="video/mp4"></video>
+    <div class="on-top"><div class="wrap"><h2>Audacious cities build audacious infrastructure. <span>This is our time.</span></h2></div></div>
+  </div>
+  <div class="foot"><div class="wrap">
+    <div class="pick" id="which" role="group" aria-label="Which gate"><button data-g="v" aria-pressed="true">Venice's way</button><button data-g="r" aria-pressed="false">Rotterdam's way</button></div>
+    <p id="gcap" aria-live="polite">Hollow steel gates lie flat on the seabed. When a dangerous tide is forecast, air floats them up.</p>
+    <p class="note">AI-generated artist's concepts. Not to scale, and not engineering designs.</p>
+  </div></div>
+</section>
 
 <section class="band" id="question">
-  <div class="wrap split">
-    <div class="text" id="the-case">
-      <h2>One opening</h2>
-      <p>San Francisco Bay meets the ocean in one place, a gap about a mile wide. The airports, the Embarcadero, Highway 101 in Marin: everything we've built at the water's edge depends on what comes through it.</p>
-      <p>The region's own planners put the cost of doing nothing at <strong>$230 billion in flood damage by 2050</strong>. Protecting the shoreline, mile by mile, would run about $110 billion.<sup><a href="#s1">1</a></sup> That work has to happen, and we support all of it.</p>
-      <p>We're asking one more question. Could a movable gate at the Golden Gate, open nearly all the time and closed for a few hours on the worst tides, carry some of the load?</p>
+  <div class="wrap ask">
+    <h2 class="big">Study one. Start now.</h2>
+    <div class="text">
+      <p>Venice and Rotterdam built machines against the sea. The Bay Area should at least study one: a movable gate at the Golden Gate, open nearly all the time and closed for a few hours on the worst tides. Could it carry some of the load?</p>
       <p>Nobody knows. A USGS-led team recently ran floodgates at four smaller spots around the Bay through a modern computer model.<sup><a href="#s2">2</a></sup> As far as we can find, nobody has done that for a movable gate at the Golden Gate itself.</p>
-      <p>So here is the whole ask. In 2024 Congress authorized a sea-level study of all nine Bay counties.<sup><a href="#s3">3</a></sup> It should look at a movable Golden Gate barrier alongside everything else. Study one, not build one. And if the answer turns out to be no, that would be worth every penny too.</p>
     </div>
-    <figure>
-      <svg class="map" viewBox="60 0 880 804" role="img" aria-label="Map of San Francisco Bay. The whole Bay shoreline is outlined; its only opening to the ocean, the Golden Gate, is marked in yellow.">
-<rect x="0" width="1000" height="804" fill="#1b4a5c"/><path d="M736 650L736 654L739 672L740 673L743 673L747 670L748 668L748 665L740 652L737 650ZM513 321L511 324L510 327L515 336L516 341L518 343L523 345L524 343L525 341L523 340L521 340L519 338L519 336L522 331L522 329L516 322ZM454 288L454 290L461 295L473 296L474 295L475 294L474 284L472 280L468 277L465 277L463 279ZM981 106L981 108L982 110L988 113L990 113L990 111L984 107ZM973 92L975 93L981 91L988 90L992 87L996 85L997 83L995 81L978 75L974 76L972 78ZM796 62L797 63L805 65L808 65L809 63L808 61L801 59L798 60ZM798 41L798 43L800 46L807 47L809 48L810 55L813 57L827 58L830 55L830 51L825 47L803 39L800 39ZM1021 826L1021 -21L78 -21L78 -21L88 -13L91 -10L93 -3L98 2L99 11L107 17L109 22L110 24L118 26L128 37L130 42L130 44L129 46L117 45L95 19L82 6L78 -0L73 -4L70 -13L61 -21L24 -21L14 25L-12 101L-21 122L-21 145L-9 145L9 148L9 146L0 143L-2 141L-3 136L-0 130L13 113L40 105L43 105L49 108L75 111L93 116L127 138L133 143L142 154L157 168L167 195L206 219L208 223L214 241L215 243L225 246L230 251L234 252L238 251L250 242L254 240L269 241L280 246L292 256L299 267L302 268L319 273L336 291L338 292L343 292L347 296L353 298L356 301L364 316L367 318L373 321L375 323L377 330L380 333L382 333L386 328L388 327L398 328L407 331L415 326L424 325L426 321L430 317L430 313L424 303L424 292L415 287L412 285L410 280L409 278L405 276L402 273L398 271L394 267L391 265L388 262L388 261L389 259L391 259L395 262L400 266L405 269L407 269L407 267L404 257L404 254L406 252L417 253L425 259L429 256L433 256L434 258L429 263L429 271L430 275L438 282L439 281L440 277L447 276L451 275L458 267L457 262L451 254L441 252L429 243L428 241L429 237L429 233L428 230L425 228L410 223L407 220L401 208L401 205L404 202L407 202L414 206L417 206L421 204L423 202L423 200L418 194L415 179L412 175L412 173L414 171L420 171L425 169L429 161L432 158L436 157L445 160L450 156L450 154L440 137L431 135L419 126L410 123L407 120L407 116L412 91L415 85L420 63L420 55L417 28L401 14L398 11L398 8L400 7L402 7L409 9L412 13L415 18L417 19L422 19L442 12L445 12L449 14L456 13L461 11L482 -7L486 -18L488 -20L490 -20L495 -15L513 -8L516 -7L518 -8L520 -13L521 -21L578 -21L577 -20L579 -18L583 -16L593 -18L596 -18L606 -9L607 -5L605 -2L600 1L600 5L602 11L604 13L612 14L613 15L613 17L610 19L596 19L589 14L578 10L574 7L559 -15L553 -21L539 -21L539 -9L538 -7L536 -5L527 -5L526 -4L526 -2L572 27L592 55L597 67L602 68L610 66L617 63L620 59L623 57L626 58L627 62L629 64L638 69L640 69L651 67L655 67L663 73L665 73L667 72L670 67L672 67L676 69L683 77L690 81L692 83L693 85L693 91L694 92L700 93L710 93L716 95L719 92L722 89L736 66L771 28L773 22L779 -4L777 -5L769 -5L766 -3L765 2L762 3L758 -1L758 -5L760 -8L763 -10L779 -10L786 -6L821 -11L827 -10L834 -3L842 13L843 17L837 23L834 26L826 30L822 34L817 35L817 37L819 39L839 47L840 48L840 50L839 54L840 56L844 56L847 54L849 54L852 58L855 59L859 59L864 56L873 58L886 53L900 51L905 52L907 55L907 58L905 61L899 65L898 75L896 77L891 80L891 82L902 86L915 85L918 84L939 73L941 71L940 67L944 63L947 61L956 60L964 57L969 58L972 62L977 65L995 71L1000 71L1021 58L1021 71L1016 74L1012 78L1013 83L1013 96L1014 101L1016 104L1021 108L1021 122L1017 124L995 122L987 119L979 114L966 113L964 111L964 109L966 106L966 104L959 87L957 80L954 77L952 79L950 89L948 90L939 93L935 96L935 98L936 101L935 103L930 102L928 100L926 96L924 95L910 97L905 97L894 93L885 92L875 86L851 89L846 87L837 81L827 83L814 78L809 78L797 80L784 84L772 83L767 87L757 89L752 94L737 97L721 109L718 110L713 110L707 115L703 115L688 108L685 104L679 92L673 86L668 83L648 78L625 77L621 78L609 85L606 94L605 96L599 98L592 113L590 115L585 116L582 122L577 127L574 128L567 127L562 127L552 136L548 137L545 137L525 128L521 128L520 131L520 139L523 146L524 150L521 158L519 161L513 165L506 167L502 171L496 174L494 180L494 186L492 188L489 188L484 185L480 179L476 177L471 177L469 179L474 189L474 196L481 202L482 210L484 212L489 213L492 216L496 217L501 222L502 224L502 228L500 235L501 237L512 239L517 241L521 241L529 237L530 234L533 232L535 234L536 237L537 238L549 238L553 239L555 242L555 247L556 249L563 249L566 251L566 255L560 258L564 263L568 272L569 276L567 277L565 278L561 274L559 274L557 275L557 277L560 281L563 288L564 288L568 286L571 286L574 288L576 289L575 303L577 309L574 313L578 316L579 321L577 324L575 325L562 325L555 328L554 330L555 332L559 333L564 332L565 333L564 335L558 342L555 343L548 343L543 346L543 348L551 347L554 349L554 352L551 356L549 360L550 372L553 375L566 378L569 378L571 376L574 376L576 377L577 383L582 387L590 387L594 389L597 390L602 396L624 406L625 407L624 409L617 410L611 416L611 418L612 421L619 430L619 435L620 437L641 456L647 460L650 459L652 456L653 451L655 449L657 449L662 456L667 458L667 465L669 469L671 471L675 472L678 475L694 497L700 524L702 529L701 533L701 536L703 541L702 550L704 554L707 563L708 577L708 578L711 577L724 566L727 566L731 570L745 586L748 591L748 596L744 622L744 626L747 628L759 628L761 628L763 631L763 639L764 642L782 662L782 663L779 665L765 666L763 668L763 669L768 672L780 675L791 682L798 682L805 685L837 684L857 679L861 679L862 681L862 684L855 699L855 703L872 725L875 728L887 737L886 739L884 740L856 740L854 741L852 743L839 764L837 766L835 765L811 743L810 740L810 734L818 707L817 704L815 703L791 703L788 704L788 708L789 710L792 710L798 709L802 714L805 716L805 717L801 722L800 724L800 741L799 743L795 745L767 751L762 751L751 743L749 740L749 738L755 731L755 728L744 718L734 714L728 707L726 702L721 702L719 701L720 698L724 693L725 689L720 674L718 670L714 669L710 669L700 673L696 678L691 677L688 670L680 664L677 658L675 656L671 655L665 651L662 652L657 655L655 654L656 650L663 644L665 641L665 638L662 634L658 632L648 633L644 630L641 629L638 624L634 620L624 619L616 603L611 598L606 597L601 599L598 599L590 595L580 596L578 595L572 595L564 587L563 578L559 578L552 580L549 580L542 577L527 577L525 575L521 570L515 566L512 562L512 559L515 555L518 555L524 557L526 557L528 556L528 553L520 546L519 539L514 538L510 536L505 536L504 534L507 529L505 527L501 525L499 523L499 519L501 518L507 517L510 514L511 511L510 503L506 498L501 499L499 497L500 494L501 493L506 491L507 489L507 487L506 485L500 483L498 479L499 474L498 455L501 453L509 452L510 450L511 446L513 443L520 443L522 442L524 440L526 431L524 428L520 426L515 426L513 424L513 423L518 420L518 418L513 411L511 406L508 402L504 390L506 383L503 378L504 367L503 365L492 348L490 347L482 343L474 343L470 345L467 345L463 347L460 347L457 346L454 345L442 348L438 348L429 344L426 343L424 346L418 363L415 365L404 366L401 367L396 372L395 375L401 436L410 481L412 523L406 567L402 571L395 571L391 575L392 583L390 596L394 606L395 614L391 634L391 648L393 653L406 673L407 679L409 681L413 683L417 682L428 676L431 676L434 677L444 688L450 703L455 747L463 768L469 775L472 792L483 809L485 822L488 826Z" fill="#ccd4cf"/><path d="M736 650L736 654L739 672L740 673L743 673L747 670L748 668L748 665L740 652L737 650L736 650M513 321L511 324L510 327L515 336L516 341L518 343L523 345L524 343L525 341L523 340L521 340L519 338L519 336L522 331L522 329L516 322L513 321M454 288L454 290L461 295L473 296L474 295L475 294L474 284L472 280L468 277L465 277L463 279L454 288M981 106L981 108L982 110L988 113L990 113L990 111L984 107L981 106M973 92L975 93L981 91L988 90L992 87L996 85L997 83L995 81L978 75L974 76L972 78L973 92M796 62L797 63L805 65L808 65L809 63L808 61L801 59L798 60L796 62M798 41L798 43L800 46L807 47L809 48L810 55L813 57L827 58L830 55L830 51L825 47L803 39L800 39L798 41M426 321L430 317L430 313L424 303L424 292L415 287L412 285L410 280L409 278L405 276L402 273L398 271L394 267L391 265L388 262L388 261L389 259L391 259L395 262L400 266L405 269L407 269L407 267L404 257L404 254L406 252L417 253L425 259L429 256L433 256L434 258L429 263L429 271L430 275L438 282L439 281L440 277L447 276L451 275L458 267L457 262L451 254L441 252L429 243L428 241L429 237L429 233L428 230L425 228L410 223L407 220L401 208L401 205L404 202L407 202L414 206L417 206L421 204L423 202L423 200L418 194L415 179L412 175L412 173L414 171L420 171L425 169L429 161L432 158L436 157L445 160L450 156L450 154L440 137L431 135L419 126L410 123L407 120L407 116L412 91L415 85L420 63L420 55L417 28L401 14L398 11L398 8L400 7L402 7L409 9L412 13L415 18L417 19L422 19L442 12L445 12L449 14L456 13L461 11M600 1L600 5L602 11L604 13L612 14L613 15L613 17L610 19L596 19L589 14L578 10L574 7M572 27L592 55L597 67L602 68L610 66L617 63L620 59L623 57L626 58L627 62L629 64L638 69L640 69L651 67L655 67L663 73L665 73L667 72L670 67L672 67L676 69L683 77L690 81L692 83L693 85L693 91L694 92L700 93L710 93L716 95L719 92L722 89L736 66L771 28L773 22M765 2L762 3M842 13L843 17L837 23L834 26L826 30L822 34L817 35L817 37L819 39L839 47L840 48L840 50L839 54L840 56L844 56L847 54L849 54L852 58L855 59L859 59L864 56L873 58L886 53L900 51L905 52L907 55L907 58L905 61L899 65L898 75L896 77L891 80L891 82L902 86L915 85L918 84L939 73L941 71L940 67L944 63L947 61L956 60L964 57L969 58L972 62L977 65L995 71L1000 71L1045 44L1071 20L1076 18L1077 11L1084 5L1089 3L1095 4L1097 6L1098 12L1100 15L1099 18L1096 19L1089 19L1083 20L1082 26L1079 29L1074 30L1055 48L1047 52L1016 74L1012 78L1013 83L1013 96L1014 101L1016 104L1022 109L1023 112L1026 112L1028 107L1030 106L1033 106L1036 107L1041 107L1054 103L1072 91L1083 88L1088 83L1091 83L1093 84L1092 89L1089 94L1080 102L1070 104L1068 106L1066 108L1066 110L1067 112L1073 115L1078 114L1084 111L1089 111L1094 113L1098 118L1099 122L1097 124L1088 128L1082 129L1079 127L1077 127L1075 130L1072 131L1059 124L1054 119L1048 120L1032 119L1017 124L995 122L987 119L979 114L966 113L964 111L964 109L966 106L966 104L959 87L957 80L954 77L952 79L950 89L948 90L939 93L935 96L935 98L936 101L935 103L930 102L928 100L926 96L924 95L910 97L905 97L894 93L885 92L875 86L851 89L846 87L837 81L827 83L814 78L809 78L797 80L784 84L772 83L767 87L757 89L752 94L737 97L721 109L718 110L713 110L707 115L703 115L688 108L685 104L679 92L673 86L668 83L648 78L625 77L621 78L609 85L606 94L605 96L599 98L592 113L590 115L585 116L582 122L577 127L574 128L567 127L562 127L552 136L548 137L545 137L525 128L521 128L520 131L520 139L523 146L524 150L521 158L519 161L513 165L506 167L502 171L496 174L494 180L494 186L492 188L489 188L484 185L480 179L476 177L471 177L469 179L474 189L474 196L481 202L482 210L484 212L489 213L492 216L496 217L501 222L502 224L502 228L500 235L501 237L512 239L517 241L521 241L529 237L530 234L533 232L535 234L536 237L537 238L549 238L553 239L555 242L555 247L556 249L563 249L566 251L566 255L560 258L564 263L568 272L569 276L567 277L565 278L561 274L559 274L557 275L557 277L560 281L563 288L564 288L568 286L571 286L574 288L576 289L575 303L577 309L574 313L578 316L579 321L577 324L575 325L562 325L555 328L554 330L555 332L559 333L564 332L565 333L564 335L558 342L555 343L548 343L543 346L543 348L551 347L554 349L554 352L551 356L549 360L550 372L553 375L566 378L569 378L571 376L574 376L576 377L577 383L582 387L590 387L594 389L597 390L602 396L624 406L625 407L624 409L617 410L611 416L611 418L612 421L619 430L619 435L620 437L641 456L647 460L650 459L652 456L653 451L655 449L657 449L662 456L667 458L667 465L669 469L671 471L675 472L678 475L694 497L700 524L702 529L701 533L701 536L703 541L702 550L704 554L707 563L708 577L708 578L711 577L724 566L727 566L731 570L745 586L748 591L748 596L744 622L744 626L747 628L759 628L761 628L763 631L763 639L764 642L782 662L782 663L779 665L765 666L763 668L763 669L768 672L780 675L791 682L798 682L805 685L837 684L857 679L861 679L862 681L862 684L855 699L855 703L872 725L875 728L887 737L886 739L884 740L856 740L854 741L852 743L839 764L837 766L835 765L811 743L810 740L810 734L818 707L817 704L815 703L791 703L788 704L788 708L789 710L792 710L798 709L802 714L805 716L805 717L801 722L800 724L800 741L799 743L795 745L767 751L762 751L751 743L749 740L749 738L755 731L755 728L744 718L734 714L728 707L726 702L721 702L719 701L720 698L724 693L725 689L720 674L718 670L714 669L710 669L700 673L696 678L691 677L688 670L680 664L677 658L675 656L671 655L665 651L662 652L657 655L655 654L656 650L663 644L665 641L665 638L662 634L658 632L648 633L644 630L641 629L638 624L634 620L624 619L616 603L611 598L606 597L601 599L598 599L590 595L580 596L578 595L572 595L564 587L563 578L559 578L552 580L549 580L542 577L527 577M515 566L512 562L512 559L515 555L518 555L524 557L526 557L528 556L528 553L520 546L519 539L514 538L510 536L505 536L504 534L507 529L505 527L501 525L499 523L499 519L501 518L507 517L510 514L511 511L510 503L506 498L501 499L499 497L500 494L501 493L506 491L507 489L507 487L506 485L500 483L498 479L499 474L498 455L501 453L509 452L510 450L511 446L513 443L520 443L522 442L524 440L526 431L524 428L520 426L515 426L513 424L513 423L518 420L518 418L513 411L511 406L508 402L504 390L506 383L503 378L504 367L503 365L492 348L490 347L482 343L474 343L470 345L467 345L463 347L460 347L457 346L454 345L442 348L438 348L429 344L426 343" fill="none" stroke="#c0362c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M426 343L424 320" stroke="#f1c40f" stroke-width="9" stroke-linecap="round"/>
-<text x="342" y="339" text-anchor="end" class="y">The Golden Gate</text><text x="392" y="442" text-anchor="end" class="w">San Francisco</text><text x="691" y="354" text-anchor="middle" class="">Oakland</text><text x="342" y="172" text-anchor="middle" class="">San Rafael</text>
-</svg>
-      <figcaption>The Bay shoreline in orange, and its only door in yellow. Simplified from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> data.</figcaption>
-    </figure>
+    <div class="text">
+      <p>In 2024 Congress authorized a sea-level study of all nine Bay counties. As of February 2026 it was still waiting for money.<sup><a href="#s3">3</a></sup> So here is the whole ask: fund it, start it, and put a movable Golden Gate barrier in it alongside everything else.</p>
+      <p>Study one, not build one. If the answer turns out to be no, that would be worth every penny too, and far better to learn now than in 2050.</p>
+      <div class="btns" style="margin-top:1.6rem"><a class="btn" href="#join">Send us a better idea</a></div>
+    </div>
   </div>
 </section>
 
@@ -158,26 +401,6 @@
       <p>San Francisco Bay has 400 miles of shoreline and one opening to the ocean: the Golden Gate, 1.1 miles across. An ordinary high tide reaches 5.8 feet. On November 24, 2026 the water reached 8.2 feet, a November record, and parts of the Embarcadero flooded. A king tide plus an El Niño storm, on California's High sea-level scenario, reaches 11.2 feet in 2050 and 16.6 feet in 2100. That is 4.7 feet over the average top of the seawall.</p>
       <p>In Venice, gates lie flat on the seabed most of the time, full of water. When a dangerous tide is forecast, compressed air pushes the water out, and the gates float up and hold the sea until the tide turns. Venice has done this 160 times since 2020. But Venice's deepest gates stand in 49 feet of water and Rotterdam's in 56. The Golden Gate is 377 feet deep. Nobody has built a movable gate anywhere near that deep. So let's study it, in the open, with engineers, and with the people who think it's a bad idea.</p>
     </details>
-  </div>
-</section>
-
-<section class="band" id="water">
-  <div class="wrap" id="numbers">
-    <h2>How high the water gets</h2>
-    <div class="gauge">
-      <div><svg viewBox="0 0 1000 520" aria-hidden="true"><rect width="1000" height="520" fill="#ccdbdf"/><g fill="#a5b7bd"><rect x="515" y="134" width="58" height="148"/><rect x="581" y="111" width="80" height="171"/><rect x="669" y="164" width="48" height="118"/><rect x="725" y="102" width="80" height="180"/><rect x="817" y="144" width="48" height="138"/><rect x="885" y="137" width="70" height="145"/><rect x="963" y="139" width="48" height="143"/></g><rect x="430" y="282" width="570" height="240" fill="#5b6060"/><rect x="430" y="282" width="24" height="240" fill="#3f4446"/>
-<g fill="#12262e" stroke="#12262e" stroke-linecap="round"><g transform="translate(492 282)"><circle cy="-103" r="10"/><path d="M0-83V-52" stroke-width="20"/><path d="M-5-48L-7-4M5-48L7-4M-11-84L-15-50M11-84L15-50" stroke-width="9"/></g><g transform="translate(690 282)"><circle cy="-103" r="10"/><path d="M0-83V-52" stroke-width="20"/><path d="M-5-48L-7-4M5-48L7-4M-11-84L-15-50M11-84L15-50" stroke-width="9"/></g><g transform="translate(880 282)"><circle cy="-103" r="10"/><path d="M0-83V-52" stroke-width="20"/><path d="M-5-48L-7-4M5-48L7-4M-11-84L-15-50M11-84L15-50" stroke-width="9"/></g></g>
-<clipPath id="cl"><path d="M0 0H1000V282H430V520H0Z"/></clipPath><g clip-path="url(#cl)"><g id="sea"><path d="M0 6q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0q25 -9 50 0t50 0V600H0Z" fill="#1b4a5c" fill-opacity=".84"/></g></g>
-<path d="M60 282H430" stroke="#c0362c" stroke-width="4" stroke-dasharray="12 8"/></svg><p class="note" style="margin-top:.7rem">The dashed line is the average top of the Embarcadero seawall, 11.9 feet. People drawn to scale. Heights are above mean lower low water at the San Francisco gauge.<sup><a href="#s4">4</a></sup></p></div>
-      <div class="panel">
-        <div class="pick" id="yr" role="group" aria-label="When"><button data-y="now">Usual</button><button data-y="nov">Nov 2026</button><button data-y="2050">2050</button><button data-y="2100" aria-pressed="true">2100</button><button data-y="2150">2150</button></div>
-        <div class="pick sub" id="sc" role="group" aria-label="Sea-level scenario"><button data-s="i">Middle scenario</button><button data-s="h" aria-pressed="true">High scenario</button></div>
-        <div aria-live="polite"><div class="read" id="ft">16.6 ft</div><div class="rel over" id="rel">4.7 ft over the wall</div><div class="sum" id="sum"></div></div>
-      </div>
-    </div>
-    <div class="text" style="margin-top:2.4rem">
-      <p>The future years stack three things: the highest tide the moon and sun can make, California's 2024 sea-level projections, and about three feet for an El Niño storm. It's a bad day on purpose, not a forecast for a particular year. High is the top of the state's range. On the middle scenario the same storm still goes over the wall by 2100.</p>
-    </div>
   </div>
 </section>
 
@@ -231,7 +454,7 @@
     <div class="two">
       <div class="text">
         <p>The Golden Gate is a job on the scale of Hoover Dam. Richardson Bay isn't. A line of gates about <strong>2,700 feet long</strong>, from the 101 shore at Marin City across to Strawberry Point, would close off the upper bay. Most of that water is five feet deep or less at low tide, and Venice runs this kind of gate in water far deeper.</p>
-        <p>It would stand in front of places Marin watches go under every winter: the Manzanita park-and-ride, the Highway 1 ramp, Bothin Marsh, the Mill Valley flats.</p>
+        <p>It would stand in front of places Marin watches go under every winter: the Manzanita park-and-ride, Bothin Marsh, the Mill Valley flats, and the Highway 1 ramp in the photo at the top of this page.</p>
       </div>
       <div class="text">
         <p>Somebody has already modeled something close. The 2025 USGS-led study tested a movable gate at Highway 101 on Richardson Bay, near Mill Valley, against the great storm of 1983. It lowered the water behind it by <strong>more than 20 centimeters</strong>, about eight inches, with little or no harm elsewhere, and it kept working at every sea level they tried, up to nearly five feet of rise.<sup><a href="#s2">2</a></sup> Our line is longer and farther out, so it needs its own run.</p>
@@ -345,6 +568,11 @@
       <li id="s10">UK Environment Agency, <a href="https://www.gov.uk/guidance/the-thames-barrier">The Thames Barrier</a>.</li>
       <li id="s11"><a href="https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025">Henley &amp; Partners</a>, April 8, 2025.</li>
       <li id="s12"><a href="https://www.newsweek.com/the-millionaires-and-billionaires-minted-by-anthropics-record-ipo-12746025">Newsweek</a>, November 20, 2026; <a href="https://fortune.com/2026/11/23/anthropic-centimillionaires-more-than-major-cities-or-third-of-us-households-wealth-distribution-warnings-billionaire-ceo-dario-amodei/">Fortune</a>, November 23, 2026. Estimates at IPO-week prices.</li>
+      <li id="s13">NOAA <a href="https://tidesandcurrents.noaa.gov/waterlevels.html?id=9414290">gauge 9414290, San Francisco</a>. Our count of days with a high water of 7.5 feet or more above mean lower low water, from NOAA's high and low water record, 1980 to November 2026, and its six-minute readings for December 2026, which are preliminary. 2006 to 2025 adds up to 26 days. NOAA is missing about three weeks of readings in each of 2012 and 2024. December 4, 2025 peaked at 7.47 feet.</li>
+      <li id="s14"><a href="https://www.sfgate.com/bayarea/article/bay-area-flooding-king-tides-21274616.php">SFGATE</a>, January 3, 2026, and <a href="https://www.accuweather.com/en/weather-news/record-high-king-tides-cover-san-francisco-roads/1850463">AccuWeather</a>, January 2026. Height from the NOAA gauge.</li>
+      <li id="s15"><a href="https://kioncentralcoast.com/news/top-stories/2026/12/25/sausalito-king-tide-puts-only-road-to-houseboat-community-underwater-on-christmas-day/">KION</a>, December 25, 2026, and <a href="https://www.sfbayweather.com/learn/king-tides-bay-area-when-where-sea-level-rise-preview">SFBayWeather</a>, December 26, 2026. Heights from the NOAA gauge, preliminary.</li>
+      <li id="s16">El Ni&ntilde;o and the 18.6-year lunar cycle: <a href="https://phys.org/news/2026-12-tides-dec-pacific-coast.html">Phys.org</a>, December 2026. Eight inches in a century: <a href="https://oehha.ca.gov/climate-change/epic-2022/impacts-physical-systems/sea-level-rise">California Office of Environmental Health Hazard Assessment</a>.</li>
+      <li id="s17">1953 flood: <a href="https://www.rijkswaterstaat.nl/en/news/archive/2025/11/dutch-storm-surge-barriers-forever-prepared">Rijkswaterstaat</a> and the <a href="https://www.gov.uk/government/news/communities-mark-70th-anniversary-of-east-coast-tidal-surge">UK Environment Agency</a>. Venice, 1966 and October 2020: <a href="https://nhess.copernicus.org/articles/21/2705/2021/">Lionello and others, 2021</a>. We count from the flood to the first year the gates were in service.</li>
     </ol>
   </div>
 </section>
@@ -354,28 +582,152 @@
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)}, all=function(s){return [].slice.call(document.querySelectorAll(s))};
-  // seasonal strip
-  var t=$('#tide'), u=t.dataset.until.split('-');
-  if(new Date()>new Date(+u[0],u[1]-1,+u[2],23,59)) t.hidden=true;
-  // reduced motion: concept clips stay still
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) all('.pair video').forEach(function(v){v.removeAttribute('autoplay');v.pause()});
-  // water gauge
-  var rise={i:{2050:.8,2100:3.1,2150:6.1},h:{2050:1.2,2100:6.6,2150:11.9}}, y='2100', s='h', WALL=11.9;
-  function row(a,b){return '<div><span>'+a+'</span><span>'+b.toFixed(1)+' ft</span></div>'}
-  function draw(){
-    var now=y==='now', nov=y==='nov', v=now?5.84:nov?8.23:7+rise[s][y]+3, d=Math.round((v-WALL)*10)/10;
-    $('#sea').style.transform='translateY('+(520-20*v-6)+'px)';
-    $('#ft').textContent=v.toFixed(1)+' ft';
-    $('#rel').textContent=d>0?d.toFixed(1)+' ft over the wall':Math.abs(d).toFixed(1)+' ft below the wall';
-    $('#rel').className='rel'+(d>0?' over':'');
-    $('#sum').innerHTML=now?'An ordinary day\u2019s higher high tide.':nov?'November 24, 2026: the highest November reading on record. Highway 101 exits in Marin and the Embarcadero flooded.':row('Highest tide',7)+row('Sea-level rise by '+y,rise[s][y])+row('El Ni\u00f1o storm',3);
-    all('#yr button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.y===y)});
-    all('#sc button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s)});
-    $('#sc').style.visibility=now||nov?'hidden':'visible';
-  }
-  all('#yr button').forEach(function(b){b.onclick=function(){y=b.dataset.y;draw()}});
-  all('#sc button').forEach(function(b){b.onclick=function(){s=b.dataset.s;draw()}});
-  draw();
+  // ---------- live gauge ----------
+  (function(){
+    var u='https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9414290&datum=MLLW&units=english&time_zone=lst_ldt&format=json&application=golden_gate_barrier&date=latest&product=';
+    if(!window.fetch) return;
+    Promise.all(['water_level','predictions'].map(function(p){return fetch(u+p).then(function(r){return r.json()})})).then(function(a){
+      var w=a[0].data[0], p=a[1].predictions.filter(function(x){return x.t===w.t})[0];
+      if(!p||isNaN(parseFloat(w.v))) return;
+      var h=+w.t.slice(11,13), when=((h+11)%12+1)+w.t.slice(13,16)+(h<12?' am':' pm');
+      $('#live').innerHTML='<span class="dot"></span>Live at the Golden Gate, '+when+': the tide table said <b>'+(+p.v).toFixed(1)+' feet</b>. The water is at <b>'+(+w.v).toFixed(1)+'</b>.';
+    }).catch(function(){});
+    var n=$('#next'), d=n.dataset.until.split('-');
+    if(new Date()>new Date(+d[0],d[1]-1,+d[2],23,59)) n.hidden=true;
+  })();
+  // ---------- things that wake up when you reach them ----------
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
+    all('.days,.clock,.price').forEach(function(x){io.observe(x)});
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$('.open').classList.add('in');io2.disconnect()}})},{threshold:.35});
+    io2.observe($('.bay'));
+  } else all('.days,.clock,.price,.open').forEach(function(x){x.classList.add('in')});
+  // bar tooltips
+  var days=$('.days'), tip=$('.tip');
+  days.addEventListener('pointermove',function(e){var b=e.target.closest('i');if(!b){tip.style.opacity=0;return}
+    var n=+b.style.getPropertyValue('--n');tip.textContent=b.dataset.y+': '+(n||'no')+(n===1?' day':' days');
+    var half=tip.offsetWidth/2;tip.style.left=Math.max(half,Math.min(days.clientWidth-half,b.offsetLeft+b.offsetWidth/2))+'px';tip.style.top=(1-n/31)*100+'%';tip.style.opacity=b.classList.contains('now')?0:1});
+  days.addEventListener('pointerleave',function(){tip.style.opacity=0});
+  // photos and pins point at each other
+  all('[data-p]').forEach(function(x){
+    function set(on){all('[data-p="'+x.dataset.p+'"]').forEach(function(z){z.classList.toggle('on',on)})}
+    x.addEventListener('pointerenter',function(){set(true)});x.addEventListener('pointerleave',function(){set(false)})});
+  // Venice / Rotterdam
+  var caps={v:'Hollow steel gates lie flat on the seabed. When a dangerous tide is forecast, air floats them up.',r:'Two floating gates wait in docks on shore, then swing out, meet in the middle and sink into place.'};
+  all('#which button').forEach(function(b){b.onclick=function(){
+    all('#which button').forEach(function(z){z.setAttribute('aria-pressed',z===b)});
+    all('.gate video').forEach(function(v){var on=v.dataset.g===b.dataset.g;v.hidden=!on;if(on&&!still){var p=v.play();if(p)p.catch(function(){})}else v.pause()});
+    $('#gcap').textContent=caps[b.dataset.g]}});
+  if(still) all('.gate video').forEach(function(v){v.removeAttribute('autoplay');v.pause()});
+
+  // ---------- the rising water ----------
+  (function(){
+    var sec=$('.rise'), cv=sec.querySelector('canvas'), c=cv.getContext('2d'), steps=all('.rise .step'), out=$('#lv');
+    var WALL=11.9, BASE=3.2, SPAN=26.5, W,H,S,wx,D, back,fore, live=false, raf=0, T0=performance.now();
+    var stops=[[0,5.84],[.13,5.84],[.30,8.4],[.43,8.4],[.58,11.2],[.71,11.2],[.90,16.6],[1,16.6]];
+    var rain=[],spray=[],i;for(i=0;i<190;i++)rain.push([Math.random(),Math.random(),.6+Math.random()*.8]);
+    for(i=0;i<46;i++)spray.push([Math.random(),Math.random(),Math.random()]);
+    function lerp(a,b,t){return a+(b-a)*t}
+    function level(p){for(var k=1;k<stops.length;k++)if(p<=stops[k][0]){var a=stops[k-1],b=stops[k],t=(p-a[0])/(b[0]-a[0]||1);t=t*t*(3-2*t);return lerp(a[1],b[1],t)}return 16.6}
+    function Y(ft){return H-(ft-BASE)*S}
+    function layer(fn){var o=document.createElement('canvas');o.width=cv.width;o.height=cv.height;var x=o.getContext('2d');x.scale(D,D);fn(x);return o}
+    function rnd(seed){var s=seed;return function(){s=(s*16807)%2147483647;return s/2147483647}}
+    function size(){
+      var r=cv.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(2,window.devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
+      S=H/SPAN;wx=W<760?W*.3:W*.4;
+      back=layer(function(x){
+        var g=x.createLinearGradient(0,0,0,Y(9));g.addColorStop(0,'#0d1f27');g.addColorStop(.42,'#2a4853');g.addColorStop(.8,'#7d9499');g.addColorStop(1,'#a9b7b4');
+        x.fillStyle=g;x.fillRect(0,0,W,H);
+        // heavy cloud
+        var q=rnd(11);for(var k=0;k<34;k++){var cx=q()*W,cy=q()*H*.36,rr=(.09+q()*.17)*Math.max(W,700);var cg=x.createRadialGradient(cx,cy,0,cx,cy,rr);var dk=q()>.45;cg.addColorStop(0,dk?'rgba(12,28,35,.34)':'rgba(150,175,180,.10)');cg.addColorStop(1,'rgba(12,28,35,0)');x.fillStyle=cg;x.fillRect(cx-rr,cy-rr,rr*2,rr*2)}
+        // far shore and a suspension bridge out in the haze
+        var hz=Y(9.2);x.fillStyle='#74898d';x.beginPath();x.moveTo(0,hz);for(k=0;k<=20;k++){x.lineTo(W*k/20,hz-S*(1.1+Math.sin(k*1.3)*.5+Math.sin(k*.6)*.6))}x.lineTo(W,H);x.lineTo(0,H);x.fill();
+        x.strokeStyle='#5d757b';x.lineWidth=Math.max(1.5,S*.1);var bw=Math.max(W*.26,190),dk2=hz-S*2.5,tp=hz-S*7,k2;
+        x.beginPath();x.moveTo(0,dk2);x.lineTo(wx*1.35,dk2);x.stroke();
+        for(k=-1;k<3;k++){var tx=bw*(k+.35);x.fillStyle='#5d757b';x.fillRect(tx-S*.16,tp,S*.32,hz-tp);x.beginPath();x.moveTo(tx,tp);x.quadraticCurveTo(tx+bw/2,dk2+S*.9,tx+bw,tp);x.lineWidth=Math.max(1,S*.06);x.stroke();
+          for(k2=1;k2<12;k2++){var u=k2/12,yy=(1-u)*(1-u)*tp+2*u*(1-u)*(dk2+S*.9)+u*u*tp;x.globalAlpha=.5;x.beginPath();x.moveTo(tx+bw*u,yy);x.lineTo(tx+bw*u,dk2);x.stroke();x.globalAlpha=1}}
+        // the city
+        [[.62,'#5b7177',31,.55],[1,'#3b545c',47,.9]].forEach(function(L,n){var r2=rnd(L[2]),bx=wx*(n?1.02:.96);while(bx<W+60){var w=S*(1.7+r2()*2.6),h=S*(3.2+r2()*(n?7.5:12.5));x.fillStyle=L[1];x.fillRect(bx,Y(WALL)-h,w,h+S);
+            if(r2()>.72)x.fillRect(bx+w*.44,Y(WALL)-h-S*1.3,w*.1,S*1.3);
+            var cw=S*.42,ch=S*.5;for(var yy=Y(WALL)-h+S*.5;yy<Y(WALL)-S*.6;yy+=ch*1.7)for(var xx=bx+cw*.7;xx<bx+w-cw;xx+=cw*1.75){var z=r2();if(z<(n?.42:.3)){x.fillStyle='rgba(255,'+(196+Math.floor(z*90))+',120,'+(n?.78:.42)+')';x.fillRect(xx,yy,cw*.72,ch*.8)}}
+            bx+=w+S*(.12+r2()*.5)}});
+        // fog at street level
+        var f=x.createLinearGradient(0,Y(WALL+7),0,Y(WALL));f.addColorStop(0,'rgba(170,186,184,0)');f.addColorStop(1,'rgba(170,186,184,.62)');x.fillStyle=f;x.fillRect(0,Y(WALL+7),W,S*7);
+      });
+      fore=layer(function(x){
+        var gy=Y(WALL),k;
+        // promenade and wall
+        var g=x.createLinearGradient(0,gy,0,H);g.addColorStop(0,'#59666a');g.addColorStop(.06,'#434f53');g.addColorStop(1,'#1d2a2f');x.fillStyle=g;x.fillRect(wx,gy,W-wx,H-gy);
+        x.fillStyle='#2a373c';x.fillRect(wx,gy,S*1.1,H-gy);x.fillStyle='#8b989a';x.fillRect(wx-S*.15,gy-S*.12,S*1.5,S*.5);
+        x.strokeStyle='rgba(12,28,35,.45)';x.lineWidth=1;for(k=1;k<9;k++){x.beginPath();x.moveTo(wx,gy+S*k*1.5);x.lineTo(wx+S*1.1,gy+S*k*1.5);x.stroke()}
+        // railing
+        x.strokeStyle='#14252c';x.lineWidth=S*.13;x.beginPath();x.moveTo(wx+S*.5,gy-S*3.3);x.lineTo(wx+S*.5,gy);x.stroke();
+        // street lamps
+        lamps().forEach(function(lx){x.strokeStyle='#0f1f26';x.lineWidth=S*.26;x.beginPath();x.moveTo(lx,gy);x.lineTo(lx,gy-S*13);x.stroke();x.fillStyle='#0f1f26';x.fillRect(lx-S*.4,gy-S*1.1,S*.8,S*1.1);
+          [-1,1].forEach(function(s){x.lineWidth=S*.14;x.beginPath();x.moveTo(lx,gy-S*12);x.quadraticCurveTo(lx+s*S*1.1,gy-S*13.4,lx+s*S*1.5,gy-S*12.4);x.stroke();
+            var gx=lx+s*S*1.5,gz=gy-S*11.9,rg=x.createRadialGradient(gx,gz,0,gx,gz,S*4.6);rg.addColorStop(0,'rgba(255,214,140,.85)');rg.addColorStop(.12,'rgba(255,205,120,.42)');rg.addColorStop(1,'rgba(255,200,110,0)');x.fillStyle=rg;x.fillRect(gx-S*4.6,gz-S*4.6,S*9.2,S*9.2);x.fillStyle='#fff3d2';x.beginPath();x.arc(gx,gz,S*.42,0,7);x.fill()})});
+        // people, five foot six
+        function person(px,h,coat){x.save();x.translate(px,gy);x.scale(S*h/5.5,S*h/5.5);x.fillStyle=x.strokeStyle=coat;x.lineCap='round';x.lineJoin='round';
+          x.beginPath();x.arc(0,-5.08,.4,0,7);x.fill();
+          x.beginPath();x.moveTo(-.62,-4.35);x.quadraticCurveTo(0,-4.75,.62,-4.35);x.lineTo(.78,-2.0);x.lineTo(-.78,-2.0);x.closePath();x.fill();
+          x.lineWidth=.42;x.beginPath();x.moveTo(-.34,-2.1);x.lineTo(-.38,-.2);x.moveTo(.34,-2.1);x.lineTo(.4,-.2);x.stroke();
+          x.lineWidth=.32;x.beginPath();x.moveTo(-.7,-4.1);x.lineTo(-.95,-2.4);x.moveTo(.7,-4.1);x.lineTo(.95,-2.4);x.stroke();x.restore()}
+        person(wx+S*5,5.6,'#0c1b21');person(wx+S*7.4,5.2,'#0c1b21');
+        // a parked car, fifteen feet
+        var ax=wx+S*(W<760?18:17.5);x.save();x.translate(ax,gy);x.scale(S,S);x.fillStyle='#10222a';x.beginPath();x.moveTo(.2,-1);x.quadraticCurveTo(.1,-2.5,1.2,-2.7);x.lineTo(3.4,-3);x.quadraticCurveTo(4.8,-4.75,6.6,-4.8);x.lineTo(9,-4.8);x.quadraticCurveTo(10.8,-4.7,12.1,-3.1);x.lineTo(14.2,-2.7);x.quadraticCurveTo(15.1,-2.4,15,-1);x.closePath();x.fill();
+        x.fillStyle='#4d666e';x.beginPath();x.moveTo(4.3,-3.1);x.quadraticCurveTo(5.4,-4.4,6.7,-4.45);x.lineTo(7.5,-4.45);x.lineTo(7.5,-3.1);x.closePath();x.moveTo(7.9,-3.1);x.lineTo(7.9,-4.45);x.lineTo(9,-4.45);x.quadraticCurveTo(10.2,-4.35,11.2,-3.1);x.closePath();x.fill();
+        [3.1,12].forEach(function(o){x.fillStyle='#070f13';x.beginPath();x.arc(o,-1.02,1.05,0,7);x.fill();x.fillStyle='#61757b';x.beginPath();x.arc(o,-1.02,.52,0,7);x.fill()});x.fillStyle='#e8634c';x.fillRect(.18,-2.35,.35,.5);x.restore();
+        // palms
+        [wx+S*35,wx+S*52].forEach(function(px,n){if(px>W+S*6)return;var ph=21+n*2;x.strokeStyle='#14272e';x.lineWidth=S*.75;x.beginPath();x.moveTo(px,gy);x.quadraticCurveTo(px+S*.5,gy-S*ph*.5,px+S*.2,gy-S*ph);x.stroke();
+          x.lineWidth=S*.34;for(var a=0;a<13;a++){var t=Math.PI*(1.0+a/12*1.0)+(a%2?.1:-.1),L=S*(5.2+(a%3)*.7);x.beginPath();x.moveTo(px+S*.2,gy-S*ph);x.quadraticCurveTo(px+Math.cos(t)*L*.62,gy-S*ph+Math.sin(t)*L*.75-S*.6,px+Math.cos(t)*L*1.05,gy-S*ph+Math.sin(t)*L*.35+S*1.7);x.stroke()}});
+      });
+    }
+    function lamps(){var a=[],x=wx+S*12.4;while(x<W+S*3){a.push(x);x+=S*25}return a}
+    function wave(x,t,A){var w=Math.sin(x*.0095+t*1.1)*.5+Math.sin(x*.021-t*.8)*.28+Math.sin(x*.047+t*1.9)*.16;return A*(.35-w-w*Math.abs(w)*.5)}
+    function surf(top,x0,x1,t,A,off){c.beginPath();c.moveTo(x0,H);for(var x=x0;x<=x1+6;x+=6)c.lineTo(x,top+off+wave(x+off*9,t,A));c.lineTo(x1+6,H);c.closePath()}
+    function frame(now){
+      raf=0;var t=still?2:(now-T0)/1000, r=sec.getBoundingClientRect(), span=r.height-cv.clientHeight, p=Math.max(0,Math.min(1,(cv.getBoundingClientRect().top-r.top)/span||0));
+      var L=level(p), storm=Math.max(0,Math.min(1,(p-.2)/.5)), top=Y(L), A=S*(.16+.78*storm), gy=Y(WALL), k,x;
+      out.textContent=L.toFixed(1);
+      var n=p<.2?0:p<.5?1:p<.8?2:3;steps.forEach(function(s,j){s.classList.toggle('on',j===n)});
+      c.setTransform(D,0,0,D,0,0);c.drawImage(back,0,0,W,H);
+      c.fillStyle='rgba(8,18,24,'+(.42*storm)+')';c.fillRect(0,0,W,H);
+      // sea behind the wall line
+      c.save();c.beginPath();c.rect(0,0,wx+S*.4,H);c.clip();
+      surf(top,0,wx+S,t*.8+2,A*.8,-S*(.3+.25*storm));c.fillStyle='rgba(62,112,130,.55)';c.fill();
+      var g=c.createLinearGradient(0,top-A,0,H);g.addColorStop(0,'#2b6176');g.addColorStop(.35,'#184454');g.addColorStop(1,'#0a1d25');
+      surf(top,0,wx+S,t,A,0);c.fillStyle=g;c.fill();
+      foam(0,wx+S,top,t,A);c.restore();
+      c.drawImage(fore,0,0,W,H);
+      // the top of the wall
+      c.setLineDash([S*.6,S*.4]);c.strokeStyle='#ff8a70';c.lineWidth=2.5;c.beginPath();c.moveTo(0,gy);c.lineTo(wx,gy);c.stroke();c.setLineDash([]);
+      c.font='600 '+Math.max(14,Math.min(18,S*.62))+'px Barlow, sans-serif';c.fillStyle='#ffd9cf';c.textAlign='right';c.shadowColor='rgba(8,18,24,.9)';c.shadowBlur=8;c.fillText(W<760?'Wall 11.9 ft':'Average top of the seawall, 11.9 ft',wx-S*.5,gy-8);c.shadowBlur=0;
+      // over the top
+      var over=L-WALL;
+      if(over>-.2){c.save();c.beginPath();c.rect(wx-S*.3,0,W,Math.min(H,gy+S*.35));c.clip();
+        c.globalAlpha=Math.min(1,(over+.2)/.5);
+        surf(top,wx-S*.3,W,t,A,0);var g2=c.createLinearGradient(0,top-A,0,gy);g2.addColorStop(0,'rgba(43,97,118,.80)');g2.addColorStop(1,'rgba(20,58,72,.94)');c.fillStyle=g2;c.fill();
+        // lamplight on the water
+        if(over>.3)lamps().forEach(function(lx){[-1.5,1.5].forEach(function(o){for(var q=0;q<7;q++){var yy=top+S*.35+q*S*.62;if(yy>gy)break;var ww=S*(1.5-q*.13)*(1+.25*Math.sin(t*2.3+q*1.7+o));c.fillStyle='rgba(255,208,130,'+(.42-q*.05)+')';c.fillRect(lx+o*S-ww/2+Math.sin(t*1.6+q)*S*.18,yy,ww,S*.13)}})});
+        foam(wx-S*.3,W,top,t,A);c.restore()}
+      // spray against the wall
+      var hit=Math.max(0,1-Math.abs(L-11.4)/2.2)*storm;
+      if(hit>0&&!still)for(k=0;k<spray.length;k++){var s=spray[k],u=(t*(.55+s[2]*.4)+s[0]*3)%1.6;if(u>1)continue;var vx=(s[1]-.35)*S*5.5,vy=S*(4+s[2]*7);x=wx+S*.1+vx*u;var yy2=top-vy*u+S*9*u*u;c.fillStyle='rgba(235,246,248,'+(.85*(1-u)*hit)+')';c.beginPath();c.arc(x,yy2,S*(.07+s[0]*.15)*(1+u),0,7);c.fill()}
+      // rain
+      if(storm>.05&&!still){c.strokeStyle='rgba(214,230,234,'+(.30*storm)+')';c.lineWidth=1.2;c.beginPath();for(k=0;k<rain.length*storm;k++){var q2=rain[k],ry=((q2[1]+t*q2[2]*1.25)%1.1)*H,rx=((q2[0]-ry/H*.12+1.2)%1.15)*W;c.moveTo(rx,ry);c.lineTo(rx-S*.17,ry+S*.95*q2[2])}c.stroke()}
+      if(live&&!still)raf=requestAnimationFrame(frame);
+    }
+    function foam(x0,x1,top,t,A){c.lineJoin='round';c.strokeStyle='rgba(236,247,249,.72)';c.lineWidth=Math.max(1.6,S*.09);c.beginPath();for(var x=x0;x<=x1+6;x+=6){var y=top+wave(x,t,A);x===x0?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();
+      if(A>S*.5){c.fillStyle='rgba(240,249,250,.5)';for(x=x0;x<=x1;x+=5){var wv=wave(x,t,A);if(wv<-A*.42){var b=(-wv/A-.42)*S*.95;c.beginPath();c.ellipse(x,top+wv+b*.5,5+b*.5,Math.max(.8,b*.55),0,0,7);c.fill()}}}
+      c.strokeStyle='rgba(200,228,235,.2)';c.lineWidth=Math.max(1,S*.06);for(var j=1;j<6;j++){c.beginPath();for(x=x0+((j*137)%90);x<x1;x+=150+j*22){var yy=top+S*j*1.05+wave(x*1.3+j*60,t*.8,A*.6);c.moveTo(x+Math.sin(t*.7+j)*14,yy);c.quadraticCurveTo(x+34,yy-S*.16,x+68+Math.sin(t*.6+j)*14,yy)}c.stroke()}}
+    function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+    size();kick();
+    addEventListener('resize',function(){size();kick()});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
+    new IntersectionObserver(function(e){live=e[0].isIntersecting;if(live)kick()}).observe(sec);
+    addEventListener('scroll',function(){if(still&&live)kick()},{passive:true});
+  })();
   // the 3D model loads only when asked for
   all('.model button').forEach(function(b){b.onclick=function(){
     var m=b.parentNode,f=document.createElement('iframe');f.src=m.dataset.src;f.title=m.dataset.title;f.allowFullscreen=true;m.innerHTML='';m.appendChild(f)}});
