@@ -166,17 +166,23 @@
   .vow{padding:1.05rem 0 1.15rem}.vow .wrap{align-items:baseline}
   .vow p{font:600 clamp(2.1rem,4.4vw,3.6rem)/1 var(--cond);letter-spacing:-.005em}.vow span{font-size:1.2rem}
   /* the rising water */
-  .rise{position:relative;height:460vh;background:#0c1c23}
-  .rise .pinned{position:sticky;top:3.6rem;height:calc(100vh - 3.6rem);height:calc(100svh - 3.6rem);overflow:hidden}
+  .rise{background:#0c1c23;scroll-margin-top:3.6rem}
+  .rise .scene{position:relative;height:70vh;height:clamp(31rem,70svh,46rem);overflow:hidden}
   .rise canvas{position:absolute;inset:0;width:100%;height:100%}
   .rise .over{position:relative;padding-top:clamp(1.4rem,5vh,3.4rem);color:#fff;text-shadow:0 1px 14px rgba(8,20,26,.75)}
-  .rise .lv{font:600 clamp(5.4rem,13vw,11rem)/.84 var(--cond);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .rise .lv{font:600 clamp(5.4rem,min(13vw,16.5svh),11rem)/.84 var(--cond);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .rise .lv small{font-size:.42em;letter-spacing:0;margin-left:.12em}
   .rise .steps{position:relative;margin-top:.9rem}
   .rise .step{position:absolute;left:0;top:0;max-width:27rem;opacity:0;transition:opacity .35s}
   .rise .step.on{opacity:1}
   .rise .step h3{margin:0 0 .35rem;font-size:clamp(1.6rem,2.7vw,2.2rem)}
   .rise .step p{font:500 clamp(1.04rem,1.35vw,1.2rem)/1.45 var(--sans)}
+  .rise .levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;padding-top:0;padding-bottom:.4rem}
+  .rise .levels button{appearance:none;background:none;border:0;border-top:4px solid #38505a;border-radius:0;padding:.75rem 0 .7rem;text-align:left;color:#a9bbc0;cursor:pointer;font:500 1rem/1.3 var(--sans);transition:border-color .3s,color .3s}
+  .rise .levels b{display:block;font:600 1.9rem/1 var(--cond)}
+  .rise .levels span{display:block;margin-top:.2rem}
+  .rise .levels button:hover{color:#fff;border-color:#7d949c}
+  .rise .levels button[aria-pressed=true]{color:#fff;border-color:var(--flare)}
   .rise sup a,.dark sup a,.hero sup a{color:var(--gate)}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   /* the clock */
@@ -230,7 +236,7 @@
     .hero .lead{margin:1rem 0 1.2rem;font-size:1.16rem}
     .hero .shade{background:linear-gradient(0deg,rgba(12,28,35,.96) 0,rgba(12,28,35,.86) 36%,rgba(12,28,35,.25) 62%,transparent 78%)}
     .strip{font-size:1rem}
-    .rise .pinned{top:5.6rem;height:calc(100svh - 5.6rem)}
+    .rise{scroll-margin-top:5rem}.rise .levels{gap:.7rem}.rise .levels b{font-size:1.45rem}.rise .levels span{font-size:.86rem}
     .days{gap:1px}.yrs{gap:1px}.days i::after{border-radius:1px 1px 0 0}
     .days i:not(.now) em{font-size:1.15rem}
     .shots{gap:1.1rem .7rem}.shots figcaption{font-size:.93rem;line-height:1.35}
@@ -331,17 +337,23 @@
 <div class="strip vow"><div class="wrap"><p>The water isn't waiting. Neither can we.</p><span>Protecting our communities starts now.</span></div></div>
 
 <section class="rise" id="water" aria-label="How high the water gets">
-  <div class="pinned">
+  <div class="scene">
     <canvas aria-hidden="true"></canvas>
     <div class="wrap over" id="numbers">
       <div class="lv" aria-hidden="true"><span id="lv">5.8</span><small>ft</small></div>
       <div class="steps">
-        <div class="step on"><h3><span class="vh">5.8 feet. </span>An ordinary high tide</h3><p>The Embarcadero seawall averages 11.9 feet at the top. There's room to spare. Keep scrolling.</p></div>
+        <div class="step on"><h3><span class="vh">5.8 feet. </span>An ordinary high tide</h3><p>The Embarcadero seawall averages 11.9 feet at the top. There's room to spare.</p></div>
         <div class="step"><h3><span class="vh">8.4 feet. </span>January 3, 2026</h3><p>The low spots go first. The Embarcadero flooded in places, well below the average height of the wall.<sup><a href="#s14">14</a></sup></p></div>
         <div class="step"><h3><span class="vh">11.2 feet. </span>2050, on a bad day</h3><p>A king tide, California's High projection and an El Niño storm. About eight inches from the top, before you count the waves.<sup><a href="#s4">4</a></sup></p></div>
         <div class="step"><h3><span class="vh">16.6 feet. </span>2100, same storm</h3><p>Shoulder-deep on the Embarcadero. On the state's middle projection it still goes over the wall, by more than a foot.<sup><a href="#s4">4</a></sup></p></div>
       </div>
     </div>
+  </div>
+  <div class="wrap levels" role="group" aria-label="Choose a water level">
+    <button type="button" aria-pressed="true"><b>5.8 ft</b><span>Ordinary high tide</span></button>
+    <button type="button" aria-pressed="false"><b>8.4 ft</b><span>January 3, 2026</span></button>
+    <button type="button" aria-pressed="false"><b>11.2 ft</b><span>2050, bad day</span></button>
+    <button type="button" aria-pressed="false"><b>16.6 ft</b><span>2100, same storm</span></button>
   </div>
 </section>
 <div class="dark"><p class="wrap note" style="padding-top:1.1rem;padding-bottom:1.3rem;max-width:76rem">Heights are above mean lower low water at the San Francisco gauge. People, car and wall are to scale; the skyline isn't. The future levels stack a 7-foot king tide, the state's sea-level projection and three feet of storm. That's a bad day on purpose, not a forecast for a particular year, and High is the top of the state's range.</p></div>
@@ -625,6 +637,10 @@
   (function(){
     var sec=$('.rise'), cv=sec.querySelector('canvas'), c=cv.getContext('2d'), steps=all('.rise .step'), out=$('#lv');
     var WALL=11.9, BASE=3.2, SPAN=26.5, W,H,S,wx,D, back,fore, live=false, raf=0, T0=performance.now();
+    // the water climbs by itself, once, when the scene comes into view; the buttons pick a level
+    var btns=all('.levels button'), AT=[.06,.36,.64,.95], idx=0, pos=AT[0], from=pos, t0=0, dur=1, moving=false, auto=!still, next=0;
+    function go(i){dur=Math.min(4200,2600*Math.max(1,Math.abs(i-idx)));idx=i;from=pos;t0=performance.now();moving=true;if(still){pos=AT[i];moving=false}btns.forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});kick()}
+    btns.forEach(function(b,j){b.onclick=function(){auto=false;go(j)}});
     var stops=[[0,5.84],[.13,5.84],[.30,8.4],[.43,8.4],[.58,11.2],[.71,11.2],[.90,16.6],[1,16.6]];
     var rain=[],spray=[],i;for(i=0;i<190;i++)rain.push([Math.random(),Math.random(),.6+Math.random()*.8]);
     for(i=0;i<46;i++)spray.push([Math.random(),Math.random(),Math.random()]);
@@ -687,7 +703,10 @@
     function wave(x,t,A){var w=Math.sin(x*.0095+t*1.1)*.5+Math.sin(x*.021-t*.8)*.28+Math.sin(x*.047+t*1.9)*.16;return A*(.35-w-w*Math.abs(w)*.5)}
     function surf(top,x0,x1,t,A,off){c.beginPath();c.moveTo(x0,H);for(var x=x0;x<=x1+6;x+=6)c.lineTo(x,top+off+wave(x+off*9,t,A));c.lineTo(x1+6,H);c.closePath()}
     function frame(now){
-      raf=0;var t=still?2:(now-T0)/1000, r=sec.getBoundingClientRect(), span=r.height-cv.clientHeight, p=Math.max(0,Math.min(1,(cv.getBoundingClientRect().top-r.top)/span||0));
+      raf=0;var t=still?2:(now-T0)/1000;
+      if(moving){var m=Math.min(1,Math.max(0,(now-t0)/dur));pos=from+(AT[idx]-from)*m;if(m===1){moving=false;next=now+3400}}
+      else if(auto&&next&&now>next&&idx<3)go(idx+1);
+      var p=pos;
       var L=level(p), storm=Math.max(0,Math.min(1,(p-.2)/.5)), top=Y(L), A=S*(.16+.78*storm), gy=Y(WALL), k,x;
       out.textContent=L.toFixed(1);
       var n=p<.2?0:p<.5?1:p<.8?2:3;steps.forEach(function(s,j){s.classList.toggle('on',j===n)});
@@ -725,8 +744,7 @@
     size();kick();
     addEventListener('resize',function(){size();kick()});
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(kick);
-    new IntersectionObserver(function(e){live=e[0].isIntersecting;if(live)kick()}).observe(sec);
-    addEventListener('scroll',function(){if(still&&live)kick()},{passive:true});
+    new IntersectionObserver(function(e){e=e[e.length-1];live=e.isIntersecting;if(live)kick();if(auto&&!next&&e.intersectionRatio>=.55)next=performance.now()+1500},{threshold:[0,.55]}).observe(cv);
   })();
   // the 3D model loads only when asked for
   all('.model button').forEach(function(b){b.onclick=function(){
