@@ -255,14 +255,18 @@
   .hero h1{font-size:clamp(3.4rem,8.2vw,8.2rem);line-height:.9;max-width:none}
   .hero h1 span{display:block;white-space:nowrap}
   .hero .lead{max-width:33rem}
-  .character{background:var(--strait);color:#fff}
-  .character a,.character sup a{color:var(--gate)}
-  .character .two{gap:1.4rem 4rem}
-  .plaque{margin-top:3.6rem;border:1px solid rgba(255,255,255,.4);outline:1px solid rgba(255,255,255,.4);outline-offset:-9px;padding:2.6rem 1.8rem 2rem;text-align:center;background:rgba(8,28,38,.28)}
-  .plaque p{font:500 clamp(1.5rem,4.9vw,4.1rem)/1.1 var(--serif);text-transform:uppercase;letter-spacing:.11em;margin-right:-.11em;text-wrap:balance}
-  .plaque p span{display:block;white-space:nowrap}
-  .plaque p.en{font:600 clamp(1.4rem,2.6vw,2.1rem)/1.15 var(--cond);text-transform:none;letter-spacing:0;margin:1rem 0 0}
-  .plaque figcaption{color:#c8d5d8;margin:1.1rem auto 0;max-width:44rem}
+  .character{background:#fff;color:var(--ink);padding-bottom:0!important;overflow:hidden}
+.character .wrap{position:relative;z-index:1}
+.character .two{gap:1.4rem 4rem}
+.character .text p{font-size:1.32rem;line-height:1.55}
+.motto{margin-top:2.8rem;max-width:34rem}
+.motto p{font:500 clamp(1.9rem,3.7vw,3.3rem)/1.1 var(--serif);text-transform:uppercase;letter-spacing:.1em}
+.motto p span{display:block;white-space:nowrap}
+.motto p.en{font:600 clamp(1.4rem,2.1vw,1.8rem)/1.15 var(--cond);text-transform:none;letter-spacing:0;margin:.8rem 0 0}
+.motto figcaption{color:var(--slate);margin:.6rem 0 0;max-width:27rem}
+.character h2.big{font-size:clamp(2.7rem,5.7vw,5.1rem)}
+.ruins{display:block;margin-top:-9.5vw}
+.ruins img{display:block;width:100%;height:auto}
   .three.money{margin-top:1.6rem}
   .three.money div{border-top-color:var(--ink)}
   .three.money b{font-size:clamp(5rem,10vw,8.4rem);line-height:.86;letter-spacing:-.02em}
@@ -291,7 +295,7 @@
   @media (max-width:760px){
     .hero h1{font-size:clamp(3rem,15.6vw,5.4rem)}
     .hero .say{padding-top:26svh}
-    .plaque{margin-top:2.4rem;padding:2rem 1.2rem 1.6rem}
+    .motto{margin-top:2.4rem}.ruins{margin-top:1.2rem}.character .text p{font-size:1.2rem}
   }
 .hero h1.long .so{font-size:.52em;line-height:1}
 .hero h1.long .so:nth-child(3){margin-top:.28em}
@@ -333,14 +337,16 @@
       <div class="text">
         <p>Think of the Bay Area as a city-state, the way Venice was one. Nobody remembers what Venice's merchants were worth. We remember what they built with it.</p>
         <p>When its old sea defenses kept failing, the Republic spent 38 years putting up a stone wall against the Adriatic, and finished it in 1782. It was battered and patched for nearly two centuries, and gave way in the flood of 1966.<sup><a href="#s18">18</a></sup></p>
+        <p>So Venice came back with a new kind of wall. It's called MOSE, and it lies flat on the seabed and rises only when the sea does. It took 54 years, and it wasn't pretty. But it has held back the sea 160 times since 2020.<sup><a href="#s7">7</a>, <a href="#s17">17</a></sup> That's what resilient cultures do.</p>
       </div>
       <div class="text">
         <p>Cultural character is what a place does with its money and its cleverness when nobody is making it do anything. The last generation here to be tested this way was broke. In the worst of the Depression, people in six counties put up their homes and farms to build <a href="#bridge">the Golden Gate Bridge</a>. In the same few years, San Francisco brought its water 160 miles from Hetch Hetchy.</p>
         <p>We have far more to work with than they did. Audacious cultures build audacious infrastructure. We'd like to find out whether we still are one.</p>
       </div>
     </div>
-    <figure class="plaque"><p lang="la"><span>Ausu Romano</span> <span>Aere Veneto</span></p><p class="en">Roman daring, Venetian money</p><figcaption>The motto on Venice's old sea wall. Who wrote it is disputed; a stone carrying it was unveiled in 1914.<sup><a href="#s18">18</a></sup></figcaption></figure>
+    <figure class="motto"><p lang="la"><span>Ausu Romano</span> <span>Aere Veneto</span></p><p class="en">Roman daring, Venetian money</p><figcaption>The motto on Venice's old sea wall. Who wrote it is disputed; a stone carrying it was unveiled in 1914.<sup><a href="#s18">18</a></sup> The scene is imagined.</figcaption></figure>
   </div>
+  <picture class="ruins"><source media="(max-width:760px)" srcset="assets/img/roman-ruins-phone.webp"><img src="assets/img/roman-ruins.webp" width="2400" height="803" alt="Drawing in the style of an old engraving: a ruined Roman aqueduct, a temple with broken columns, a domed building, and an arched stone pier running out into the sea." loading="lazy"></picture>
 </section>
 
 <section class="band" id="now">
