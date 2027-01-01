@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Golden Gate Barrier: the water is already here</title>
-<meta name="description" content="San Francisco Bay has 400 miles of shoreline and one opening to the ocean. We want a movable tidal barrier at the Golden Gate to be properly studied, in the open.">
+<title>Golden Gate Barrier: the water is already here. So are the people who can do something about it.</title>
+<meta name="description" content="All hands on deck. We're asking engineers, universities, AI companies, agencies and neighbors to help work out what it would really take to protect San Francisco Bay, with a gate or without one.">
 <link rel="canonical" href="https://jimpalozola.github.io/golden-gate-barrier/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Golden Gate Barrier">
 <meta property="og:url" content="https://jimpalozola.github.io/golden-gate-barrier/">
 <meta property="og:title" content="Golden Gate Barrier">
-<meta property="og:description" content="The Bay has 400 miles of shoreline and one opening to the ocean. Let's study a gate.">
+<meta property="og:description" content="The water is already here. So are the people who can do something about it. All hands on deck.">
 <meta property="og:image" content="https://jimpalozola.github.io/golden-gate-barrier/assets/preview-mill-valley.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -251,6 +251,56 @@
     .bay text{font-size:32px}.bay .y{font-size:36px}
   }
   @media (prefers-reduced-motion:reduce){.hero img,.dot,.open.in .pulse{animation:none}.days i::after,.clock .bar2,.price .scale>div::before{transition:none}}
+/* ---- the character rewrite, Dec 31 2026 ---- */
+  .hero h1{font-size:clamp(3.4rem,8.2vw,8.2rem);line-height:.9;max-width:none}
+  .hero h1 span{display:block;white-space:nowrap}
+  .hero .lead{max-width:33rem}
+  .character{background:var(--strait);color:#fff}
+  .character a,.character sup a{color:var(--gate)}
+  .character .two{gap:1.4rem 4rem}
+  .plaque{margin-top:3.6rem;border:1px solid rgba(255,255,255,.4);outline:1px solid rgba(255,255,255,.4);outline-offset:-9px;padding:2.6rem 1.8rem 2rem;text-align:center;background:rgba(8,28,38,.28)}
+  .plaque p{font:500 clamp(1.5rem,4.9vw,4.1rem)/1.1 var(--serif);text-transform:uppercase;letter-spacing:.11em;margin-right:-.11em;text-wrap:balance}
+  .plaque p span{display:block;white-space:nowrap}
+  .plaque p.en{font:600 clamp(1.4rem,2.6vw,2.1rem)/1.15 var(--cond);text-transform:none;letter-spacing:0;margin:1rem 0 0}
+  .plaque figcaption{color:#c8d5d8;margin:1.1rem auto 0;max-width:44rem}
+  .three.money{margin-top:1.6rem}
+  .three.money div{border-top-color:var(--ink)}
+  .three.money b{font-size:clamp(5rem,10vw,8.4rem);line-height:.86;letter-spacing:-.02em}
+  .three.money span{display:block;font:600 1.55rem/1.15 var(--cond);color:var(--ink);margin-top:.35rem}
+  .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 2.6rem;margin-top:3rem}
+  .doors>div{border-top:4px solid var(--ink);padding-top:1rem;display:flex;flex-direction:column;align-items:flex-start}
+  .doors h3{margin:0 0 .5rem;font-size:2rem}
+  .doors p{font-size:1.1rem;line-height:1.5;margin-bottom:1.3rem}
+  .doors .btn{margin-top:auto}
+  #question .text h3{margin-top:0}
+  .story{display:grid;grid-template-columns:minmax(0,39rem) minmax(0,1fr);gap:2.6rem 4.5rem;align-items:start}
+  .vote .cap{font:600 1.05rem/1.3 var(--sans);color:#c8d5d8;margin-bottom:.9rem}
+  .vote div{margin-top:.9rem}
+  .vote div::before{content:"";display:block;height:2.6rem;width:var(--v);background:#fff}
+  .vote .no::before{background:#5f7880}
+  .vote b{font:600 2.5rem/1 var(--cond);margin-right:.6rem;vertical-align:-.12em}
+  .vote span{font:500 1.05rem/1.3 var(--sans);color:#c8d5d8}
+  .vote b,.vote span{display:inline-block;margin-top:.45rem}
+  .years{list-style:none;margin-top:2.6rem;border-top:1px solid #3b5560}
+  .years li{display:grid;grid-template-columns:5rem 1fr;align-items:baseline;padding:.6rem 0;border-bottom:1px solid #3b5560;font:500 1.06rem/1.35 var(--sans);color:#dfe8ea}
+  .years b{font:600 1.7rem/1 var(--cond);color:#fff}
+  .last{font:600 clamp(2.3rem,5.4vw,4.7rem)/1 var(--cond);letter-spacing:-.005em;margin-top:3.4rem;text-wrap:balance}
+  .join h2{font-size:clamp(2.3rem,5.2vw,4.4rem);line-height:.98}
+  .join .text{max-width:46rem}
+  @media (max-width:900px){.doors,.story{grid-template-columns:minmax(0,1fr)}.doors{gap:2.2rem}}
+  @media (max-width:760px){
+    .hero h1{font-size:clamp(3rem,15.6vw,5.4rem)}
+    .hero .say{padding-top:26svh}
+    .plaque{margin-top:2.4rem;padding:2rem 1.2rem 1.6rem}
+  }
+.hero h1.long .so{font-size:.52em;line-height:1}
+.hero h1.long .so:nth-child(3){margin-top:.28em}
+.andmoney{font-size:2.3rem;margin:3rem 0 0}
+.hands{gap:2.6rem}
+.noplan{font:600 clamp(1.9rem,3.6vw,3rem)/1.08 var(--cond);margin:3.4rem 0 0;max-width:24em;text-wrap:balance}
+#money{margin-top:3.6rem;border-top:4px solid var(--orange);padding-top:1.4rem}
+#money h2{margin-bottom:1.1rem}
+#money .btn{margin-top:.4rem}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
@@ -258,16 +308,16 @@
 
 <div class="bar"><div class="wrap">
   <a class="name" href="#top">Golden Gate Barrier</a>
-  <nav aria-label="Site"><a href="#now">The water</a><a href="#clock">Why now</a><a href="#options">Options</a><a href="#richardson-bay">Richardson Bay</a><a href="#interactive">3D models</a><a href="faq.html">FAQ</a><a href="#about">About</a><a href="#join">Join in</a></nav>
+  <nav aria-label="Site"><a href="#now">The water</a><a href="#question">Who we need</a><a href="#options">Options</a><a href="#richardson-bay">Richardson Bay</a><a href="#interactive">3D models</a><a href="#bridge">The bridge</a><a href="faq.html">FAQ</a><a href="#about">About</a><a href="#join">Join in</a></nav>
 </div></div>
 
 <header class="hero" id="top">
   <picture><source media="(max-width:760px)" srcset="assets/img/flood-manzanita-phone.jpg"><img src="assets/img/flood-manzanita.jpg" width="1835" height="1379" alt="Aerial photo on a clear day: the on-ramp and roadway where Highway 1 meets Highway 101 in Mill Valley are underwater, with lane arrows visible beneath the surface, while traffic passes on the freeway beside them." fetchpriority="high"></picture>
   <div class="shade"></div>
   <div class="wrap say">
-    <h1>The water is already here.</h1>
-    <p class="lead">This is Mill Valley on a clear December day.<br>There's no storm. It's just the tide.</p>
-    <div class="btns"><a class="btn" href="#water">See how high it gets</a><a class="btn line" href="#join">Tell us what you think</a></div>
+    <h1 class="long"><span>The water is </span><span>already here. </span><span class="so">So are the people who </span><span class="so">can do something about it.</span></h1>
+    <p class="lead">This is Mill Valley on a clear December day. There's no storm. It's just the tide.<br>The Bay Area has the engineers, the scientists, the AI companies and the money. What we do with them is one of the things we'll be remembered for.</p>
+    <div class="btns"><a class="btn" href="#question">See who we need</a><a class="btn line" href="#water">See how high it gets</a></div>
   </div>
   <p class="wrap cap">Highway 1 at Highway 101, December 4, 2025. Photo: <a href="https://www.coastal.ca.gov/kingtides/gallery.html">California King Tides Project</a></p>
 </header>
@@ -276,11 +326,28 @@
   <span id="next" data-until="2027-01-23">Next king tides: January 20 to 23</span>
 </div></div>
 
+<section class="band character" id="character">
+  <div class="wrap">
+    <h2 class="big">This is a test of our cultural character.</h2>
+    <div class="two">
+      <div class="text">
+        <p>Think of the Bay Area as a city-state, the way Venice was one. Nobody remembers what Venice's merchants were worth. We remember what they built with it.</p>
+        <p>When its old sea defenses kept failing, the Republic spent 38 years putting up a stone wall against the Adriatic, and finished it in 1782. It was battered and patched for nearly two centuries, and gave way in the flood of 1966.<sup><a href="#s18">18</a></sup></p>
+      </div>
+      <div class="text">
+        <p>Cultural character is what a place does with its money and its cleverness when nobody is making it do anything. The last generation here to be tested this way was broke. In the worst of the Depression, people in six counties put up their homes and farms to build <a href="#bridge">the Golden Gate Bridge</a>. In the same few years, San Francisco brought its water 160 miles from Hetch Hetchy.</p>
+        <p>We have far more to work with than they did. Audacious cultures build audacious infrastructure. We'd like to find out whether we still are one.</p>
+      </div>
+    </div>
+    <figure class="plaque"><p lang="la"><span>Ausu Romano</span> <span>Aere Veneto</span></p><p class="en">Roman daring, Venetian money</p><figcaption>The motto on Venice's old sea wall. Who wrote it is disputed; a stone carrying it was unveiled in 1914.<sup><a href="#s18">18</a></sup></figcaption></figure>
+  </div>
+</section>
+
 <section class="band" id="now">
   <div class="wrap">
-    <h2 class="big">That was 7.5 feet. In 2026 we've seen it 31 times.</h2>
+    <h2 class="big">The photo up top was 7.5 feet. In 2026 we've seen that 31 times.</h2>
     <div class="text">
-      <p>On the day of that photo, the San Francisco gauge peaked at about 7.5 feet. It has reached that height on 31 days in 2026. That's more than in the previous 20 years put together.<sup><a href="#s13">13</a></sup></p>
+      <p>On December 4, 2025, the day it was taken, the San Francisco gauge peaked at about 7.5 feet. It has reached that height on 31 days in 2026. That's more than in the previous 20 years put together.<sup><a href="#s13">13</a></sup></p>
     </div>
     <div class="days" role="img" aria-label="Bar chart: days each year the San Francisco gauge reached 7.5 feet, 1980 to 2026. Most years have none to four. 1983 had 14. 2026 has 31 through December 27."><i data-y="1980" style="--n:3;--k:0"></i><i data-y="1981" style="--n:0;--k:1"></i><i data-y="1982" style="--n:4;--k:2"></i><i data-y="1983" style="--n:14;--k:3"><em style="bottom:calc(14/31*100% + .4rem)">14</em></i><i data-y="1984" style="--n:0;--k:4"></i><i data-y="1985" style="--n:0;--k:5"></i><i data-y="1986" style="--n:0;--k:6"></i><i data-y="1987" style="--n:0;--k:7"></i><i data-y="1988" style="--n:1;--k:8"></i><i data-y="1989" style="--n:0;--k:9"></i><i data-y="1990" style="--n:0;--k:10"></i><i data-y="1991" style="--n:0;--k:11"></i><i data-y="1992" style="--n:0;--k:12"></i><i data-y="1993" style="--n:3;--k:13"></i><i data-y="1994" style="--n:1;--k:14"></i><i data-y="1995" style="--n:0;--k:15"></i><i data-y="1996" style="--n:1;--k:16"></i><i data-y="1997" style="--n:4;--k:17"></i><i data-y="1998" style="--n:5;--k:18"></i><i data-y="1999" style="--n:0;--k:19"></i><i data-y="2000" style="--n:0;--k:20"></i><i data-y="2001" style="--n:2;--k:21"></i><i data-y="2002" style="--n:0;--k:22"></i><i data-y="2003" style="--n:2;--k:23"></i><i data-y="2004" style="--n:0;--k:24"></i><i data-y="2005" style="--n:6;--k:25"></i><i data-y="2006" style="--n:2;--k:26"></i><i data-y="2007" style="--n:0;--k:27"></i><i data-y="2008" style="--n:0;--k:28"></i><i data-y="2009" style="--n:0;--k:29"></i><i data-y="2010" style="--n:1;--k:30"></i><i data-y="2011" style="--n:2;--k:31"></i><i data-y="2012" style="--n:2;--k:32"></i><i data-y="2013" style="--n:0;--k:33"></i><i data-y="2014" style="--n:2;--k:34"></i><i data-y="2015" style="--n:1;--k:35"></i><i data-y="2016" style="--n:1;--k:36"></i><i data-y="2017" style="--n:4;--k:37"></i><i data-y="2018" style="--n:0;--k:38"></i><i data-y="2019" style="--n:4;--k:39"></i><i data-y="2020" style="--n:0;--k:40"></i><i data-y="2021" style="--n:0;--k:41"></i><i data-y="2022" style="--n:2;--k:42"></i><i data-y="2023" style="--n:2;--k:43"></i><i data-y="2024" style="--n:1;--k:44"></i><i data-y="2025" style="--n:2;--k:45"></i><i class=now data-y="2026" style="--n:31;--k:46"><em>31<small>days in 2026</small></em></i><div class="tip"></div></div>
     <div class="yrs" aria-hidden="true"><span></span><span></span><span></span><span>1983</span><span></span><span></span><span></span><span></span><span></span><span></span><span>1990</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span>2000</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span>2010</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span>2020</span><span></span><span></span><span></span><span></span><span></span><span>2026</span></div>
@@ -363,6 +430,7 @@
     <h2 class="big">Every one of these was built after the flood.</h2>
     <div class="text">
       <p>The North Sea flooded England and the Netherlands in 1953. Venice went under in 1966. Then each of them spent a generation or more getting a gate into the water.<sup><a href="#s17">17</a></sup> If we started today at London's pace, we'd finish in 2055. At Venice's, 2080.</p>
+      <p>All four are rich places that waited for a disaster to make up their minds. We could be the one that didn't.</p>
     </div>
     <div class="clock" style="margin-top:4.6rem">
       <div class="mark" aria-hidden="true"><span>2050</span></div>
@@ -377,11 +445,31 @@
   </div>
 </section>
 
+<section class="band" id="means" style="background:#dbe2e0">
+  <div class="wrap">
+    <h2 class="big">We've never had more to work with.</h2>
+    <div class="two">
+      <div class="text">
+        <p>Start with the tools. The microprocessor, the iPhone, Google and much of today's artificial intelligence came from this shoreline. Very little of it has been pointed at the water coming up the street.</p>
+      </div>
+      <div class="text">
+        <p>It would be good at the job. The usual computer models can take days to test one sea wall. In March 2026 researchers published an AI version, trained partly on San Francisco Bay, that answers in seconds.<sup><a href="#s19">19</a></sup> It handles tides, not storms or gates, so it's only a start. It was built in Abu Dhabi. We'd like the next one to be built here.</p>
+      </div>
+    </div>
+    <h3 class="andmoney">There's also a little money around.</h3>
+    <div class="three money">
+      <div><b>82</b><span>billionaires</span><p>More than any other metropolitan area in the world, by Henley &amp; Partners' 2025 count. New York had 66. The Chronicle's newer list, drawn from Forbes, runs past 150.<sup><a href="#s11">11</a></sup></p></div>
+      <div><b>756</b><span>people worth $100 million or more</span><p>That was before Anthropic went public on November 19, when press estimates put about 600 of its employees above that line, on paper.<sup><a href="#s11">11</a>, <a href="#s12">12</a></sup></p></div>
+      <div><b>98%</b><span>more millionaires in ten years</span><p>There were 342,400 of them in 2024, nearly twice as many as in 2014. New York still has more of those.<sup><a href="#s11">11</a></sup></p></div>
+    </div>
+  </div>
+</section>
+
 <section class="gate" id="solutions" aria-label="Two ideas, imagined at the Golden Gate">
   <div style="position:relative">
     <video data-g="v" autoplay muted loop playsinline preload="metadata" poster="assets/golden-gate-barrier-mose-concept.jpg" width="1920" height="1080" aria-label="Artist's concept: a row of yellow flap gates raised across the Golden Gate, holding back storm waves"><source src="assets/golden-gate-barrier-mose-motion-small.mp4" type="video/mp4" media="(max-width:700px)"><source src="assets/golden-gate-barrier-mose-motion.mp4" type="video/mp4"></video>
     <video data-g="r" hidden muted loop playsinline preload="none" poster="assets/golden-gate-barrier-maeslant-concept.jpg" width="1920" height="1080" aria-label="Artist's concept: two white swing gates on truss arms closed across the Golden Gate"><source src="assets/golden-gate-barrier-maeslant-motion-small.mp4" type="video/mp4" media="(max-width:700px)"><source src="assets/golden-gate-barrier-maeslant-motion.mp4" type="video/mp4"></video>
-    <div class="on-top"><div class="wrap"><h2>Audacious cities build audacious infrastructure. <span>This is our time.</span></h2></div></div>
+    <div class="on-top"><div class="wrap"><h2>Audacious cultures build audacious infrastructure. <span>This is our time.</span></h2></div></div>
   </div>
   <div class="foot"><div class="wrap">
     <div class="pick" id="which" role="group" aria-label="Which gate"><button data-g="v" aria-pressed="true">Venice's way</button><button data-g="r" aria-pressed="false">Rotterdam's way</button></div>
@@ -391,16 +479,50 @@
 </section>
 
 <section class="band" id="question">
-  <div class="wrap ask">
-    <h2 class="big">Study one. Start now.</h2>
-    <div class="text">
-      <p>Venice and Rotterdam built machines against the sea. The Bay Area should at least study one: a movable gate at the Golden Gate, open nearly all the time and closed for a few hours on the worst tides. Could it carry some of the load?</p>
-      <p>Nobody knows. A USGS-led team recently ran floodgates at four smaller spots around the Bay through a modern computer model.<sup><a href="#s2">2</a></sup> As far as we can find, nobody has done that for a movable gate at the Golden Gate itself.</p>
+  <div class="wrap">
+    <h2 class="big">All hands on deck.</h2>
+    <div class="two">
+      <div class="text">
+        <p>This is a public benefit project. Nobody here is selling anything, and everything it produces will be published.</p>
+        <p>Our goal is to work out, in the open, <strong>what it would really take to protect the Bay, with a gate or without one:</strong> the questions a serious study has to answer, who can answer them, and what it would cost. Then we'll ask the people who can afford it to pay for it. In that order.</p>
+      </div>
+      <div class="text">
+        <p>It hasn't been done. In 2007 the Bay's own planning agency looked at a tidal barrage, in effect a dam across the Golden Gate, and found it would cost a fortune and damage the wetlands and wildlife.<sup><a href="#s24">24</a></sup> We wouldn't want one either. A gate that stands open nearly all the time and closes for a few hours on the worst tides is a different question.</p>
+        <p>In 2025 a USGS-led team tested movable gates at four smaller spots around the Bay and found they can cut high water without doing much harm elsewhere. They also found that local fixes work up to about three feet of sea-level rise. After that the Bay needs something regional.<sup><a href="#s2">2</a></sup> They didn't test a gate at the Golden Gate itself. As far as we can find, nobody has.</p>
+      </div>
     </div>
-    <div class="text">
-      <p>In 2024 Congress authorized a sea-level study of all nine Bay counties. As of February 2026 it was still waiting for money.<sup><a href="#s3">3</a></sup> So here is the whole ask: fund it, start it, and put a movable Golden Gate barrier in it alongside everything else.</p>
-      <p>Study one, not build one. If the answer turns out to be no, that would be worth every penny too, and far better to learn now than in 2050.</p>
-      <div class="btns" style="margin-top:1.6rem"><a class="btn" href="#join">Send us a better idea</a></div>
+    <div class="doors hands">
+      <div><h3>Engineers and mariners</h3><p>Coastal, ocean, structural, seismic, and anyone who has taken a ship through the Gate. Tell us what a serious study has to answer, and which of these ideas won't survive it.</p><a class="btn" href="mailto:jimpalozola@gmail.com?subject=Engineering%20and%20the%20Golden%20Gate">Give us an hour</a></div>
+      <div><h3>Universities</h3><p>Berkeley, Stanford, Davis, San Francisco State, the maritime academy in Vallejo. We need professors with hard questions and students in search of a thesis.</p><a class="btn" href="mailto:jimpalozola@gmail.com?subject=A%20university%20and%20the%20Golden%20Gate">Take a piece of it</a></div>
+      <div><h3>AI companies</h3><p>Some of the best in the world are a short drive from the Golden Gate. Lend us your models. We'll put the same questions to all of them, have them check each other's work, and publish the results.</p><a class="btn" href="mailto:jimpalozola@gmail.com?subject=AI%20models%20for%20the%20Golden%20Gate">Lend us a model</a></div>
+      <div><h3>Agencies and nonprofits</h3><p>You've been at this longer than we have. We don't want your funding and won't compete for it. We want to know what you know. If our work helps you make the case for yours, so much the better.</p><a class="btn" href="mailto:jimpalozola@gmail.com?subject=What%20we%20know%20about%20the%20Bay">Tell us what you know</a></div>
+      <div><h3>Neighbors</h3><p>If your street floods, you know something the models don't. Where it comes in, how high, how long it stays.</p><a class="btn" href="mailto:jimpalozola@gmail.com?subject=My%20street%20floods">Tell us about your street</a></div>
+      <div><h3>Anyone who thinks we're wrong</h3><p>We may need you most. If the answer turns out to be no, far better to learn it now than in 2050.</p><a class="btn" href="mailto:jimpalozola@gmail.com?subject=Why%20a%20gate%20is%20a%20bad%20idea">Make the case</a></div>
+    </div>
+    <p class="noplan">We don't have a finished plan, on purpose. The people who show up will help write it.</p>
+    <div id="money">
+      <h2>And then the money.</h2>
+      <div class="two">
+        <div class="text">
+          <p>In 1932 the Golden Gate Bridge had its votes, its plans and no money. Nobody would buy the bonds. So the chief engineer went to see A. P. Giannini, who had founded the Bank of America, and Giannini said, "We will take the bonds."<sup><a href="#s20">20</a></sup> Work started the following January.</p>
+          <p>That's the order we have in mind. When the work is laid out and priced, we'll go looking for the next Giannini. By the count above, there are at least 82 candidates.</p>
+        </div>
+        <div class="text">
+          <p>We won't be asking anyone to pay for a barrier. We'll be asking for the study that tells us whether to want one. Congress authorized a sea-level study of all nine Bay counties in 2024, and as of February 2026 it was still waiting for money.<sup><a href="#s3">3</a></sup> We'd rather not wait with it.</p>
+          <p>Agrippa's name is still on the Pantheon. Closer to home there's Stanford, Lick, Sutro and Coit. If you'd rather not wait your turn, we won't mind.</p>
+          <p><a class="btn" href="mailto:jimpalozola@gmail.com?subject=Funding%20the%20Golden%20Gate%20study">Talk to Jim about funding it</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:3.4rem">
+      <div class="text" id="paradigm">
+        <h3>What the money would build</h3>
+        <p>A small, open research shop: patrons to fund it, anyone at all to contribute, and frontier AI to help run the models. Agencies have to study what their mandates name. This would be for the questions that fall outside. Everything gets published, including whatever proves us wrong. <a href="assets/new-paradigm-open-source-institution.jpg">Here's the idea as a diagram.</a></p>
+      </div>
+      <div class="text" id="position">
+        <h3>What it wouldn't touch</h3>
+        <p>We support the levees, seawalls, marsh restoration and sediment work already under way around the Bay, without reservation. It deserves every dollar it's asking for and more, and we aren't competing for any of them. So far everything here has been donated.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -505,24 +627,6 @@
   </div>
 </section>
 
-<section class="band" id="position">
-  <div class="wrap">
-    <h2>Where we stand, and who should pay</h2>
-    <div class="two">
-      <div class="text">
-        <p>We support the levees, seawalls, marsh restoration and sediment work already under way around the Bay, without reservation. It deserves every dollar it's asking for and more. We aren't competing for any of them.</p>
-        <p>So far everything here has been donated. The next step is an independent engineering study, and we'd like the Bay Area's billionaires and centi-millionaires to pay for it.</p>
-        <p>There are enough of them. Henley &amp; Partners counted 82 billionaires here in 2025, more than in New York.<sup><a href="#s11">11</a></sup> When Anthropic went public on November 19, press estimates put about 600 of its employees above $100 million, on paper.<sup><a href="#s12">12</a></sup></p>
-      </div>
-      <div class="text">
-        <p>They'd be joining an old tradition. Rich Romans paid for aqueducts, baths and libraries, and Agrippa's name is still on the Pantheon. Ours were Stanford, Lick, Sutro and Coit. This is a region that brought its water 160 miles from Hetch Hetchy and built the Golden Gate Bridge in the middle of the Depression.</p>
-        <p id="paradigm">What we'd build with the money is a small, open research shop: patrons to fund it, anyone at all to contribute, and frontier AI to help run the models. Agencies have to study what their mandates name. This would be for the questions that fall outside. Everything gets published, including whatever proves us wrong. <a href="assets/new-paradigm-open-source-institution.jpg">Here's the idea as a diagram.</a></p>
-        <p><strong>The Bay Area has done this before. We can do it again.</strong></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="interactive" style="background:#dbe2e0">
   <div class="wrap">
     <h2>Models you can play with</h2>
@@ -541,12 +645,46 @@
   </div>
 </section>
 
+<section class="band dark" id="bridge">
+  <div class="wrap">
+    <h2 class="big">They said no to the bridge, too.</h2>
+    <div class="story">
+      <div class="text">
+        <p>In 1916 a newspaperman named James Wilkins called for a bridge across the Golden Gate. San Francisco's city engineer thought it could cost $100 million. Joseph Strauss, who built drawbridges, said he could do it for $17 million.<sup><a href="#s20">20</a></sup></p>
+        <p>Then came the objections. The War Department worried about the harbor. The Southern Pacific, which owned the ferries, fought it in court. Shipping companies, the Sierra Club and the Commonwealth Club were against it, and plenty of engineers doubted a bridge could stand there at all. Of 21 counties invited to join, six did.<sup><a href="#s20">20</a>, <a href="#s21">21</a>, <a href="#s22">22</a></sup></p>
+        <p>The first design had it coming. One critic called it "an upside-down rat trap." The bridge we know came from letting better minds in, above all Charles Ellis, an engineering professor who did most of the design work, and whom Strauss fired and left out of the credits.<sup><a href="#s21">21</a></sup> (Send us a better design and your name goes on it.)</p>
+        <p>On November 4, 1930, a year into the Depression, the six counties voted on $35 million in bonds, with their own homes, farms and businesses as collateral. It passed three to one. Lawsuits held it up until July 1932. Then the bonds wouldn't sell, until Giannini took them.<sup><a href="#s20">20</a>, <a href="#s22">22</a></sup></p>
+        <p>Eleven men died building it. It opened on May 27, 1937, about $1.3 million under budget, and tolls had paid off every bond by 1971. Apart from one approach road, no state or federal money went into it.<sup><a href="#s20">20</a>, <a href="#s22">22</a>, <a href="#s23">23</a></sup></p>
+        <p>Notice who went first. It wasn't the rich. Ordinary people put their houses on the line, and then one banker did his part. The Bay Area has done this before. We can do it again.</p>
+      </div>
+      <div class="side">
+        <div class="vote" role="img" aria-label="Bond vote, November 4, 1930: 145,057 yes, 46,954 no.">
+          <p class="cap">The bond vote, November 4, 1930</p>
+          <div style="--v:100%"><b>145,057</b><span>Yes, put up our homes and farms</span></div>
+          <div class="no" style="--v:32.37%"><b>46,954</b><span>No</span></div>
+        </div>
+        <ol class="years">
+          <li><b>1916</b><span>A newspaper column asks for a bridge</span></li>
+          <li><b>1923</b><span>The state lets counties band together to build it</span></li>
+          <li><b>1930</b><span>Six counties vote yes</span></li>
+          <li><b>1932</b><span>Giannini takes the bonds</span></li>
+          <li><b>1933</b><span>Work begins</span></li>
+          <li><b>1937</b><span>Open, 21 years after the column</span></li>
+          <li><b>1971</b><span>Paid off, from tolls</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="last">They put up their houses. All we're asking for is a hand.</p>
+  </div>
+</section>
+
 <section class="band join" id="join">
   <div class="wrap"><div class="text">
-    <h2>Tell us where we're wrong</h2>
+    <h2>Tell us you're in. Or tell us where we're wrong.</h2>
+    <p>Someday somebody will write down what the Bay Area did when it had all that talent, all that money, and the water coming up. We'd like it to be a good story.</p>
     <p>We don't claim to have the answer. We want the question asked properly, and that takes more minds than one.</p>
     <p>If you're an engineer, a scientist, a bar pilot, a birder, or someone whose street floods, write to us. Pick apart an option, including our favorites. Fix a number. Send a better design. Every serious note gets read, and with your permission the best will be published here with your name on them, especially the ones that argue against a barrier.</p>
-    <div class="btns"><a class="btn" href="mailto:jimpalozola@gmail.com?subject=Golden%20Gate%20Barrier">Email Jim Palozola</a><a class="btn line" href="faq.html">Read the FAQ first</a></div>
+    <div class="btns"><a class="btn" href="mailto:jimpalozola@gmail.com?subject=Golden%20Gate%20Barrier">Email Jim Palozola</a><a class="btn line" href="#question">See who we need</a><a class="btn line" href="faq.html">Read the FAQ first</a></div>
     <p class="small" style="color:#d3dee0;margin-top:1rem">jimpalozola@gmail.com</p>
   </div></div>
 </section>
@@ -569,7 +707,7 @@
     <h3 style="color:var(--ink)">Sources</h3>
     <ol>
       <li id="s1">Bay Conservation and Development Commission (BCDC), Regional Shoreline Adaptation Plan: about $230 billion in damage by 2050 with no further adaptation, about $110 billion to adapt. Both figures stop at mid-century.</li>
-      <li id="s2">Nederhoff, K., Saleh, R., Barnard, P., and Stacey, M., "Mitigating Flood Risks in Urban Estuaries," <em>Journal of Waterway, Port, Coastal, and Ocean Engineering</em> 151(6), 2025. <a href="https://doi.org/10.1061/JWPED5.WWENG-2342">Open access</a>. Gates modeled: San Leandro Bay, Richardson Bay at Highway 101, the Napa River and the Dumbarton Bridge. It mentions a Golden Gate barrier as a past proposal and does not model one.</li>
+      <li id="s2">Nederhoff, K., Saleh, R., Barnard, P., and Stacey, M., "Mitigating Flood Risks in Urban Estuaries," <em>Journal of Waterway, Port, Coastal, and Ocean Engineering</em> 151(6), 2025. <a href="https://doi.org/10.1061/JWPED5.WWENG-2342">Open access</a>. Gates modeled: San Leandro Bay, Richardson Bay at Highway 101, the Napa River and the Dumbarton Bridge. It mentions a Golden Gate barrier as a past proposal and does not model one. Local measures to about 1 meter of rise, regional ones from 1 to 1.5 meters: <a href="https://www.usgs.gov/centers/pcmsc/news/modeling-flood-mitigation-strategies-san-francisco-bay">USGS summary</a>, September 25, 2025.</li>
       <li id="s3">Water Resources Development Act of 2024. As of February 2026 the study was <a href="https://scc.ca.gov/webmaster/ftp/pdf/sccbb/2026/0219/20260219Board08_Flood_Studies.pdf">waiting for funding</a> (State Coastal Conservancy).</li>
       <li id="s4">Tides: <a href="https://tidesandcurrents.noaa.gov/benchmarks/9414290.html">NOAA station 9414290</a>. Usual high tide is mean higher high water, 5.84 ft. November 24, 2026 reading, 8.23 ft: <a href="https://www.cbsnews.com/sanfrancisco/news/king-tides-san-francisco-bay-area-flooding-storm-thanksgiving-week/">CBS San Francisco</a>. Sea-level rise: California Ocean Protection Council, <em>State Sea Level Rise Guidance</em>, 2024, Intermediate (0.8, 3.1, 6.1 ft) and High (1.2, 6.6, 11.9 ft) scenarios for 2050, 2100 and 2150. Seawall height: U.S. Army Corps of Engineers, <a href="https://www.swt.usace.army.mil/Portals/41/SFWCFS_DIFR_EIS_Appendix_B_1%20Hydrology_Hydraulics_and_Coastal.pdf">San Francisco Waterfront Coastal Flood Study, Appendix B.1</a>. The three-foot storm allowance is our own round number.</li>
       <li id="s5">Mooyaart, L.F., and Jonkman, S.N., <a href="https://pure.tudelft.nl/ws/portalfiles/portal/12627619/WW937_p_LM.pdf">"Overview and Design Considerations of Storm Surge Barriers,"</a> 2017. Deepest sills below mean sea level: Maeslant 17 m, Venice (Malamocco) 15 m, Eastern Scheldt 10.9 m, Thames 9.25 m, Ramspol 4.65 m.</li>
@@ -578,13 +716,20 @@
       <li id="s8">Rijkswaterstaat, <a href="https://www.rijkswaterstaat.nl/en/about-us/gems-of-rijkswaterstaat/maeslant-barrier">Maeslant Barrier</a> and <a href="https://www.rijkswaterstaat.nl/nieuws/archief/2023/12/keringleider-sluiting-maeslantkering-liep-als-een-goed-geoliede-machine">report on the December 2023 closure</a> (Dutch). Storm closures in 2007 and 2018 used a temporarily lowered trigger. Ramspol: <a href="https://www.waternewseurope.com/worlds-largest-storm-surge-barrier-closes-for-first-time-during-storm/">Water News Europe</a>, January 8, 2024.</li>
       <li id="s9">Rijkswaterstaat, <a href="https://www.rijkswaterstaat.nl/en/about-us/gems-of-rijkswaterstaat/eastern-scheldt-barrier">Eastern Scheldt Barrier</a>; <a href="https://www.enr.com/articles/62377-hydraulic-engineering-marvel-still-protects-the-dutch-delta">ENR</a>.</li>
       <li id="s10">UK Environment Agency, <a href="https://www.gov.uk/guidance/the-thames-barrier">The Thames Barrier</a>.</li>
-      <li id="s11"><a href="https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025">Henley &amp; Partners</a>, April 8, 2025.</li>
+      <li id="s11">Henley &amp; Partners and New World Wealth, <a href="https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025">World's Wealthiest Cities Report</a>, April 8, 2025, and its <a href="https://www.henleyglobal.com/publications/wealthiest-cities-2025/worlds-top-cities-centi-millionaires">centi-millionaire table</a>. Henley counts the whole Bay Area. It ranks New York first for millionaires (384,500) and centi-millionaires (818). Forbes and Hurun rank cities by city limits, and put New York first for billionaires as well. More than 150: <a href="https://www.sfchronicle.com/projects/2026/bay-area-billionaires/">San Francisco Chronicle</a>, November 2026, nine counties.</li>
       <li id="s12"><a href="https://www.newsweek.com/the-millionaires-and-billionaires-minted-by-anthropics-record-ipo-12746025">Newsweek</a>, November 20, 2026; <a href="https://fortune.com/2026/11/23/anthropic-centimillionaires-more-than-major-cities-or-third-of-us-households-wealth-distribution-warnings-billionaire-ceo-dario-amodei/">Fortune</a>, November 23, 2026. Estimates at IPO-week prices.</li>
       <li id="s13">NOAA <a href="https://tidesandcurrents.noaa.gov/waterlevels.html?id=9414290">gauge 9414290, San Francisco</a>. Our count of days with a high water of 7.5 feet or more above mean lower low water, from NOAA's high and low water record, 1980 to November 2026, and its six-minute readings for December 2026, which are preliminary. 2006 to 2025 adds up to 26 days. NOAA is missing about three weeks of readings in each of 2012 and 2024. December 4, 2025 peaked at 7.47 feet.</li>
       <li id="s14"><a href="https://www.sfgate.com/bayarea/article/bay-area-flooding-king-tides-21274616.php">SFGATE</a>, January 3, 2026, and <a href="https://www.accuweather.com/en/weather-news/record-high-king-tides-cover-san-francisco-roads/1850463">AccuWeather</a>, January 2026. Height from the NOAA gauge.</li>
       <li id="s15"><a href="https://kioncentralcoast.com/news/top-stories/2026/12/25/sausalito-king-tide-puts-only-road-to-houseboat-community-underwater-on-christmas-day/">KION</a>, December 25, 2026, and <a href="https://www.sfbayweather.com/learn/king-tides-bay-area-when-where-sea-level-rise-preview">SFBayWeather</a>, December 26, 2026. Heights from the NOAA gauge, preliminary.</li>
       <li id="s16">El Ni&ntilde;o and the 18.6-year lunar cycle: <a href="https://phys.org/news/2026-12-tides-dec-pacific-coast.html">Phys.org</a>, December 2026. Eight inches in a century: <a href="https://oehha.ca.gov/climate-change/epic-2022/impacts-physical-systems/sea-level-rise">California Office of Environmental Health Hazard Assessment</a>.</li>
       <li id="s17">1953 flood: <a href="https://www.rijkswaterstaat.nl/en/news/archive/2025/11/dutch-storm-surge-barriers-forever-prepared">Rijkswaterstaat</a> and the <a href="https://www.gov.uk/government/news/communities-mark-70th-anniversary-of-east-coast-tidal-surge">UK Environment Agency</a>. Venice, 1966 and October 2020: <a href="https://nhess.copernicus.org/articles/21/2705/2021/">Lionello and others, 2021</a>. We count from the flood to the first year the gates were in service.</li>
+      <li id="s18">The Murazzi, built 1744 to 1782: <a href="https://www.facarospauls.com/apps/venice-art-and-culture/134/murazzi">Facaros and Pauls</a>. Storm damage and 1966: <a href="https://visitlido.it/en/?p=4897">Visit Lido</a>. The motto: <a href="https://phaidra.cab.unipd.it/view/o:47524">bulletin of the Venice commercial school's alumni association, March and April 1914</a> (Italian), on the unveiling. Local tradition says an earlier stone carried the same words; Byron's notes credit Napoleon.</li>
+      <li id="s19">Hassan, B., and others, <a href="https://hess.copernicus.org/articles/30/1333/2026/">"Climate adaptation-aware flood prediction for coastal cities using Deep Learning,"</a> <em>Hydrology and Earth System Sciences</em> 30, March 11, 2026. New York University Abu Dhabi. Trained on Abu Dhabi and San Francisco Bay. "Days" is the paper's figure for conventional simulators, citing earlier studies.</li>
+      <li id="s20">Federal Highway Administration, <a href="https://www.fhwa.dot.gov/infrastructure/2bridges.cfm">Two Bay Area Bridges</a>.</li>
+      <li id="s21">PBS, <em>American Experience</em>: <a href="https://www.pbs.org/wgbh/americanexperience/features/goldengate-opposition">opposition to the bridge</a>, and <a href="https://www.pbs.org/wgbh/americanexperience/films/goldengate">Charles Ellis's part in it</a>.</li>
+      <li id="s22">Golden Gate Bridge, Highway and Transportation District, <a href="https://www.goldengate.org/bridge/history-research/bridge-construction/bond-measure-passes/">Bond Measure Passes</a>. Yes 145,057, no 46,954. $35 million in principal and nearly $39 million in interest, all from tolls. A small property tax in 1929 and 1930 paid the early expenses.</li>
+      <li id="s23">Federal Highway Administration, <a href="https://www.fhwa.dot.gov/candc/factsheets/goldengatebridge.pdf">Golden Gate Bridge fact sheet</a> (PDF).</li>
+      <li id="s24">Conti, K., Travis, W., and Goeden, B., "Analysis of a Tidal Barrage at the Golden Gate," BCDC, November 20, 2007, as described by <a href="https://www.spur.org/publications/urbanist-article/2009-11-01/strategies-managing-sea-level-rise">SPUR</a>, November 2009, and the <a href="https://caoversight.org/report/lhc/221">Little Hoover Commission</a>, July 2014. We haven't been able to find the report itself. If you have a copy, please send it.</li>
     </ol>
   </div>
 </section>
